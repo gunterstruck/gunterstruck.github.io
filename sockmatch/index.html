@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12243a"><meta name="application-name" content="SockMatch"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png" type="image/png"><title>SockMatch – Android-Testversion</title>
+<style>
+:root{color-scheme:light;--ink:#172538;--muted:#63758a;--border:#dce5ee;--blue:#2469e8;--light:#f3f6fa;--good:#087b63;--warn:#865f14}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:15px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}header{background:linear-gradient(125deg,#14253a,#2b4461);color:#fff;padding:18px 17px 21px}header strong{font-size:23px;letter-spacing:-.5px}header p{margin:4px 0 0;color:#d4e0ef;font-size:13px;max-width:680px}main{max-width:1000px;margin:auto;padding:14px 13px 36px}.panel{background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:0 3px 12px #22365209;padding:15px;margin-bottom:12px}h2{font-size:17px;margin:0 0 8px}p{margin:8px 0}.muted{color:var(--muted);font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{appearance:none;border:1px solid #c8d4e1;background:#fff;border-radius:11px;color:#203149;font:650 14px system-ui;min-height:46px;padding:10px 12px;cursor:pointer;text-align:center}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.soft{background:#edf4fe;border-color:#d2e2fb;color:#2455a4}.btn:disabled{opacity:.42;cursor:default}.btn.on{outline:3px solid #77acf7}.wide{grid-column:1/-1}.msg{background:#eef5ff;color:#174d90;border:1px solid #cfe2fd;border-radius:11px;padding:11px 12px;margin-top:12px;font-size:13px}.msg.warn{background:#fff8ea;border-color:#f3ddb2;color:#7c581e}.msg.error{background:#fff0ee;border-color:#f5c7c1;color:#942e29}.canvas-shell{border-radius:12px;overflow:hidden;background:#e7edf2;touch-action:manipulation}canvas{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}.placeholder{background:repeating-linear-gradient(45deg,#eff3f8 0 15px,#e8eef5 15px 30px);padding:38px 14px;text-align:center;color:#667d93;border-radius:12px}.placeholder span{font-size:53px;display:block}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#61748b;font-size:12px;margin-top:9px}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.toolbar .btn{font-size:12px;min-height:41px;padding:7px 3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#f2f6fb;border-radius:11px;text-align:center;padding:9px 4px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}.pair{border:1px solid var(--border);border-radius:11px;padding:11px 12px;margin:7px 0}.pairhead{display:flex;align-items:center;gap:8px}.dot{height:15px;width:15px;border-radius:50%;flex:0 0 auto}.pairhead strong{font-size:14px}.tag{font-size:11px;color:#53657a;margin-left:auto;white-space:nowrap}.pair p{color:var(--muted);font-size:12px;margin:4px 0 0}.help{font-size:12px;color:#64758b}.hint{padding:10px 12px;border-radius:10px;background:#fff8eb;color:#70501c;border:1px solid #f3dfb9;font-size:12px;margin-top:12px}footer{font-size:12px;color:#728195;padding:3px 4px}input[type=file]{display:none}.kv{font-size:13px;color:#52677c}.kv b{color:var(--ink)}
+@media(min-width:760px){main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:12px}.leftcol,.rightcol{min-width:0}.panel{margin-bottom:12px}}
+
+.ai-area{border:1px solid #c9ddf7;border-radius:12px;background:#f3f8ff;padding:13px;margin:11px 0;display:grid;gap:8px}
+.ai-area input{width:100%;font:15px system-ui;border:1px solid #b9c9dd;background:white;border-radius:9px;padding:11px;min-height:44px}
+.ai-area label{font-size:13px;font-weight:650}
+.ai-area .btn{width:100%}
+</style>
+</head>
+<body>
+<header><strong>🧦 SockMatch</strong><p>PWA für Android · lokal Socken vergleichen, markieren und optional mit echter Bild-KI analysieren.</p></header>
+<main>
+<div class="leftcol">
+<section class="panel">
+ <h2>1. Sockenfoto auswählen</h2>
+ <div class="actions">
+  <button class="btn primary" id="cameraBtn">📷 Kamera</button>
+  <button class="btn" id="galleryBtn">🖼️ Galerie</button>
+  <button class="btn soft wide" id="demoBtn">✨ Beispielsocken ausprobieren</button>
+ </div>
+ <input type="file" id="camera" accept="image/*" capture="environment"><input type="file" id="gallery" accept="image/*">
+ <p class="muted">Für beste Ergebnisse: dunkle Socken getrennt auf eine helle, einfarbige Fläche legen. Alle Socken vollständig von oben fotografieren, ohne Überschneidungen.</p>
+ <div class="ai-area"><strong>🧠 Echte KI-Bildanalyse (optional)</strong><p class="muted">Für echte KI benötigst du einen eigenen geschützten SockMatch-Server. Der Offline-Modus funktioniert bereits ohne Server.</p><label for="aiEndpoint">Server-Adresse (HTTPS)</label><input id="aiEndpoint" type="url" inputmode="url" placeholder="https://deine-sockmatch-api.onrender.com" autocomplete="url"><label for="aiAccess">Privater SockMatch-Zugangscode</label><input id="aiAccess" type="password" autocomplete="off" placeholder="Zugangscode vom Server"><button id="aiBtn" class="btn primary" type="button">🧠 Mit KI analysieren</button><p class="muted">Nur beim Klick auf diesen Button wird das Foto übertragen. Bitte keinen OpenAI-API-Schlüssel hier eingeben!</p></div><div class="msg" id="status" role="status">Ein Bild auswählen oder die Beispielansicht öffnen. Im Offline-Modus bleibt dein Foto auf dem Handy. Der KI-Modus sendet es nur nach ausdrücklichem Start.</div>
+</section>
+<section class="panel">
+ <h2>2. Zuordnungen im Foto</h2>
+ <div id="placeholder" class="placeholder"><span>🧦</span>Hier erscheint dein Sockenfoto mit Nummern und Paarfarben.</div>
+ <div class="canvas-shell" id="canvasShell" hidden><canvas id="photoCanvas" aria-label="Foto mit Sockenmarkierungen"></canvas></div>
+ <div class="meta"><span id="modeTag">Noch kein Foto</span><span id="pickedTag">Tipp: Zwei Sockennummern antippen, um sie zu paaren</span></div>
+ <div class="toolbar">
+  <button class="btn soft" id="analyzeBtn" disabled>🔎 Erkennen</button>
+  <button class="btn" id="addBtn" disabled>＋ Rahmen</button>
+  <button class="btn" id="deleteBtn" disabled>🗑 Entfernen</button>
+  <button class="btn" id="resetBtn" disabled>↶ Zurücksetzen</button>
+  <button class="btn primary" id="saveBtn" disabled>⬇ Bild speichern</button>
+  <button class="btn" id="cancelBtn" disabled>✕ Abbrechen</button>
+ </div>
+ <p class="help">Tippe zwei erkannte Socken an, um sie manuell als Paar zu verbinden. Über <b>+ Rahmen</b> kannst du eine fehlende Socke mit zwei Berührungen (obere linke und untere rechte Ecke) ergänzen.</p>
+</section>
+</div>
+<div class="rightcol">
+<section class="panel"><h2>3. Paarvorschläge</h2>
+ <div class="stats"><div class="stat"><strong id="countS">–</strong><span>Socken</span></div><div class="stat"><strong id="countP">–</strong><span>Paare</span></div><div class="stat"><strong id="countU">–</strong><span>Übrig</span></div></div>
+ <div id="pairs"><p class="muted">Hier werden die erkannten Paare angezeigt.</p></div>
+ <div id="warning"></div>
+</section>
+<section class="panel"><h2>Was kann diese Version?</h2>
+ <p class="kv"><b>Automatische Erkennung:</b> einfacher Kontrastvergleich auf hellem Hintergrund.</p>
+ <p class="kv"><b>Paarbildung:</b> lokaler Vergleich von Farbe, Helligkeitsverteilung, Größe, Form und grober Textur. Jede Socke wird höchstens einmal zugeordnet.</p>
+ <p class="kv"><b>Grenzen:</b> Das ist <b>noch kein trainiertes KI-Bildmodell</b>. Verschleißspuren oder fast identische schwarze Socken lassen sich damit nicht zuverlässig unterscheiden. Werte sind Ähnlichkeitsscores, keine Wahrscheinlichkeiten.</p>
+</section>
+</div>
+<footer>100 % lokal · Kein Login · Kein API-Schlüssel · Keine Fotoübertragung. Diese einzelne HTML-Datei kann auch ohne Internet funktionieren.</footer>
+</main>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const PAL=['#04b69c','#fc6459','#8c69ed','#dfa42e','#268dd6','#ed6fa3','#89ac36','#ba7c30','#0eb5c8','#a56cd0','#4d79ef','#d1af37'];
+let photo=null, socks=[], pairs=[], original=[], selected=null, mode='pair', firstCorner=null, label='';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function status(msg,type=''){const el=$('status');el.className='msg'+(type?' '+type:'');el.textContent=msg;}
+function canOperate(enabled){for(const id of ['analyzeBtn','addBtn','resetBtn','saveBtn'])$(id).disabled=!enabled; $('deleteBtn').disabled=!enabled; $('cancelBtn').disabled=mode!=='add';}
+function updateMode(){const adding=mode==='add';$('addBtn').classList.toggle('on',adding);$('addBtn').textContent=adding?'✓ Rahmen setzen':'＋ Rahmen';$('cancelBtn').disabled=!adding;$('pickedTag').textContent=adding?(firstCorner?'Jetzt untere rechte Ecke antippen':'Obere linke Ecke antippen'):(selected?'Socke '+selected+' gewählt · zweite Socke antippen':'Zwei Socken antippen, um sie zu paaren');}
+$('cameraBtn').onclick=()=>$('camera').click();$('galleryBtn').onclick=()=>$('gallery').click();
+for(const id of ['camera','gallery'])$(id).addEventListener('change',ev=>{const file=ev.target.files?.[0];if(file)loadFile(file);ev.target.value='';});
+function loadFile(file){if(!file.type.startsWith('image/')){status('Bitte ein Foto auswählen.','error');return;}if(file.size>25*1024*1024){status('Das Foto ist zu groß (maximal 25 MB).','error');return;}
+ const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const max=1500,scale=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*scale);cv.height=Math.round(im.naturalHeight*scale);cv.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,cv.width,cv.height);photo=cv;socks=[];pairs=[];original=[];selected=null;mode='pair';label=file.name;URL.revokeObjectURL(u);showPhoto();analyze();};im.onerror=()=>{URL.revokeObjectURL(u);status('Das Foto konnte nicht geöffnet werden. Versuche JPG oder PNG.','error');};im.src=u;}
+function showPhoto(){$('placeholder').hidden=true;$('canvasShell').hidden=false;$('modeTag').textContent=label||'Foto';canOperate(true);updateMode();render();}
+function detect(cv){
+ const W=cv.width,H=cv.height,scale=Math.min(1,900/Math.max(W,H));const t=document.createElement('canvas');t.width=Math.max(1,Math.round(W*scale));t.height=Math.max(1,Math.round(H*scale));const ctx=t.getContext('2d',{willReadFrequently:true});ctx.drawImage(cv,0,0,t.width,t.height);const w=t.width,h=t.height,dat=ctx.getImageData(0,0,w,h).data;
+ const sam=[];for(const [x,y] of [[5,5],[w-6,5],[5,h-6],[w-6,h-6],[w/2,5],[w/2,h-6],[5,h/2],[w-6,h/2]]){const ix=clamp(Math.round(x),0,w-1),iy=clamp(Math.round(y),0,h-1),off=(iy*w+ix)*4;sam.push([dat[off],dat[off+1],dat[off+2]]);}
+ const bg=[0,1,2].map(c=>{const a=sam.map(s=>s[c]).sort((a,b)=>a-b);return(a[3]+a[4])/2;});
+ const mask=new Uint8Array(w*h), seen=new Uint8Array(w*h);let bgvar=0;for(const s of sam){bgvar+=Math.hypot(...s.map((v,k)=>v-bg[k]));}bgvar/=sam.length;
+ const threshold=Math.max(39,Math.min(75,44+bgvar*.46));
+ for(let i=0;i<w*h;i++){const k=i*4,r=dat[k],g=dat[k+1],b=dat[k+2],distance=Math.hypot(r-bg[0],g-bg[1],b-bg[2]);const bgLum=.2126*bg[0]+.7152*bg[1]+.0722*bg[2],lum=.2126*r+.7152*g+.0722*b;mask[i]= distance>threshold && lum<bgLum+45 ?1:0;}
+ const queue=new Int32Array(w*h),parts=[],minArea=Math.max(70,Math.floor(w*h*.00065));
+ for(let seed=0;seed<mask.length;seed++){if(!mask[seed]||seen[seed])continue;seen[seed]=1;queue[0]=seed;let start=0,end=1,xmin=w,ymin=h,xmax=0,ymax=0,sum=[0,0,0],lumSum=0,lumSum2=0,edgeSum=0,edgeN=0,brightBins=new Array(8).fill(0);
+ while(start<end){const i=queue[start++],x=i%w,y=(i/w)|0,k=i*4,R=dat[k],G=dat[k+1],B=dat[k+2],L=.2126*R+.7152*G+.0722*B;
+  xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);sum[0]+=R;sum[1]+=G;sum[2]+=B;lumSum+=L;lumSum2+=L*L;brightBins[Math.min(7,Math.floor(L/32))]++;
+  if(x>0&&mask[i-1]){const k2=(i-1)*4;edgeSum+=Math.abs(R-dat[k2])+Math.abs(G-dat[k2+1])+Math.abs(B-dat[k2+2]);edgeN++;}
+  for(let yy=Math.max(0,y-1);yy<=Math.min(h-1,y+1);yy++)for(let xx=Math.max(0,x-1);xx<=Math.min(w-1,x+1);xx++){let j=yy*w+xx;if(mask[j]&&!seen[j]){seen[j]=1;queue[end++]=j;}}
+ }
+ if(end<minArea||end>w*h*.44||(xmax-xmin)>w*.96||(ymax-ymin)>h*.96)continue;
+ const ww=xmax-xmin+1,hh=ymax-ymin+1;
+ if(ww<8||hh<8)continue;
+ parts.push({x:xmin/scale,y:ymin/scale,w:ww/scale,h:hh/scale,area:end/(scale*scale),color:sum.map(s=>s/end),lum:lumSum/end,varLum:Math.sqrt(Math.max(0,lumSum2/end-(lumSum/end)**2)),texture:edgeN?edgeSum/edgeN:0,hist:brightBins.map(v=>v/end),density:end/(ww*hh)});
+ }
+ // Group positions into approximate rows, then left to right.
+ parts.sort((a,b)=>(a.y+a.h/2)-(b.y+b.h/2));let rows=[];
+ for(const p of parts){let cy=p.y+p.h/2,r=rows.find(row=>Math.abs(row.cy-cy)<Math.max(25,Math.min(row.height,p.h)*.55));if(!r){r={cy,height:p.h,parts:[]};rows.push(r);}r.parts.push(p);r.cy=r.parts.reduce((a,z)=>a+z.y+z.h/2,0)/r.parts.length;r.height=r.parts.reduce((a,z)=>a+z.h,0)/r.parts.length;}
+ return rows.flatMap(r=>r.parts.sort((a,b)=>a.x-b.x)).slice(0,50).map((p,i)=>({...p,id:i+1}));
+}
+function featureForBox(r){if(!photo)return r;const c=document.createElement('canvas');c.width=48;c.height=48;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(photo,r.x,r.y,Math.max(1,r.w),Math.max(1,r.h),0,0,48,48);const dat=ctx.getImageData(0,0,48,48).data;let sum=[0,0,0],hist=Array(8).fill(0),ls=0,lsq=0,edge=0,n=0;for(let y=0;y<48;y++)for(let x=0;x<48;x++){const k=(y*48+x)*4,R=dat[k],G=dat[k+1],B=dat[k+2],L=.2126*R+.7152*G+.0722*B;sum[0]+=R;sum[1]+=G;sum[2]+=B;ls+=L;lsq+=L*L;hist[Math.min(7,Math.floor(L/32))]++;if(x){edge+=Math.abs(R-dat[k-4])+Math.abs(G-dat[k-3])+Math.abs(B-dat[k-2]);n++;}}return{...r,area:r.w*r.h,color:sum.map(v=>v/2304),lum:ls/2304,varLum:Math.sqrt(Math.max(0,lsq/2304-(ls/2304)**2)),texture:edge/n,hist:hist.map(v=>v/2304),density:1};}
+function similarity(a,b){const color=Math.hypot(...a.color.map((v,i)=>v-b.color[i]));const hist=(a.hist||[]).reduce((s,v,i)=>s+Math.abs(v-(b.hist||[])[i]),0);const aspect=p=>Math.max(p.w,p.h)/Math.max(1,Math.min(p.w,p.h));const size=Math.abs(Math.log(Math.max(1,a.area)/Math.max(1,b.area)));const form=Math.abs(Math.log(aspect(a)/aspect(b)));const dist=.33*Math.exp(-color/32)+.15*Math.exp(-Math.abs(a.lum-b.lum)/29)+.13*Math.exp(-size*1.25)+.14*Math.exp(-form*1.7)+.13*Math.exp(-Math.abs(a.texture-b.texture)/18)+.12*(1-Math.min(1,hist/2));return Math.round(clamp(dist,0,1)*100);}
+function bestPairs(items){const n=items.length,sc=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)sc[i][j]=sc[j][i]=similarity(items[i],items[j]);const result=[];
+ // Exact global assignment for up to 18 socks. Low-score pairs may remain unpaired.
+ if(n<=18){let memo=new Map();function solve(mask){if(!mask)return{value:0,pairs:[]};if(memo.has(mask))return memo.get(mask);let i=0;while(!(mask&(1<<i)))i++;const rest=mask&~(1<<i);let best=solve(rest);let out={value:best.value,pairs:best.pairs};for(let j=i+1;j<n;j++)if(rest&(1<<j)){const s=sc[i][j];const gain=(s-64)/100;if(gain<=0)continue;const r=solve(rest&~(1<<j));if(r.value+gain>out.value){out={value:r.value+gain,pairs:[...r.pairs,[i,j,s]]};}}memo.set(mask,out);return out;}result.push(...solve((1<<n)-1).pairs);
+ }else{const poss=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(sc[i][j]>64)poss.push([i,j,sc[i][j]]);poss.sort((a,b)=>b[2]-a[2]);const used=new Set();for(const p of poss){if(!used.has(p[0])&&!used.has(p[1])){used.add(p[0]);used.add(p[1]);result.push(p);}}let changed=true,iter=0;while(changed&&iter++<5){changed=false;for(let a=0;a<result.length;a++)for(let b=a+1;b<result.length;b++){const [i,j]=result[a],[k,l]=result[b];const old=sc[i][j]+sc[k][l];if(sc[i][k]+sc[j][l]>old+1){result[a]=[i,k,sc[i][k]];result[b]=[j,l,sc[j][l]];changed=true;}else if(sc[i][l]+sc[j][k]>old+1){result[a]=[i,l,sc[i][l]];result[b]=[j,k,sc[j][k]];changed=true;}}}}
+ return result.map(([i,j,score])=>({a:items[i].id,b:items[j].id,score,manual:false})).sort((a,b)=>a.a-b.a);
+}
+function analyze(){if(!photo)return;status('Socken werden direkt auf deinem Handy anhand des Hintergrundkontrasts gesucht …');socks=detect(photo);pairs=bestPairs(socks);original=pairs.map(p=>({...p}));selected=null;mode='pair';updateMode();render();if(socks.length===0)status('Keine Socke automatisch erkannt. Nutze eine helle, einfarbige Unterlage oder füge Rahmen manuell hinzu.','warn');else status(`${socks.length} mögliche Sockenbereiche erkannt, ${pairs.length} Paarvorschläge berechnet. Bitte die Markierungen prüfen.`);}
+function render(){if(!photo)return;const cv=$('photoCanvas');cv.width=photo.width;cv.height=photo.height;const ctx=cv.getContext('2d');const W=cv.width,H=cv.height;ctx.drawImage(photo,0,0);const assign=new Map();pairs.forEach((p,i)=>{assign.set(p.a,i);assign.set(p.b,i);});const line=Math.max(3,W/250),font=Math.max(19,Math.round(W/40));
+ pairs.forEach((p,i)=>{const a=socks.find(s=>s.id===p.a),b=socks.find(s=>s.id===p.b);if(!a||!b)return;ctx.save();ctx.beginPath();ctx.moveTo(a.x+a.w/2,a.y+a.h/2);ctx.lineTo(b.x+b.w/2,b.y+b.h/2);ctx.lineWidth=line;ctx.strokeStyle=PAL[i%PAL.length];ctx.setLineDash([14,8]);ctx.globalAlpha=.9;ctx.stroke();ctx.restore();});
+ socks.forEach(s=>{const ci=assign.get(s.id),color=ci===undefined?'#d6dae5':PAL[ci%PAL.length];ctx.save();ctx.strokeStyle=selected===s.id?'#fff':color;ctx.lineWidth=selected===s.id?line*2:line;ctx.setLineDash(ci===undefined?[10,7]:[]);ctx.strokeRect(s.x,s.y,s.w,s.h);ctx.setLineDash([]);ctx.font=`bold ${font}px system-ui`;const t='#'+s.id,tw=ctx.measureText(t).width,tx=clamp(s.x,0,W-tw-20),ty=clamp(s.y-font-13,0,H-font-16);ctx.fillStyle=selected===s.id?'#152238':color;ctx.fillRect(tx,ty,tw+19,font+14);ctx.fillStyle='#fff';ctx.fillText(t,tx+9,ty+font+1);ctx.restore();});
+ if(firstCorner){ctx.save();ctx.beginPath();ctx.arc(firstCorner.x,firstCorner.y,Math.max(6,W/140),0,Math.PI*2);ctx.fillStyle='#ff4b87';ctx.fill();ctx.restore();}
+ const used=new Set(pairs.flatMap(p=>[p.a,p.b]));$('countS').textContent=socks.length;$('countP').textContent=pairs.length;$('countU').textContent=socks.length-used.size;
+ $('pairs').innerHTML=pairs.length?pairs.map((p,i)=>`<div class="pair"><div class="pairhead"><i class="dot" style="background:${PAL[i%PAL.length]}"></i><strong>Socke ${p.a} + ${p.b}</strong><span class="tag">${p.manual?'Manuell':p.score>=85?'sehr ähnlich':p.score>=72?'ähnlich':'unsicher'}</span></div><p>${p.manual?'Von dir zugeordnet':'Visueller Ähnlichkeitsscore: '+p.score+'/100 – keine echte Wahrscheinlichkeit'}</p></div>`).join(''):'<p class="muted">Noch keine vorgeschlagenen Paare.</p>';
+ const leftover=socks.filter(s=>!used.has(s.id)).map(s=>s.id);$('warning').innerHTML=leftover.length?`<div class="hint">Ohne Zuordnung: ${leftover.map(n=>'#'+n).join(', ')}. Fehlende Paare oder unklare Ähnlichkeit.</div>`:'';updateMode();
+}
+function addPair(a,b){pairs=pairs.filter(p=>p.a!==a&&p.b!==a&&p.a!==b&&p.b!==b);pairs.unshift({a:Math.min(a,b),b:Math.max(a,b),manual:true,score:null});selected=null;status(`Socke ${a} und ${b} als Paar markiert.`);render();}
+function getPoint(e){const r=$('photoCanvas').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*photo.width,y:(e.clientY-r.top)/r.height*photo.height};}
+$('photoCanvas').addEventListener('pointerdown',e=>{if(!photo)return;const {x,y}=getPoint(e);
+ if(mode==='add'){if(!firstCorner){firstCorner={x,y};status('Erste Ecke gesetzt. Tippe jetzt die gegenüberliegende Ecke an.');}else{const ox=Math.min(x,firstCorner.x),oy=Math.min(y,firstCorner.y),w=Math.abs(x-firstCorner.x),h=Math.abs(y-firstCorner.y);firstCorner=null;mode='pair';if(w>12&&h>12){const id=Math.max(0,...socks.map(s=>s.id))+1;socks.push(featureForBox({id,x:ox,y:oy,w,h}));pairs=bestPairs(socks);original=pairs.map(p=>({...p}));status('Socke #'+id+' ergänzt. Paare neu berechnet.');}else status('Der Rahmen war zu klein. Versuche es erneut.','warn');}render();return;}
+ const candidates=socks.filter(s=>x>=s.x-10&&x<=s.x+s.w+10&&y>=s.y-10&&y<=s.y+s.h+10).sort((a,b)=>a.area-b.area);if(!candidates.length){selected=null;render();return;}const id=candidates[0].id;if(selected===null||selected===id){selected=selected===id?null:id;}else addPair(selected,id);render();
+});
+$('analyzeBtn').onclick=analyze;
+$('addBtn').onclick=()=>{mode=mode==='add'?'pair':'add';firstCorner=null;selected=null;updateMode();render();if(mode==='add')status('Rahmen ergänzen: Tippe zuerst oben links, dann unten rechts auf die Socke.');};
+$('cancelBtn').onclick=()=>{mode='pair';firstCorner=null;selected=null;render();status('Eingabe abgebrochen.');};
+$('deleteBtn').onclick=()=>{if(selected===null){status('Tippe zuerst die Socke an, die du entfernen möchtest.','warn');return;}const id=selected;socks=socks.filter(s=>s.id!==id);pairs=pairs.filter(p=>p.a!==id&&p.b!==id);original=original.filter(p=>p.a!==id&&p.b!==id);selected=null;render();status('Socke #'+id+' entfernt.');};
+$('resetBtn').onclick=()=>{if(!photo)return;pairs=original.map(p=>({...p}));selected=null;mode='pair';firstCorner=null;render();status('Automatisch berechnete Paare wiederhergestellt.');};
+$('saveBtn').onclick=()=>{if(!photo)return;const c=$('photoCanvas');c.toBlob(blob=>{if(!blob){status('Bild konnte nicht gespeichert werden.','error');return;}const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='sockmatch-paare.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);},'image/png');};
+$('demoBtn').onclick=()=>{const cv=document.createElement('canvas');cv.width=1050;cv.height=820;const ctx=cv.getContext('2d');ctx.fillStyle='#e9e3d8';ctx.fillRect(0,0,cv.width,cv.height);let seed=7;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};const shades=['#32343b','#34383f','#232e42','#283046','#373338','#353239','#444143','#474044','#25262b','#27292c'];let i=0;
+ for(let row=0;row<2;row++)for(let col=0;col<5;col++){const x=70+col*203,y=62+row*375;ctx.save();ctx.translate(x+58,y+138);ctx.rotate((rand()-.5)*.32);ctx.fillStyle=shades[i];ctx.beginPath();ctx.moveTo(-43,-130);ctx.lineTo(40,-130);ctx.lineTo(39,35);ctx.lineTo(77,91);ctx.quadraticCurveTo(87,116,64,130);ctx.lineTo(-24,132);ctx.quadraticCurveTo(-48,115,-48,91);ctx.lineTo(-43,-130);ctx.fill();ctx.fillStyle='#ffffff12';ctx.fillRect(-42,-120,80,13);for(let k=0;k<460;k++){const xx=-41+rand()*80,yy=-127+rand()*245;if(yy>60&&xx>39)continue;ctx.fillStyle=rand()>.5?'#ffffff15':'#00000015';ctx.fillRect(xx,yy,1.6,2);}ctx.restore();i++;}
+ photo=cv;label='Beispielbild (offline generiert)';socks=[];pairs=[];original=[];selected=null;mode='pair';showPhoto();analyze();$('modeTag').textContent='Demo – gezeichnete Socken';status(`Demo: ${socks.length} Socken erkannt. Die Paarvorschläge sind ein Test, keine KI-Analyse.`);};
+
+let samplePhoto=false;
+const endp=$('aiEndpoint');
+try{endp.value=localStorage.getItem('sockmatch-endpoint')||''}catch(e){}
+for(const id of ['camera','gallery'])$(id).addEventListener('change',()=>{samplePhoto=false;});
+$('demoBtn').addEventListener('click',()=>{samplePhoto=true;});
+$('aiBtn').onclick=async()=>{
+ if(!photo){status('Bitte zunächst ein Sockenfoto aufnehmen oder auswählen.','warn');return;}
+ if(samplePhoto){status('Die Beispielsocken sind eine Illustration. Für echte KI bitte ein Foto hochladen.','warn');return;}
+ const base=endp.value.trim().replace(/\/+$/,'');
+ const access=$('aiAccess').value;
+ if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/[^\s]*)?$/i.test(base)){status('Bitte die HTTPS-Adresse deines eigenen KI-Servers eingeben.','warn');return;}
+ if(!access){status('Bitte den Zugangscode deines SockMatch-Servers eingeben.','warn');return;}
+ try{localStorage.setItem('sockmatch-endpoint',base)}catch(e){}
+ $('aiBtn').disabled=true;
+ $('aiBtn').textContent='⏳ KI analysiert …';
+ status('Foto wird an deinen konfigurierten KI-Server übertragen …');
+ try{
+  const blob=await new Promise((resolve,reject)=>photo.toBlob(b=>b?resolve(b):reject(new Error('Foto konnte nicht vorbereitet werden.')),'image/jpeg',.90));
+  const fd=new FormData();fd.append('photo',blob,'sockmatch-foto.jpg');
+  const response=await fetch(base+'/api/analyze',{method:'POST',headers:{'X-Sockmatch-Code':access},body:fd,mode:'cors'});
+  const data=await response.json().catch(()=>({detail:'Keine lesbare Serverantwort'}));
+  if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'KI-Analyse fehlgeschlagen');
+  if(!Array.isArray(data.socks)||!Array.isArray(data.pairs))throw Error('Ungültige Antwort vom KI-Server');
+  const valid=data.socks.filter(s=>Number.isFinite(s.id)&&Number.isFinite(s.x)&&Number.isFinite(s.y)&&Number.isFinite(s.w)&&Number.isFinite(s.h));
+  socks=valid.map(s=>featureForBox({id:s.id,x:Math.round(s.x*photo.width/1000),y:Math.round(s.y*photo.height/1000),w:Math.round(s.w*photo.width/1000),h:Math.round(s.h*photo.height/1000)}));
+  const ids=new Set(socks.map(s=>s.id));
+  const used=new Set();
+  pairs=data.pairs.filter(p=>ids.has(p.a)&&ids.has(p.b)&&p.a!==p.b).filter(p=>{if(used.has(p.a)||used.has(p.b))return false;used.add(p.a);used.add(p.b);return true}).map(p=>({a:p.a,b:p.b,score:p.similarity,reason:p.reason||'',manual:false}));
+  original=pairs.map(p=>({...p}));selected=null;mode='pair';firstCorner=null;
+  $('modeTag').textContent='Online-KI · überprüfbare Vorschläge';
+  render();
+  const msg=[data.photo_quality,...(Array.isArray(data.ambiguities)?data.ambiguities.slice(0,2):[])].filter(Boolean).join(' — ');
+  status('KI: '+socks.length+' Socken erkannt, '+pairs.length+' Paarvorschläge. '+msg);
+ }catch(e){
+  status('KI nicht erreichbar: '+(e.message||'Netzwerk-/CORS-Fehler')+'. Offline-Erkennung bleibt verfügbar.','error');
+ }finally{$('aiBtn').disabled=false;$('aiBtn').textContent='🧠 Mit KI analysieren';}
+};
+if('serviceWorker' in navigator && location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}));
+
+</script></body></html>
