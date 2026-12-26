@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WegFuchs – Frei unterwegs. Gut verbunden.</title>
+  <meta name="description" content="WegFuchs (SafeFuchs): Frei unterwegs beim Joggen, E-Bike, Wandern oder Spaziergang – gut verbunden mit deinen Liebsten und voller Privatsphäre.">
+  <link rel="icon" href="/assets/wegfuchs.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Nunito"; font-weight: 400; src: url("/assets/fonts/nunito_regular.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Nunito"; font-weight: 600; src: url("/assets/fonts/nunito_semibold.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Nunito"; font-weight: 700; src: url("/assets/fonts/nunito_bold.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Nunito"; font-weight: 800; src: url("/assets/fonts/nunito_extrabold.ttf") format("truetype"); font-display: swap; }
+    :root {
+      --bg: #081220; --surface: #0f1d32; --card: #132540; --border: rgba(148,184,230,0.22);
+      --ink: #eef5ff; --muted: #9eb5d3; --gold: #f5b942; --gold-ink: #111c2d;
+      --emerald: #34d399; --sand: #f6f2e8; --sand-ink: #132540;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a { text-decoration: none; padding: 6px 12px; border-radius: 999px; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.08); color: var(--ink); }
+    .hero { padding: 36px 0 64px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.08; font-weight: 800; }
+    h1 span { color: var(--gold); display: block; }
+    .lead { margin: 0 0 28px; color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
+    .lead strong { color: var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none; border: 1.5px solid transparent; transition: transform 0.15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--gold-ink); }
+    .btn-emerald { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.45); color: var(--emerald); }
+    .btn-ghost { background: rgba(255,255,255,0.05); border-color: var(--border); color: var(--ink); }
+    .hero-emblem { display: flex; justify-content: center; }
+    .hero-emblem img { width: min(240px, 60vw); height: auto; border-radius: 52px; box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 60px rgba(245,185,66,0.18); }
+    .light-band { background: var(--sand); color: var(--sand-ink); padding: 60px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2dac9; border-radius: 24px; padding: 26px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card p { margin: 0; color: #40536d; font-size: 0.97rem; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #e8f1fb; color: #163761; margin-bottom: 10px; }
+    .honest { margin-top: 28px; background: #eef4fb; border-left: 4px solid #1b3a63; border-radius: 16px; padding: 18px 22px; color: #243b57; font-size: 0.94rem; }
+    footer { padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+    @media (max-width: 780px) { .hero { grid-template-columns: 1fr; text-align: left; } .hero-emblem { order: -1; justify-content: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/wegfuchs/"><img src="/assets/wegfuchs.svg" alt="WegFuchs"><span>WegFuchs</span></a>
+      <div class="nav-links">
+        <a href="/">Günter Struck</a>
+        <a class="active" href="/wegfuchs/">Übersicht</a>
+        <a href="/wegfuchs/app/">Web-App (iPhone &amp; Browser)</a>
+        <a href="/wegfuchs/datenschutz.html">Datenschutz</a>
+        <a href="/impressum.html">Impressum</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Volle Privatsphäre · EU-Hosting · Kostenlos</span>
+        <h1>Frei unterwegs.<span>Gut verbunden.</span></h1>
+        <p class="lead">
+          <strong>Du genießt deine Zeit draußen in voller Freiheit – und schenkst deinen Liebsten ein ruhiges Gefühl.</strong>
+          Und solltest du dich einmal nicht selbst melden können, weiß jemand rechtzeitig, wo du bist. Für aktive Senioren, E-Bike, Joggen, Wandern &amp; Spaziergänge – ganz ohne Standortverlauf.
+        </p>
+        <div class="actions">
+          <a class="btn btn-gold" href="/wegfuchs/app/">iPhone / Web-App öffnen (Vertrauensperson)</a>
+          <a class="btn btn-emerald" href="/seniorfuchs/">Zuhause: SeniorFuchs (ohne GPS) →</a>
+          <a class="btn btn-ghost" href="/wegfuchs/datenschutz.html">Datenschutzerklärung</a>
+          <a class="btn btn-ghost" href="mailto:gstruck@online.de?subject=WegFuchs">Frage stellen</a>
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <img src="/assets/wegfuchs.svg" alt="WegFuchs App-Symbol">
+      </div>
+    </section>
+  </div>
+
+  <section class="light-band">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#b45309;">Zwei entspannte Modi · Ein klares Versprechen</span>
+      <h2 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);">Dein Weg bleibt deiner – nur dein letzter Punkt zählt</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="pill">Modus 1 · Aktiv-Tour</span>
+          <h3>Ein Tipp &amp; frei los</h3>
+          <p>Dauer wählen (30–120 Min.) für E-Bike, Joggen, Wandern oder Spaziergang. Vor Ablauf bimmelt erst freundlich dein eigenes Handy – mit <strong>„+15 Min.“</strong> oder <strong>„Gut zurück“</strong> ist alles sofort geklärt.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Modus 2 · Heimzone</span>
+          <h3>Einmal einstellen &amp; Ruhe</h3>
+          <p>Markiere einmal deinen Heimbereich (150–500 m). Verlässt du ihn, bist du draußen automatisch gut verbunden – kommst du zurück, schaltet GPS sofort ab und dein letzter Punkt wird gelöscht.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Android &amp; iPhone</span>
+          <h3>In Sekunden per Code verbunden</h3>
+          <p>Bis zu 5 Liebste verbinden sich per QR-Code oder 6 Ziffern – auf Android oder direkt in der kostenlosen iPhone-/Browser-Web-App mit echten Push-Meldungen und direktem Karten-Link.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Volle Privatsphäre</span>
+          <h3>Kein Verlauf · Auto-Löschung</h3>
+          <p>Bewusst ohne SMS, ohne Adressbuch und ohne Werbung. Auf dem EU-Server (Cloudflare D1) liegt höchstens ein einziger aktueller Punkt – bei Rückkehr sofort und sonst nach spätestens 24 Std. gelöscht.</p>
+        </article>
+      </div>
+      <div class="honest">
+        <strong>Ehrlicher Hinweis:</strong> „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich, dass Aktivität, Heimkehr oder eine Bestätigung erkannt wurde – die Person sich bei Bedarf also selbst Hilfe holen kann. WegFuchs ist kein zertifizierter medizinischer Notruf (112).
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      WegFuchs / SafeFuchs · Ein privates Projekt von Günter Struck (Essen) · Kontakt: <a href="mailto:gstruck@online.de">gstruck@online.de</a> · <a href="/wegfuchs/datenschutz.html">Datenschutz</a> · <a href="/impressum.html">Impressum</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WegFuchs – Vertrauensperson (Web-App)</title>
+  <meta name="theme-color" content="#0f1d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/assets/wegfuchs.svg" type="image/svg+xml">
+  <link rel="manifest" href="/wegfuchs/app/manifest.webmanifest">
+  <link rel="stylesheet" href="/wegfuchs/app/app.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/wegfuchs.svg" alt="WegFuchs">
+        <div>
+          <h1 id="brandTitle">WegFuchs</h1>
+          <p id="brandSub">Vertrauensperson · Frei unterwegs. Gut verbunden.</p>
+        </div>
+      </div>
+      <button id="langToggle" class="lang-btn" type="button">EN</button>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Push-Karte -->
+    <section id="pushCard" class="card">
+      <h2 id="pushTitle">Push-Meldungen aktivieren</h2>
+      <p id="pushHint" class="muted">Auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern, dann hier Benachrichtigungen erlauben.</p>
+      <div id="pushBadge" class="pill pill-gold hidden"></div>
+      <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen aktivieren</button>
+    </section>
+
+    <!-- Verbundene Personen -->
+    <section id="travelersWrap" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></section>
+
+    <!-- Kopplungs-Karte -->
+    <section id="pairCard" class="card">
+      <h2 id="pairTitle">Mit einem Handy verbinden</h2>
+      <p id="pairHint" class="muted">Gib den 6-stelligen Code aus der WegFuchs-App ein – oder scanne einfach den QR-Code.</p>
+      <div>
+        <label class="field-label" for="codeInput" id="codeLabel">6-stelliger Code</label>
+        <input id="codeInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+      </div>
+      <div>
+        <label class="field-label" for="nameInput" id="nameLabel">Name (bleibt nur lokal auf deinem Gerät)</label>
+        <input id="nameInput" type="text" maxlength="40" placeholder="z. B. Günter / Mama">
+      </div>
+      <div>
+        <label class="field-label" for="phoneInput" id="phoneLabel">Telefonnummer für Direkt-Anruf (optional, nur lokal)</label>
+        <input id="phoneInput" type="tel" maxlength="30" placeholder="+49 ...">
+      </div>
+      <button id="pairBtn" class="btn btn-gold" type="button">Jetzt verbinden</button>
+    </section>
+
+    <div id="refreshRow" class="btn-row hidden">
+      <button id="refreshBtn" class="btn btn-ghost" type="button">Status aktualisieren</button>
+      <button id="showPairBtn" class="btn btn-ghost" type="button">+ Weiteres Handy</button>
+    </div>
+
+    <footer>
+      <p id="honestFoot" class="muted" style="font-size:0.78rem;margin-bottom:8px;">
+        „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).
+      </p>
+      <a href="/wegfuchs/">Übersicht</a> · <a href="/wegfuchs/datenschutz.html">Datenschutz</a> · <a href="mailto:gstruck@online.de">Kontakt</a>
+    </footer>
+  </main>
+
+  <script src="/wegfuchs/app/app.js"></script>
+</body>
+</html>
