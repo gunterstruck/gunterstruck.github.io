@@ -1,18 +1,33 @@
 {
+  "id": "/wegfuchs/app/",
   "name": "WegFuchs – Vertrauensperson",
   "short_name": "WegFuchs",
   "description": "Frei unterwegs. Gut verbunden. Status, Push-Meldungen & Karten-Link für verbundene Angehörige.",
+  "lang": "de",
   "start_url": "/wegfuchs/app/",
   "scope": "/wegfuchs/app/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#081220",
   "theme_color": "#0f1d32",
   "icons": [
     {
-      "src": "/assets/wegfuchs.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/wegfuchs/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/wegfuchs/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/wegfuchs/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

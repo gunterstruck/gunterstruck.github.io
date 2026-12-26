@@ -9,13 +9,19 @@
       brandTitle: "WegFuchs",
       brandSub: "Vertrauensperson · Frei unterwegs. Gut verbunden.",
       langBtn: "EN",
-      pushTitle: "Push-Meldungen aktivieren",
-      pushHint: "Auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern, dann hier Benachrichtigungen erlauben.",
-      pushActiveHint: "Hinweis für Desktop/Windows: Falls kein System-Banner erscheint, kurz „Bitte nicht stören“ prüfen – neue Meldungen erscheinen aber immer auch direkt oben in dieser App.",
-      pushBtn: "Benachrichtigungen aktivieren",
-      pushActive: "✓ Push-Meldungen im Browser aktiv",
-      localTestBtn: "🔔 Browser-Meldung lokal testen",
-      localTestTitle: "WegFuchs · Desktop-Test funktioniert",
+      pushTitle: "Push-Meldungen auf diesem Gerät",
+      pushHint: "Bitte aktiviere Benachrichtigungen, damit Probe-Nachrichten und Alarme sofort automatisch ankommen (auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern).",
+      pushDeniedHint: "Benachrichtigungen sind auf diesem Gerät aktuell blockiert. Öffne Android-Einstellungen → Apps → WegFuchs (bzw. Chrome) → Benachrichtigungen → Zulassen, und tippe dann unten auf „Push jetzt verbinden“.",
+      pushSyncHint: "Berechtigung ist erteilt – Push-Abo wird noch mit dem Server verbunden. Tippe kurz auf „Push jetzt verbinden“.",
+      pushActiveHint: "Push ist mit dem Server verbunden. Tipp: Unter Windows/Android ggf. „Bitte nicht stören“ prüfen – neue Meldungen erscheinen aber immer auch direkt oben in dieser App.",
+      pushBtn: "🔔 Benachrichtigungen jetzt erlauben",
+      pushBtnRetry: "🔄 Push jetzt verbinden",
+      pushBadgeOff: "⚠️ Push noch nicht aktiviert",
+      pushBadgeDenied: "⚠️ Benachrichtigungen blockiert",
+      pushBadgeSyncing: "⏳ Push noch nicht am Server registriert",
+      pushActive: "✓ Push-Meldungen aktiv (mit Server verbunden)",
+      localTestBtn: "🔔 Meldung auf diesem Gerät testen",
+      localTestTitle: "WegFuchs · Test-Meldung funktioniert",
       localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
       bannerNewBadge: "Neue Meldung",
       bannerAlertBadge: "BITTE NACHSEHEN",
@@ -69,22 +75,29 @@
       msgBadCode: "Bitte gib einen gültigen 6-stelligen Code ein.",
       msgErr: "Verbindung fehlgeschlagen – Code prüfen oder kurz später nochmal versuchen.",
       msgAckOk: "Danke! Alle anderen wissen jetzt Bescheid.",
-      msgPushOk: "Push-Meldungen sind aktiviert!",
-      msgPushDenied: "Benachrichtigungen wurden im Browser nicht erlaubt.",
-      msgLocalTestOk: "Lokale Test-Meldung ausgelöst – schau oben im Banner (und unten rechts in Windows).",
+      msgPushOk: "✓ Push-Meldungen sind aktiviert und am Server registriert!",
+      msgPushDenied: "Benachrichtigungen sind noch blockiert – bitte in den App-/Browser-Einstellungen zulassen.",
+      msgPushErrPrefix: "Push-Registrierung fehlgeschlagen: ",
+      msgLocalTestOk: "Lokale Test-Meldung ausgelöst – schau oben im Banner (und in der Statusleiste).",
       confirmUnlink: "Verbindung zu diesem Handy wirklich lösen?",
     },
     en: {
       brandTitle: "SafeFuchs",
       brandSub: "Trusted Contact · Free outdoors. Well connected.",
       langBtn: "DE",
-      pushTitle: "Enable push notifications",
-      pushHint: "On iPhone, first tap Share → Add to Home Screen, then enable notifications here.",
-      pushActiveHint: "Desktop tip: if an OS toast is hidden by Do Not Disturb, new alerts and tests always show right inside the live banner at the top of this app.",
-      pushBtn: "Enable notifications",
-      pushActive: "✓ Browser push notifications active",
-      localTestBtn: "🔔 Test browser notification locally",
-      localTestTitle: "SafeFuchs · Desktop test works",
+      pushTitle: "Push notifications on this device",
+      pushHint: "Please enable notifications so test notices and alerts arrive automatically right away (on iPhone, first tap Share → Add to Home Screen).",
+      pushDeniedHint: "Notifications are currently blocked on this device. Open Settings → Apps → SafeFuchs (or Chrome) → Notifications → Allow, then tap “Connect push now” below.",
+      pushSyncHint: "Permission is granted – push subscription still needs to sync with the server. Tap “Connect push now”.",
+      pushActiveHint: "Push is active and synced with the server. Tip: check Do Not Disturb if OS banners are hidden – live alerts always show right at the top of this app.",
+      pushBtn: "🔔 Allow notifications now",
+      pushBtnRetry: "🔄 Connect push now",
+      pushBadgeOff: "⚠️ Push not enabled yet",
+      pushBadgeDenied: "⚠️ Notifications blocked",
+      pushBadgeSyncing: "⏳ Push not synced to server yet",
+      pushActive: "✓ Push notifications active (synced with server)",
+      localTestBtn: "🔔 Test notification on this device",
+      localTestTitle: "SafeFuchs · Test notification works",
       localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
       bannerNewBadge: "New notice",
       bannerAlertBadge: "PLEASE CHECK IN",
@@ -138,9 +151,10 @@
       msgBadCode: "Please enter a valid 6-digit code.",
       msgErr: "Could not connect – please check the code and try again.",
       msgAckOk: "Thank you! Everyone else has been informed.",
-      msgPushOk: "Push notifications enabled!",
-      msgPushDenied: "Notifications were not allowed by the browser.",
-      msgLocalTestOk: "Local test triggered – check the banner above (and your OS notification area).",
+      msgPushOk: "✓ Push notifications enabled and synced with server!",
+      msgPushDenied: "Notifications are blocked – please allow them in your app/browser settings.",
+      msgPushErrPrefix: "Push setup failed: ",
+      msgLocalTestOk: "Local test triggered – check the banner above (and your notification shade).",
       confirmUnlink: "Unlink this phone?",
     },
   };
@@ -175,6 +189,8 @@
   }
 
   const state = loadState();
+  let serverHasPushToken = false;
+  let autoSyncInFlight = false;
   const $ = (id) => document.getElementById(id);
   const t = () => STRINGS[state.locale === "en" ? "en" : "de"];
 
@@ -247,7 +263,7 @@
     el.textContent = msg;
     el.className = "toast show" + (isErr ? " err" : "");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => { el.className = "toast"; }, 4800);
+    showToast._tid = setTimeout(() => { el.className = "toast"; }, 5600);
   }
 
   function fmtTime(ms) {
@@ -258,6 +274,59 @@
     });
   }
 
+  function renderPushCardState() {
+    const s = t();
+    const card = $("pushCard");
+    const badge = $("pushBadge");
+    const hint = $("pushHint");
+    const btn = $("enablePushBtn");
+    const testBtn = $("localPushTestBtn");
+
+    card.classList.remove("push-card-warn", "push-card-denied");
+
+    const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+    if (!supported) {
+      badge.classList.add("hidden");
+      hint.textContent = s.pushUnsupported;
+      btn.classList.add("hidden");
+      testBtn.classList.add("hidden");
+      return;
+    }
+
+    const perm = Notification.permission;
+    if (perm === "granted" && serverHasPushToken) {
+      badge.textContent = s.pushActive;
+      badge.className = "pill pill-ok";
+      hint.textContent = s.pushActiveHint;
+      btn.classList.add("hidden");
+      testBtn.classList.remove("hidden");
+    } else if (perm === "denied") {
+      card.classList.add("push-card-denied");
+      badge.textContent = s.pushBadgeDenied;
+      badge.className = "pill pill-alert";
+      hint.textContent = s.pushDeniedHint;
+      btn.textContent = s.pushBtnRetry;
+      btn.classList.remove("hidden");
+      testBtn.classList.add("hidden");
+    } else if (perm === "granted" && !serverHasPushToken) {
+      card.classList.add("push-card-warn");
+      badge.textContent = s.pushBadgeSyncing;
+      badge.className = "pill pill-gold";
+      hint.textContent = s.pushSyncHint;
+      btn.textContent = s.pushBtnRetry;
+      btn.classList.remove("hidden");
+      testBtn.classList.add("hidden");
+    } else {
+      card.classList.add("push-card-warn");
+      badge.textContent = s.pushBadgeOff;
+      badge.className = "pill pill-gold";
+      hint.textContent = s.pushHint;
+      btn.textContent = s.pushBtn;
+      btn.classList.remove("hidden");
+      testBtn.classList.add("hidden");
+    }
+  }
+
   function applyTexts() {
     const s = t();
     document.documentElement.lang = state.locale;
@@ -265,8 +334,6 @@
     $("brandSub").textContent = s.brandSub;
     $("langToggle").textContent = s.langBtn;
     $("pushTitle").textContent = s.pushTitle;
-    $("pushHint").textContent = state.pushSubscribed ? s.pushActiveHint : s.pushHint;
-    $("enablePushBtn").textContent = s.pushBtn;
     $("localPushTestBtn").textContent = s.localTestBtn;
     $("pairTitle").textContent = s.pairTitle;
     $("pairHint").textContent = s.pairHint;
@@ -277,12 +344,7 @@
     $("refreshBtn").textContent = s.refreshBtn;
     $("showPairBtn").textContent = s.addAnotherBtn;
     $("honestFoot").textContent = s.honestFoot;
-    if (state.pushSubscribed) {
-      $("pushBadge").textContent = s.pushActive;
-      $("pushBadge").className = "pill pill-ok";
-      $("enablePushBtn").classList.add("hidden");
-      $("localPushTestBtn").classList.remove("hidden");
-    }
+    renderPushCardState();
   }
 
   async function api(path, method = "GET", body = null) {
@@ -297,7 +359,10 @@
     if (body) opts.body = JSON.stringify(body);
     const resp = await fetch(API_BASE + path, opts);
     const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) throw new Error(data.error || "http_" + resp.status);
+    if (!resp.ok) {
+      const detail = data.host ? `${data.error} (${data.host})` : (data.error || "http_" + resp.status);
+      throw new Error(detail);
+    }
     return data;
   }
 
@@ -309,7 +374,11 @@
       locale: state.locale,
     };
     if (webPushSubscription !== undefined) payload.webPushSubscription = webPushSubscription;
-    await api("/api/v1/devices/register", "POST", payload);
+    const res = await api("/api/v1/devices/register", "POST", payload);
+    if (typeof res.hasPushToken === "boolean") {
+      serverHasPushToken = res.hasPushToken;
+    }
+    return res;
   }
 
   function urlBase64ToUint8Array(base64String) {
@@ -321,18 +390,27 @@
     return out;
   }
 
-  async function enableWebPush() {
+  async function subscribeAndUploadPush({ interactive = true } = {}) {
     const s = t();
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      showToast(s.pushUnsupported, true);
-      return;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      if (interactive) showToast(s.pushUnsupported, true);
+      return false;
     }
     try {
-      const perm = await Notification.requestPermission();
+      let perm = Notification.permission;
       if (perm !== "granted") {
-        showToast(s.msgPushDenied, true);
-        return;
+        if (!interactive) return false;
+        perm = await Notification.requestPermission();
       }
+      if (perm !== "granted") {
+        serverHasPushToken = false;
+        state.pushSubscribed = false;
+        saveState(state);
+        renderPushCardState();
+        if (interactive) showToast(s.msgPushDenied, true);
+        return false;
+      }
+
       const reg = await navigator.serviceWorker.ready;
       const { vapidPublicKey } = await api("/api/v1/webpush/vapid", "GET");
       let sub = await reg.pushManager.getSubscription();
@@ -342,13 +420,34 @@
           applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
         });
       }
-      await ensureRegistered(sub.toJSON());
-      state.pushSubscribed = true;
+      const regRes = await ensureRegistered(sub.toJSON());
+      serverHasPushToken = Boolean(regRes.hasPushToken);
+      state.pushSubscribed = serverHasPushToken;
       saveState(state);
-      applyTexts();
-      showToast(s.msgPushOk);
-    } catch {
-      showToast(s.msgErr, true);
+      renderPushCardState();
+      if (interactive) showToast(s.msgPushOk);
+      return serverHasPushToken;
+    } catch (e) {
+      serverHasPushToken = false;
+      renderPushCardState();
+      if (interactive) showToast(s.msgPushErrPrefix + (e?.message || "unbekannt"), true);
+      return false;
+    }
+  }
+
+  async function selfHealPushIfPermitted() {
+    if (autoSyncInFlight) return;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+    if (Notification.permission !== "granted") {
+      renderPushCardState();
+      return;
+    }
+    if (serverHasPushToken) return;
+    autoSyncInFlight = true;
+    try {
+      await subscribeAndUploadPush({ interactive: false });
+    } finally {
+      autoSyncInFlight = false;
     }
   }
 
@@ -365,7 +464,8 @@
         const reg = await navigator.serviceWorker.ready;
         await reg.showNotification(s.localTestTitle, {
           body: s.localTestBody,
-          icon: "/assets/wegfuchs.svg",
+          icon: "/wegfuchs/app/icon-192.png",
+          badge: "/wegfuchs/app/icon-192.png",
           tag: "wegfuchs-local-test",
           renotify: true,
         });
@@ -376,6 +476,7 @@
 
   function detectNewIncomingEvents(travelers, serverTimeMs) {
     const s = t();
+    const nowRef = Number(serverTimeMs || Date.now());
     let maxSeen = Number(state.lastSeenEventMs || 0);
     const isFirstSync = maxSeen === 0;
     let newestNotable = null;
@@ -385,9 +486,11 @@
       const who = prof.name || s.defaultName;
       for (const ev of tr.recentEvents || []) {
         const ts = Number(ev.createdAtMs || 0);
+        const isNotableKind = ["test_alert", "alert_triggered", "all_clear", "battery_low", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind);
+        const isVeryRecentAlertOrTest = (ev.kind === "test_alert" || ev.kind === "alert_triggered") && (nowRef - ts <= 90_000);
         if (ts > maxSeen) {
           maxSeen = ts;
-          if (!isFirstSync && ["test_alert", "alert_triggered", "all_clear", "battery_low", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
+          if (isNotableKind && (!isFirstSync || isVeryRecentAlertOrTest)) {
             if (!newestNotable || ts > newestNotable.ts) {
               newestNotable = {
                 ts,
@@ -402,7 +505,7 @@
       }
     }
 
-    const nextWatermark = isFirstSync ? Math.max(maxSeen, Number(serverTimeMs || Date.now())) : maxSeen;
+    const nextWatermark = isFirstSync ? Math.max(maxSeen, nowRef) : maxSeen;
     if (nextWatermark > Number(state.lastSeenEventMs || 0)) {
       state.lastSeenEventMs = nextWatermark;
       saveState(state);
@@ -548,6 +651,15 @@
     try {
       await ensureRegistered();
       const data = await api("/api/v1/trusted/status", "GET");
+      if (typeof data.hasPushToken === "boolean") {
+        serverHasPushToken = data.hasPushToken;
+        state.pushSubscribed = serverHasPushToken;
+        saveState(state);
+      }
+      renderPushCardState();
+      if (!serverHasPushToken) {
+        selfHealPushIfPermitted();
+      }
       const travelers = data.travelers || [];
       detectNewIncomingEvents(travelers, data.serverTimeMs);
       renderTravelers(travelers);
@@ -571,6 +683,11 @@
       $("codeInput").value = "";
       delete $("pairCard").dataset.manualOpen;
       showToast(s.msgPaired);
+
+      // Direkt im Klick-Kontext Push-Rechte anfragen bzw. zum Server synchronisieren!
+      if ("Notification" in window && Notification.permission !== "denied") {
+        await subscribeAndUploadPush({ interactive: true });
+      }
       await refreshStatus();
     } catch {
       showToast(s.msgErr, true);
@@ -591,21 +708,11 @@
             mapUrl: p.mapUrl || null,
             timestampMs: p.sentAtMs || Date.now(),
           });
-          // Merke Zeitstempel, damit der 15s-Poll nicht sofort doppelt auslöst
           state.lastSeenEventMs = Math.max(Number(state.lastSeenEventMs || 0), Number(p.sentAtMs || Date.now()));
           saveState(state);
           refreshStatus();
         }
       });
-      navigator.serviceWorker.ready.then((reg) =>
-        reg.pushManager?.getSubscription().then((sub) => {
-          if (sub) {
-            state.pushSubscribed = true;
-            saveState(state);
-            applyTexts();
-          }
-        }),
-      ).catch(() => {});
     }
 
     const params = new URLSearchParams(location.search);
@@ -625,7 +732,7 @@
       applyTexts();
       refreshStatus();
     });
-    $("enablePushBtn").addEventListener("click", enableWebPush);
+    $("enablePushBtn").addEventListener("click", () => subscribeAndUploadPush({ interactive: true }));
     $("localPushTestBtn").addEventListener("click", triggerLocalBrowserTest);
     $("pairBtn").addEventListener("click", redeemCode);
     $("refreshBtn").addEventListener("click", refreshStatus);
@@ -634,7 +741,14 @@
       $("pairCard").classList.toggle("hidden");
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshStatus();
+      }
+    });
+
     await refreshStatus();
+    await selfHealPushIfPermitted();
     setInterval(refreshStatus, 15000);
   }
 

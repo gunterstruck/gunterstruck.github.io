@@ -36,6 +36,8 @@ body {
   display: flex; flex-direction: column; gap: 12px;
 }
 .card.alert-card { border: 2px solid var(--red); background: linear-gradient(180deg, rgba(127,29,29,0.52), var(--card)); }
+.card.push-card-warn { border: 2px solid var(--gold); background: linear-gradient(180deg, rgba(245,185,66,0.14), var(--card)); }
+.card.push-card-denied { border: 2px solid var(--red); background: linear-gradient(180deg, rgba(239,68,68,0.18), var(--card)); }
 .card h2 { margin: 0; font-size: 1.2rem; }
 .muted { color: var(--muted); font-size: 0.92rem; margin: 0; }
 .banner {

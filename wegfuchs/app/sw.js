@@ -1,10 +1,13 @@
-const CACHE_NAME = "wegfuchs-pwa-v6";
+const CACHE_NAME = "wegfuchs-pwa-v7";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
   "/wegfuchs/app/app.css",
   "/wegfuchs/app/app.js",
   "/wegfuchs/app/manifest.webmanifest",
+  "/wegfuchs/app/icon-192.png",
+  "/wegfuchs/app/icon-512.png",
+  "/wegfuchs/app/apple-touch-icon-180.png",
   "/assets/wegfuchs.svg",
 ];
 
@@ -66,7 +69,8 @@ self.addEventListener("push", (event) => {
 
   const showPromise = self.registration.showNotification(payload.title || "WegFuchs", {
     body: payload.body || "",
-    icon: "/assets/wegfuchs.svg",
+    icon: "/wegfuchs/app/icon-192.png",
+    badge: "/wegfuchs/app/icon-192.png",
     tag,
     renotify: true,
     requireInteraction: isCritical,
