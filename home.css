@@ -1669,6 +1669,10 @@ h3 {
     gap: 1.35rem;
   }
 
+  .span-12 {
+    grid-column: span 12;
+  }
+
   .span-7 {
     grid-column: span 7;
   }

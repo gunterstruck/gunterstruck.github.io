@@ -62,6 +62,8 @@
         alert_triggered: "Alarm ausgelöst – bitte kurz nachsehen!",
         alert_ack: "Übernommen („Ich kümmere mich“)",
         test_alert: "Probe-Nachricht angekommen – Eure Verbindung steht!",
+        battery_low: "🔋 Akku niedrig (< 15 %) – letzter Punkt gesichert",
+        battery_ok: "🔋 Akku lädt wieder",
       },
       msgPaired: "Verbunden! Eure Verbindung steht.",
       msgBadCode: "Bitte gib einen gültigen 6-stelligen Code ein.",
@@ -129,6 +131,8 @@
         alert_triggered: "Alert triggered – please check in!",
         alert_ack: "Handled (“I'm on it”)",
         test_alert: "Test notice received – your link is live!",
+        battery_low: "🔋 Low battery (< 15%) – latest spot saved",
+        battery_ok: "🔋 Battery charging again",
       },
       msgPaired: "Connected! Your link is active.",
       msgBadCode: "Please enter a valid 6-digit code.",
@@ -383,7 +387,7 @@
         const ts = Number(ev.createdAtMs || 0);
         if (ts > maxSeen) {
           maxSeen = ts;
-          if (!isFirstSync && ["test_alert", "alert_triggered", "all_clear", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
+          if (!isFirstSync && ["test_alert", "alert_triggered", "all_clear", "battery_low", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
             if (!newestNotable || ts > newestNotable.ts) {
               newestNotable = {
                 ts,
