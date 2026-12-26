@@ -13,14 +13,13 @@
       pushHint: "Bitte aktiviere Benachrichtigungen, damit Probe-Nachrichten und Alarme sofort automatisch ankommen (auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern).",
       pushDeniedHint: "Benachrichtigungen sind auf diesem Gerät aktuell blockiert. Öffne Android-Einstellungen → Apps → WegFuchs (bzw. Chrome) → Benachrichtigungen → Zulassen, und tippe dann unten auf „Push jetzt verbinden“.",
       pushSyncHint: "Berechtigung ist erteilt – Push-Abo wird noch mit dem Server verbunden. Tippe kurz auf „Push jetzt verbinden“.",
-      pushActiveHint: "Push ist mit dem Server verbunden. Tipp: Unter Windows/Android ggf. „Bitte nicht stören“ prüfen – neue Meldungen erscheinen aber immer auch direkt oben in dieser App.",
       pushBtn: "🔔 Benachrichtigungen jetzt erlauben",
       pushBtnRetry: "🔄 Push jetzt verbinden",
       pushBadgeOff: "⚠️ Push noch nicht aktiviert",
       pushBadgeDenied: "⚠️ Benachrichtigungen blockiert",
       pushBadgeSyncing: "⏳ Push noch nicht am Server registriert",
-      pushActive: "✓ Push-Meldungen aktiv (mit Server verbunden)",
-      localTestBtn: "🔔 Meldung auf diesem Gerät testen",
+      pushActiveShort: "✓ Push-Meldungen aktiv",
+      localTestBtnShort: "🔔 Test",
       localTestTitle: "WegFuchs · Test-Meldung funktioniert",
       localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
       bannerNewBadge: "Neue Meldung",
@@ -89,14 +88,13 @@
       pushHint: "Please enable notifications so test notices and alerts arrive automatically right away (on iPhone, first tap Share → Add to Home Screen).",
       pushDeniedHint: "Notifications are currently blocked on this device. Open Settings → Apps → SafeFuchs (or Chrome) → Notifications → Allow, then tap “Connect push now” below.",
       pushSyncHint: "Permission is granted – push subscription still needs to sync with the server. Tap “Connect push now”.",
-      pushActiveHint: "Push is active and synced with the server. Tip: check Do Not Disturb if OS banners are hidden – live alerts always show right at the top of this app.",
       pushBtn: "🔔 Allow notifications now",
       pushBtnRetry: "🔄 Connect push now",
       pushBadgeOff: "⚠️ Push not enabled yet",
       pushBadgeDenied: "⚠️ Notifications blocked",
       pushBadgeSyncing: "⏳ Push not synced to server yet",
-      pushActive: "✓ Push notifications active (synced with server)",
-      localTestBtn: "🔔 Test notification on this device",
+      pushActiveShort: "✓ Push active",
+      localTestBtnShort: "🔔 Test",
       localTestTitle: "SafeFuchs · Test notification works",
       localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
       bannerNewBadge: "New notice",
@@ -176,6 +174,8 @@
       locale: (navigator.language || "de").toLowerCase().startsWith("en") ? "en" : "de",
       profiles: {},
       pushSubscribed: false,
+      registered: false,
+      lastTravelers: [],
       lastSeenEventMs: 0,
     };
     saveState(fresh);
@@ -189,8 +189,12 @@
   }
 
   const state = loadState();
-  let serverHasPushToken = false;
+  // Optimistische Initialisierung aus localStorage: verhindert jedes Aufblitzen beim Öffnen!
+  let serverHasPushToken = Boolean(state.pushSubscribed);
+  let initialSyncDone = false;
   let autoSyncInFlight = false;
+  let lastTravelersSig = "";
+
   const $ = (id) => document.getElementById(id);
   const t = () => STRINGS[state.locale === "en" ? "en" : "de"];
 
@@ -282,7 +286,7 @@
     const btn = $("enablePushBtn");
     const testBtn = $("localPushTestBtn");
 
-    card.classList.remove("push-card-warn", "push-card-denied");
+    card.classList.remove("hidden", "push-card-warn", "push-card-denied", "push-card-compact");
 
     const supported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
     if (!supported) {
@@ -295,24 +299,31 @@
 
     const perm = Notification.permission;
     if (perm === "granted" && serverHasPushToken) {
-      badge.textContent = s.pushActive;
+      // Ruhiger, schmaler Status-Balken ganz unten – kein Layout-Springen beim Öffnen!
+      card.classList.add("push-card-compact");
+      badge.textContent = s.pushActiveShort;
       badge.className = "pill pill-ok";
-      hint.textContent = s.pushActiveHint;
       btn.classList.add("hidden");
+      testBtn.textContent = s.localTestBtnShort;
       testBtn.classList.remove("hidden");
+    } else if (perm === "granted" && !serverHasPushToken) {
+      // Solange der stille Start-Sync noch läuft, KEINE gelbe Warnkarte kurz aufblitzen lassen!
+      if (!initialSyncDone || autoSyncInFlight) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.add("push-card-warn");
+      badge.textContent = s.pushBadgeSyncing;
+      badge.className = "pill pill-gold";
+      hint.textContent = s.pushSyncHint;
+      btn.textContent = s.pushBtnRetry;
+      btn.classList.remove("hidden");
+      testBtn.classList.add("hidden");
     } else if (perm === "denied") {
       card.classList.add("push-card-denied");
       badge.textContent = s.pushBadgeDenied;
       badge.className = "pill pill-alert";
       hint.textContent = s.pushDeniedHint;
-      btn.textContent = s.pushBtnRetry;
-      btn.classList.remove("hidden");
-      testBtn.classList.add("hidden");
-    } else if (perm === "granted" && !serverHasPushToken) {
-      card.classList.add("push-card-warn");
-      badge.textContent = s.pushBadgeSyncing;
-      badge.className = "pill pill-gold";
-      hint.textContent = s.pushSyncHint;
       btn.textContent = s.pushBtnRetry;
       btn.classList.remove("hidden");
       testBtn.classList.add("hidden");
@@ -334,7 +345,7 @@
     $("brandSub").textContent = s.brandSub;
     $("langToggle").textContent = s.langBtn;
     $("pushTitle").textContent = s.pushTitle;
-    $("localPushTestBtn").textContent = s.localTestBtn;
+    $("localPushTestBtn").textContent = s.localTestBtnShort;
     $("pairTitle").textContent = s.pairTitle;
     $("pairHint").textContent = s.pairHint;
     $("codeLabel").textContent = s.codeLabel;
@@ -361,7 +372,9 @@
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok) {
       const detail = data.host ? `${data.error} (${data.host})` : (data.error || "http_" + resp.status);
-      throw new Error(detail);
+      const err = new Error(detail);
+      err.status = resp.status;
+      throw err;
     }
     return data;
   }
@@ -375,9 +388,12 @@
     };
     if (webPushSubscription !== undefined) payload.webPushSubscription = webPushSubscription;
     const res = await api("/api/v1/devices/register", "POST", payload);
+    state.registered = true;
     if (typeof res.hasPushToken === "boolean") {
       serverHasPushToken = res.hasPushToken;
+      state.pushSubscribed = serverHasPushToken;
     }
+    saveState(state);
     return res;
   }
 
@@ -448,6 +464,7 @@
       await subscribeAndUploadPush({ interactive: false });
     } finally {
       autoSyncInFlight = false;
+      renderPushCardState();
     }
   }
 
@@ -465,7 +482,7 @@
         await reg.showNotification(s.localTestTitle, {
           body: s.localTestBody,
           icon: "/wegfuchs/app/icon-192.png",
-          badge: "/wegfuchs/app/icon-192.png",
+          badge: "/wegfuchs/app/badge-96.png",
           tag: "wegfuchs-local-test",
           renotify: true,
         });
@@ -523,19 +540,33 @@
     }
   }
 
-  function renderTravelers(travelers) {
+  function renderTravelers(travelers, { isCacheHydration = false } = {}) {
     const s = t();
     const wrap = $("travelersWrap");
-    wrap.innerHTML = "";
+
     if (!travelers || travelers.length === 0) {
+      wrap.innerHTML = "";
       wrap.classList.add("hidden");
-      $("pairCard").classList.remove("hidden");
       $("refreshRow").classList.add("hidden");
+      lastTravelersSig = "";
+      // Beim allerersten Cache-Start nach Update nicht kurz die Kopplungskarte aufblitzen lassen,
+      // falls lokal bereits gekoppelte Profile existieren:
+      const hasKnownProfiles = Object.keys(state.profiles || {}).length > 0;
+      if (!isCacheHydration || !hasKnownProfiles || $("pairCard").dataset.manualOpen) {
+        $("pairCard").classList.remove("hidden");
+      }
       return;
     }
+
     wrap.classList.remove("hidden");
     $("refreshRow").classList.remove("hidden");
     if (!$("pairCard").dataset.manualOpen) $("pairCard").classList.add("hidden");
+
+    const sig = JSON.stringify(travelers) + "|" + state.locale + "|" + JSON.stringify(state.profiles || {});
+    if (sig === lastTravelersSig) return;
+    lastTravelersSig = sig;
+
+    wrap.innerHTML = "";
 
     travelers.forEach((tr) => {
       const prof = state.profiles[tr.deviceId] || {};
@@ -634,6 +665,7 @@
         try {
           await api("/api/v1/pair/unlink", "POST", { partnerDeviceId: btn.dataset.unlink });
           delete state.profiles[btn.dataset.unlink];
+          state.lastTravelers = (state.lastTravelers || []).filter((x) => x.deviceId !== btn.dataset.unlink);
           saveState(state);
           await refreshStatus();
         } catch {
@@ -647,23 +679,45 @@
     return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  async function fetchTrustedStatusFast() {
+    if (!state.registered && !state.pushSubscribed) {
+      await ensureRegistered();
+      return api("/api/v1/trusted/status", "GET");
+    }
+    try {
+      return await api("/api/v1/trusted/status", "GET");
+    } catch (e) {
+      if (e && (e.status === 401 || e.status === 403 || e.status === 404)) {
+        await ensureRegistered();
+        return api("/api/v1/trusted/status", "GET");
+      }
+      throw e;
+    }
+  }
+
   async function refreshStatus() {
     try {
-      await ensureRegistered();
-      const data = await api("/api/v1/trusted/status", "GET");
+      const data = await fetchTrustedStatusFast();
+      state.registered = true;
       if (typeof data.hasPushToken === "boolean") {
         serverHasPushToken = data.hasPushToken;
         state.pushSubscribed = serverHasPushToken;
-        saveState(state);
-      }
-      renderPushCardState();
-      if (!serverHasPushToken) {
-        selfHealPushIfPermitted();
       }
       const travelers = data.travelers || [];
+      state.lastTravelers = travelers;
+      saveState(state);
+
+      if (!serverHasPushToken) {
+        await selfHealPushIfPermitted();
+      }
+      initialSyncDone = true;
+      renderPushCardState();
       detectNewIncomingEvents(travelers, data.serverTimeMs);
       renderTravelers(travelers);
-    } catch {}
+    } catch {
+      initialSyncDone = true;
+      renderPushCardState();
+    }
   }
 
   async function redeemCode() {
@@ -695,7 +749,18 @@
   }
 
   async function init() {
+    // 1. Synchroner Erst-Render aus lokalem Speicher BEVOR der erste Frame malt (0 ms, 0 Flackern!)
+    const params = new URLSearchParams(location.search);
+    const urlCode = (params.get("code") || "").replace(/\D/g, "");
+    if (urlCode.length === 6) {
+      $("codeInput").value = urlCode;
+      $("pairCard").dataset.manualOpen = "1";
+      $("pairCard").classList.remove("hidden");
+    }
+
     applyTexts();
+    renderTravelers(Array.isArray(state.lastTravelers) ? state.lastTravelers : [], { isCacheHydration: true });
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/wegfuchs/app/sw.js").catch(() => {});
       navigator.serviceWorker.addEventListener("message", (ev) => {
@@ -715,21 +780,15 @@
       });
     }
 
-    const params = new URLSearchParams(location.search);
-    const urlCode = (params.get("code") || "").replace(/\D/g, "");
-    if (urlCode.length === 6) {
-      $("codeInput").value = urlCode;
-      $("pairCard").dataset.manualOpen = "1";
-      $("pairCard").classList.remove("hidden");
-    }
-
     $("bannerCloseBtn").addEventListener("click", () => {
       $("incomingBanner").classList.add("hidden");
     });
     $("langToggle").addEventListener("click", () => {
       state.locale = state.locale === "en" ? "de" : "en";
       saveState(state);
+      lastTravelersSig = "";
       applyTexts();
+      renderTravelers(Array.isArray(state.lastTravelers) ? state.lastTravelers : []);
       refreshStatus();
     });
     $("enablePushBtn").addEventListener("click", () => subscribeAndUploadPush({ interactive: true }));
@@ -737,8 +796,14 @@
     $("pairBtn").addEventListener("click", redeemCode);
     $("refreshBtn").addEventListener("click", refreshStatus);
     $("showPairBtn").addEventListener("click", () => {
-      $("pairCard").dataset.manualOpen = "1";
-      $("pairCard").classList.toggle("hidden");
+      const willOpen = $("pairCard").classList.contains("hidden");
+      if (willOpen) {
+        $("pairCard").dataset.manualOpen = "1";
+        $("pairCard").classList.remove("hidden");
+      } else {
+        delete $("pairCard").dataset.manualOpen;
+        $("pairCard").classList.add("hidden");
+      }
     });
 
     document.addEventListener("visibilitychange", () => {
@@ -747,8 +812,8 @@
       }
     });
 
+    // 2. Stiller Hintergrund-Abgleich mit EU-Server (aktualisiert Daten ohne Layout-Sprung)
     await refreshStatus();
-    await selfHealPushIfPermitted();
     setInterval(refreshStatus, 15000);
   }
 

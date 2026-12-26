@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v7";
+const CACHE_NAME = "wegfuchs-pwa-v8";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
@@ -8,12 +8,24 @@ const APP_SHELL = [
   "/wegfuchs/app/icon-192.png",
   "/wegfuchs/app/icon-512.png",
   "/wegfuchs/app/apple-touch-icon-180.png",
+  "/wegfuchs/app/badge-96.png",
   "/assets/wegfuchs.svg",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          APP_SHELL.map((url) =>
+            fetch(new Request(url, { cache: "reload" }))
+              .then((resp) => (resp.ok ? cache.put(url, resp) : undefined))
+              .catch(() => undefined),
+          ),
+        ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -31,16 +43,23 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Stale-while-revalidate (spec-konform): sofortiger, ruhiger App-Start + stilles Cache-Update im Hintergrund
+  const networkPromise = fetch(req)
+    .then(async (resp) => {
+      if (resp && resp.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(req, resp.clone());
+      }
+      return resp;
+    })
+    .catch(() => null);
+
+  event.waitUntil(networkPromise);
   event.respondWith(
-    fetch(req)
-      .then((resp) => {
-        if (resp.ok) {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return resp;
-      })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("/wegfuchs/app/index.html"))),
+    caches
+      .match(req)
+      .then((cached) => cached || networkPromise.then((fresh) => fresh || caches.match("/wegfuchs/app/index.html"))),
   );
 });
 
@@ -70,7 +89,7 @@ self.addEventListener("push", (event) => {
   const showPromise = self.registration.showNotification(payload.title || "WegFuchs", {
     body: payload.body || "",
     icon: "/wegfuchs/app/icon-192.png",
-    badge: "/wegfuchs/app/icon-192.png",
+    badge: "/wegfuchs/app/badge-96.png",
     tag,
     renotify: true,
     requireInteraction: isCritical,

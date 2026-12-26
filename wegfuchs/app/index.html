@@ -29,7 +29,7 @@
     <div id="srLive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Sichtbares Inline-Meldungs-Banner (erscheint bei Push ODER Status-Aktualisierung, auch bei Windows „Bitte nicht stören“) -->
+    <!-- Sichtbares Inline-Meldungs-Banner (erscheint bei Push ODER Status-Aktualisierung) -->
     <section id="incomingBanner" class="card banner hidden" role="region" aria-label="Neue Meldung">
       <div class="banner-head">
         <span id="bannerBadge" class="pill pill-emerald">Neue Meldung</span>
@@ -41,20 +41,22 @@
       <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 Standort auf Karte öffnen ↗</a>
     </section>
 
-    <!-- Push-Karte -->
-    <section id="pushCard" class="card">
-      <h2 id="pushTitle">Push-Meldungen aktivieren</h2>
-      <p id="pushHint" class="muted">Auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern, dann hier Benachrichtigungen erlauben.</p>
-      <div id="pushBadge" class="pill pill-gold hidden"></div>
-      <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen aktivieren</button>
-      <button id="localPushTestBtn" class="btn btn-ghost hidden" type="button">🔔 Browser-Meldung lokal testen</button>
+    <!-- Push-Karte (startet hidden; app.js setzt synchron vor erstem Paint den exakten Zustand – kein Layout-Springen) -->
+    <section id="pushCard" class="card hidden">
+      <div class="push-compact-row">
+        <div id="pushBadge" class="pill pill-gold hidden"></div>
+        <button id="localPushTestBtn" class="btn btn-ghost btn-compact hidden" type="button">🔔 Test</button>
+      </div>
+      <h2 id="pushTitle">Push-Meldungen auf diesem Gerät</h2>
+      <p id="pushHint" class="muted"></p>
+      <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen erlauben</button>
     </section>
 
     <!-- Verbundene Personen -->
-    <section id="travelersWrap" class="hidden" style="display:flex;flex-direction:column;gap:14px;"></section>
+    <section id="travelersWrap" class="travelers-wrap hidden"></section>
 
-    <!-- Kopplungs-Karte -->
-    <section id="pairCard" class="card">
+    <!-- Kopplungs-Karte (startet hidden; nur sichtbar wenn kein Handy gekoppelt oder manuell geöffnet) -->
+    <section id="pairCard" class="card hidden">
       <h2 id="pairTitle">Mit einem Handy verbinden</h2>
       <p id="pairHint" class="muted">Gib den 6-stelligen Code aus der WegFuchs-App ein – oder scanne einfach den QR-Code.</p>
       <div>
