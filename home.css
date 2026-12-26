@@ -1679,6 +1679,20 @@ h3 {
   margin-block-start: 0.9rem;
   color: var(--muted);
   font-size: 0.93rem;
+  line-height: 1.62;
+}
+
+.quote-box .nowrap-link {
+  white-space: nowrap;
+}
+
+.quote-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  margin-block-start: 0.65rem;
+  font-weight: 800;
 }
 
 .story-text {
