@@ -14,6 +14,10 @@ body {
   background: radial-gradient(circle at 20% 0%, #122a4d 0%, var(--bg) 60%);
   color: var(--ink); line-height: 1.5; min-height: 100vh; padding: 18px 14px 48px;
 }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 .app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -34,11 +38,38 @@ body {
 .card.alert-card { border: 2px solid var(--red); background: linear-gradient(180deg, rgba(127,29,29,0.52), var(--card)); }
 .card h2 { margin: 0; font-size: 1.2rem; }
 .muted { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.banner {
+  border: 2px solid var(--emerald);
+  background: linear-gradient(180deg, rgba(16,82,66,0.56), var(--card));
+  box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+  animation: bannerIn 240ms ease-out;
+}
+.banner.banner-critical {
+  border-color: var(--red);
+  background: linear-gradient(180deg, rgba(153,27,27,0.68), var(--card));
+}
+.banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.banner-meta { font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+.icon-close {
+  background: rgba(255,255,255,0.09); border: 1px solid var(--border); color: var(--ink);
+  width: 34px; height: 34px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-close:focus-visible, .btn:focus-visible, .lang-btn:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 2px;
+}
+@keyframes bannerIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner { animation: none; }
+}
 .pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
   font-weight: 800; font-size: 0.88rem; width: fit-content;
 }
-.pill-ok { background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
+.pill-ok, .pill-emerald { background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
 .pill-gold { background: rgba(245,185,66,0.16); color: var(--gold); border: 1px solid rgba(245,185,66,0.45); }
 .pill-alert { background: var(--red-bg); color: #fecaca; border: 1px solid var(--red); }
 .field-label { font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }

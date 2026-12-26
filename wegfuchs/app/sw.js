@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v1";
+const CACHE_NAME = "wegfuchs-pwa-v2";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",

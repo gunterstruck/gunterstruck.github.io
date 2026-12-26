@@ -24,7 +24,21 @@
       <button id="langToggle" class="lang-btn" type="button">EN</button>
     </header>
 
+    <p class="sr-only">Aktuelle WegFuchs-Hinweise</p>
+    <div id="srLive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Sichtbares Inline-Meldungs-Banner (erscheint bei Push ODER Status-Aktualisierung, auch bei Windows „Bitte nicht stören“) -->
+    <section id="incomingBanner" class="card banner hidden" role="region" aria-label="Neue Meldung">
+      <div class="banner-head">
+        <span id="bannerBadge" class="pill pill-emerald">Neue Meldung</span>
+        <button id="bannerCloseBtn" class="icon-close" type="button" aria-label="Meldung schließen">✕</button>
+      </div>
+      <h2 id="bannerTitle">WegFuchs-Hinweis</h2>
+      <p id="bannerBody" class="muted"></p>
+      <div id="bannerMeta" class="banner-meta"></div>
+      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 Standort auf Karte öffnen ↗</a>
+    </section>
 
     <!-- Push-Karte -->
     <section id="pushCard" class="card">
@@ -32,6 +46,7 @@
       <p id="pushHint" class="muted">Auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern, dann hier Benachrichtigungen erlauben.</p>
       <div id="pushBadge" class="pill pill-gold hidden"></div>
       <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen aktivieren</button>
+      <button id="localPushTestBtn" class="btn btn-ghost hidden" type="button">🔔 Browser-Meldung lokal testen</button>
     </section>
 
     <!-- Verbundene Personen -->

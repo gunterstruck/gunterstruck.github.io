@@ -11,9 +11,17 @@
       langBtn: "EN",
       pushTitle: "Push-Meldungen aktivieren",
       pushHint: "Auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern, dann hier Benachrichtigungen erlauben.",
+      pushActiveHint: "Hinweis für Desktop/Windows: Falls kein System-Banner erscheint, kurz „Bitte nicht stören“ prüfen – neue Meldungen erscheinen aber immer auch direkt oben in dieser App.",
       pushBtn: "Benachrichtigungen aktivieren",
-      pushActive: "✓ Push-Meldungen aktiv",
-      pushUnsupported: "Dieser Browser unterstützt hier kein Web-Push (Status-Abruf funktioniert trotzdem).",
+      pushActive: "✓ Push-Meldungen im Browser aktiv",
+      localTestBtn: "🔔 Browser-Meldung lokal testen",
+      localTestTitle: "WegFuchs · Desktop-Test funktioniert",
+      localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
+      bannerNewBadge: "Neue Meldung",
+      bannerAlertBadge: "BITTE NACHSEHEN",
+      bannerMapBtn: "📍 Standort auf Karte öffnen ↗",
+      bannerReceivedAt: "Eingegangen um",
+      pushUnsupported: "Dieser Browser unterstützt hier kein Web-Push (Live-Status-Abruf funktioniert trotzdem).",
       pairTitle: "Mit einem Handy verbinden",
       pairHint: "Gib den 6-stelligen Code aus der WegFuchs-App ein – oder scanne einfach den QR-Code.",
       codeLabel: "6-stelliger Code",
@@ -46,9 +54,9 @@
         returned_safe: "Gut zurück – Standort gelöscht",
         homezone_left: "Heimzone verlassen (unterwegs)",
         homezone_arrived: "Wieder gut zuhause – Standort gelöscht",
-        alert_triggered: "Alarm ausgelöst",
+        alert_triggered: "Alarm ausgelöst – bitte kurz nachsehen!",
         alert_ack: "Übernommen („Ich kümmere mich“)",
-        test_alert: "Probe-Nachricht gesendet",
+        test_alert: "Probe-Nachricht angekommen – Eure Verbindung steht!",
       },
       msgPaired: "Verbunden! Eure Verbindung steht.",
       msgBadCode: "Bitte gib einen gültigen 6-stelligen Code ein.",
@@ -56,6 +64,7 @@
       msgAckOk: "Danke! Alle anderen wissen jetzt Bescheid.",
       msgPushOk: "Push-Meldungen sind aktiviert!",
       msgPushDenied: "Benachrichtigungen wurden im Browser nicht erlaubt.",
+      msgLocalTestOk: "Lokale Test-Meldung ausgelöst – schau oben im Banner (und unten rechts in Windows).",
       confirmUnlink: "Verbindung zu diesem Handy wirklich lösen?",
     },
     en: {
@@ -64,8 +73,16 @@
       langBtn: "DE",
       pushTitle: "Enable push notifications",
       pushHint: "On iPhone, first tap Share → Add to Home Screen, then enable notifications here.",
+      pushActiveHint: "Desktop tip: if an OS toast is hidden by Do Not Disturb, new alerts and tests always show right inside the live banner at the top of this app.",
       pushBtn: "Enable notifications",
-      pushActive: "✓ Push notifications active",
+      pushActive: "✓ Browser push notifications active",
+      localTestBtn: "🔔 Test browser notification locally",
+      localTestTitle: "SafeFuchs · Desktop test works",
+      localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
+      bannerNewBadge: "New notice",
+      bannerAlertBadge: "PLEASE CHECK IN",
+      bannerMapBtn: "📍 Open last spot on map ↗",
+      bannerReceivedAt: "Received at",
       pushUnsupported: "Web Push is unavailable in this browser (live status refresh still works).",
       pairTitle: "Connect to a phone",
       pairHint: "Enter the 6-digit code shown in the SafeFuchs app – or simply scan its QR code.",
@@ -99,9 +116,9 @@
         returned_safe: "Back safely – location erased",
         homezone_left: "Left Home Zone (outdoors)",
         homezone_arrived: "Back home safely – location erased",
-        alert_triggered: "Alert triggered",
+        alert_triggered: "Alert triggered – please check in!",
         alert_ack: "Handled (“I'm on it”)",
-        test_alert: "Test notice sent",
+        test_alert: "Test notice received – your link is live!",
       },
       msgPaired: "Connected! Your link is active.",
       msgBadCode: "Please enter a valid 6-digit code.",
@@ -109,6 +126,7 @@
       msgAckOk: "Thank you! Everyone else has been informed.",
       msgPushOk: "Push notifications enabled!",
       msgPushDenied: "Notifications were not allowed by the browser.",
+      msgLocalTestOk: "Local test triggered – check the banner above (and your OS notification area).",
       confirmUnlink: "Unlink this phone?",
     },
   };
@@ -130,6 +148,7 @@
       locale: (navigator.language || "de").toLowerCase().startsWith("en") ? "en" : "de",
       profiles: {},
       pushSubscribed: false,
+      lastSeenEventMs: 0,
     };
     saveState(fresh);
     return fresh;
@@ -145,12 +164,76 @@
   const $ = (id) => document.getElementById(id);
   const t = () => STRINGS[state.locale === "en" ? "en" : "de"];
 
+  function announceSR(text) {
+    try {
+      if (typeof document.ariaNotify === "function") {
+        document.ariaNotify(text);
+        return;
+      }
+    } catch {}
+    const live = $("srLive");
+    if (live) {
+      live.textContent = "";
+      requestAnimationFrame(() => { live.textContent = text; });
+    }
+  }
+
+  function playGentleChime(isCritical = false) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const notes = isCritical ? [784, 988, 784, 988] : [587.33, 880];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isCritical ? "triangle" : "sine";
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + idx * (isCritical ? 0.19 : 0.16);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(isCritical ? 0.18 : 0.12, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.26);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 1400);
+    } catch {}
+  }
+
+  function showIncomingBanner({ title, body, isCritical = false, mapUrl = null, timestampMs = Date.now() }) {
+    const s = t();
+    const el = $("incomingBanner");
+    const badge = $("bannerBadge");
+    el.classList.remove("hidden", "banner-critical");
+    if (isCritical) el.classList.add("banner-critical");
+
+    badge.textContent = isCritical ? s.bannerAlertBadge : s.bannerNewBadge;
+    badge.className = "pill " + (isCritical ? "pill-alert" : "pill-emerald");
+    $("bannerTitle").textContent = title || s.brandTitle;
+    $("bannerBody").textContent = body || "";
+    $("bannerMeta").textContent = `${s.bannerReceivedAt} ${fmtTime(timestampMs)} Uhr`;
+
+    const mapLink = $("bannerMapLink");
+    if (mapUrl) {
+      mapLink.href = mapUrl;
+      mapLink.textContent = s.bannerMapBtn;
+      mapLink.classList.remove("hidden");
+    } else {
+      mapLink.classList.add("hidden");
+    }
+
+    playGentleChime(isCritical);
+    announceSR(`${title}. ${body}`);
+  }
+
   function showToast(msg, isErr = false) {
     const el = $("toast");
     el.textContent = msg;
     el.className = "toast show" + (isErr ? " err" : "");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => { el.className = "toast"; }, 4200);
+    showToast._tid = setTimeout(() => { el.className = "toast"; }, 4800);
   }
 
   function fmtTime(ms) {
@@ -168,8 +251,9 @@
     $("brandSub").textContent = s.brandSub;
     $("langToggle").textContent = s.langBtn;
     $("pushTitle").textContent = s.pushTitle;
-    $("pushHint").textContent = s.pushHint;
+    $("pushHint").textContent = state.pushSubscribed ? s.pushActiveHint : s.pushHint;
     $("enablePushBtn").textContent = s.pushBtn;
+    $("localPushTestBtn").textContent = s.localTestBtn;
     $("pairTitle").textContent = s.pairTitle;
     $("pairHint").textContent = s.pairHint;
     $("codeLabel").textContent = s.codeLabel;
@@ -183,6 +267,7 @@
       $("pushBadge").textContent = s.pushActive;
       $("pushBadge").className = "pill pill-ok";
       $("enablePushBtn").classList.add("hidden");
+      $("localPushTestBtn").classList.remove("hidden");
     }
   }
 
@@ -248,8 +333,76 @@
       saveState(state);
       applyTexts();
       showToast(s.msgPushOk);
-    } catch (e) {
+    } catch {
       showToast(s.msgErr, true);
+    }
+  }
+
+  async function triggerLocalBrowserTest() {
+    const s = t();
+    showIncomingBanner({
+      title: s.localTestTitle,
+      body: s.localTestBody,
+      isCritical: false,
+      timestampMs: Date.now(),
+    });
+    try {
+      if ("serviceWorker" in navigator && Notification.permission === "granted") {
+        const reg = await navigator.serviceWorker.ready;
+        await reg.showNotification(s.localTestTitle, {
+          body: s.localTestBody,
+          icon: "/assets/wegfuchs.svg",
+          tag: "wegfuchs-local-test",
+          renotify: true,
+        });
+      }
+    } catch {}
+    showToast(s.msgLocalTestOk);
+  }
+
+  function detectNewIncomingEvents(travelers, serverTimeMs) {
+    const s = t();
+    let maxSeen = Number(state.lastSeenEventMs || 0);
+    const isFirstSync = maxSeen === 0;
+    let newestNotable = null;
+
+    for (const tr of travelers || []) {
+      const prof = state.profiles[tr.deviceId] || {};
+      const who = prof.name || s.defaultName;
+      for (const ev of tr.recentEvents || []) {
+        const ts = Number(ev.createdAtMs || 0);
+        if (ts > maxSeen) {
+          maxSeen = ts;
+          if (!isFirstSync && ["test_alert", "alert_triggered", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
+            if (!newestNotable || ts > newestNotable.ts) {
+              newestNotable = {
+                ts,
+                who,
+                kind: ev.kind,
+                isCritical: ev.kind === "alert_triggered",
+                mapUrl: tr.lastLocation ? tr.lastLocation.mapUrl : null,
+              };
+            }
+          }
+        }
+      }
+    }
+
+    const nextWatermark = isFirstSync ? Math.max(maxSeen, Number(serverTimeMs || Date.now())) : maxSeen;
+    if (nextWatermark > Number(state.lastSeenEventMs || 0)) {
+      state.lastSeenEventMs = nextWatermark;
+      saveState(state);
+    }
+
+    if (newestNotable) {
+      const desc = s.events[newestNotable.kind] || newestNotable.kind;
+      showIncomingBanner({
+        title: `${s.brandTitle} · ${newestNotable.who}`,
+        body: desc,
+        isCritical: newestNotable.isCritical,
+        mapUrl: newestNotable.mapUrl,
+        timestampMs: newestNotable.ts,
+      });
     }
   }
 
@@ -324,7 +477,7 @@
       }
 
       const eventsHtml = (tr.recentEvents || [])
-        .slice(0, 4)
+        .slice(0, 5)
         .map((ev) => `<li>${fmtTime(ev.createdAtMs)} · ${s.events[ev.kind] || ev.kind}</li>`)
         .join("");
 
@@ -377,7 +530,9 @@
     try {
       await ensureRegistered();
       const data = await api("/api/v1/trusted/status", "GET");
-      renderTravelers(data.travelers || []);
+      const travelers = data.travelers || [];
+      detectNewIncomingEvents(travelers, data.serverTimeMs);
+      renderTravelers(travelers);
     } catch {}
   }
 
@@ -409,7 +564,20 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/wegfuchs/app/sw.js").catch(() => {});
       navigator.serviceWorker.addEventListener("message", (ev) => {
-        if (ev.data && ev.data.kind === "wegfuchs-push") refreshStatus();
+        if (ev.data && ev.data.kind === "wegfuchs-push") {
+          const p = ev.data.payload || {};
+          showIncomingBanner({
+            title: p.title || t().brandTitle,
+            body: p.body || "",
+            isCritical: Boolean(p.isCritical),
+            mapUrl: p.mapUrl || null,
+            timestampMs: p.sentAtMs || Date.now(),
+          });
+          // Merke Zeitstempel, damit der 15s-Poll nicht sofort doppelt auslöst
+          state.lastSeenEventMs = Math.max(Number(state.lastSeenEventMs || 0), Number(p.sentAtMs || Date.now()));
+          saveState(state);
+          refreshStatus();
+        }
       });
       navigator.serviceWorker.ready.then((reg) =>
         reg.pushManager?.getSubscription().then((sub) => {
@@ -430,6 +598,9 @@
       $("pairCard").classList.remove("hidden");
     }
 
+    $("bannerCloseBtn").addEventListener("click", () => {
+      $("incomingBanner").classList.add("hidden");
+    });
     $("langToggle").addEventListener("click", () => {
       state.locale = state.locale === "en" ? "de" : "en";
       saveState(state);
@@ -437,6 +608,7 @@
       refreshStatus();
     });
     $("enablePushBtn").addEventListener("click", enableWebPush);
+    $("localPushTestBtn").addEventListener("click", triggerLocalBrowserTest);
     $("pairBtn").addEventListener("click", redeemCode);
     $("refreshBtn").addEventListener("click", refreshStatus);
     $("showPairBtn").addEventListener("click", () => {
