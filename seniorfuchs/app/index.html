@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SeniorFuchs – Vertrauensperson</title>
+  <meta name="description" content="SeniorFuchs Vertrauensperson-Web-App für iPhone &amp; Browser – damit niemand stunden- oder tagelang unbemerkt hilflos bleibt.">
+  <meta name="theme-color" content="#0d9488">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SeniorFuchs">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/seniorfuchs/app/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/seniorfuchs/app/apple-touch-icon-180.png">
+  <link rel="icon" href="/assets/seniorfuchs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/seniorfuchs/app/app.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Zum Hauptinhalt springen</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/assets/seniorfuchs.svg" alt="" width="36" height="36" class="brand-icon">
+        <div>
+          <div class="brand-title">SeniorFuchs</div>
+          <div class="brand-sub" id="brand-sub">Vertrauensperson</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label for="lang-select" class="visually-hidden">Language</label>
+        <select id="lang-select" class="lang-select" aria-label="Sprache / Language">
+          <option value="de">DE</option>
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="nl">NL</option>
+          <option value="da">DA</option>
+          <option value="it">IT</option>
+          <option value="pt">PT</option>
+          <option value="es">ES</option>
+        </select>
+        <button type="button" id="btn-info" class="icon-btn" aria-label="Hinweise &amp; Hilfe">i</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+    <!-- Ansicht 1: Verbinden (nicht gekoppelt) -->
+    <section id="view-pair" class="view" aria-labelledby="pair-heading">
+      <div class="card hero-card">
+        <img src="/assets/seniorfuchs.svg" alt="" width="68" height="68" class="hero-fox">
+        <h1 id="pair-heading">Mit dem Handy verbinden</h1>
+        <p class="muted">
+          Gib den 6-stelligen Einmalcode vom Android-Handy ein. Damit niemand stunden- oder
+          tagelang unbemerkt hilflos bleibt – ohne Konto, ohne SMS und ohne Ortung.
+        </p>
+
+        <form id="pair-form" class="pair-form" novalidate>
+          <label for="pair-code" class="field-label">6-stelliger Verbindungscode</label>
+          <input
+            id="pair-code"
+            name="code"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="7"
+            placeholder="z. B. 482 917"
+            class="code-input"
+            required
+          >
+          <p id="pair-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" id="btn-pair" class="btn btn-primary">Jetzt verbinden</button>
+        </form>
+      </div>
+
+      <div id="ios-install-hint-pair" class="card hint-card" hidden>
+        <h2>Tipp für iPhone &amp; iPad</h2>
+        <p>
+          Für echte Push-Mitteilungen (ab iOS 16.4) füge diese Seite zuerst deinem Home-Bildschirm
+          hinzu: tippe unten in Safari auf <strong>Teilen</strong> und dann auf
+          <strong>„Zum Home-Bildschirm“</strong>. Danach öffne <em>SeniorFuchs</em> von dort.
+        </p>
+      </div>
+
+      <p class="honest-note">
+        <strong>Ehrliche Zusage:</strong> Alle Namen und Telefonnummern bleiben ausschließlich
+        auf deinem Gerät. SeniorFuchs ist ein privater Alltagsbegleiter und kein zertifizierter
+        medizinischer Hausnotruf.
+      </p>
+    </section>
+
+    <!-- Ansicht 2: Verbundene Vertrauensperson -->
+    <section id="view-connected" class="view" hidden aria-label="Status der verbundenen Person">
+      <!-- Alarm-Karte -->
+      <article id="card-alarm" class="card alarm-card" hidden aria-live="assertive">
+        <span class="badge badge-alarm">Bitte nachsehen</span>
+        <h1 id="alarm-title">Keine Rückmeldung</h1>
+        <p id="alarm-body">
+          Die Vorwarnung auf dem verbundenen Handy blieb unbeantwortet. Bitte ruf kurz an oder schau
+          vorbei.
+        </p>
+        <div class="btn-stack">
+          <a id="btn-alarm-call" href="tel:" class="btn btn-white">Telefon öffnen</a>
+          <button type="button" id="btn-alarm-ack" class="btn btn-outline-white">
+            Ich kümmere mich
+          </button>
+        </div>
+      </article>
+
+      <!-- Übernommen-Karte -->
+      <article id="card-handled" class="card handled-card" hidden aria-live="polite">
+        <span class="badge badge-hint">Übernommen</span>
+        <h1 id="handled-title">Du kümmerst dich</h1>
+        <p id="handled-body">
+          Andere Vertrauenspersonen sehen sofort, dass du dran bist. Dieser Hinweis bleibt ruhig
+          stehen, bis wieder Bewegung erkannt wird.
+        </p>
+        <button type="button" id="btn-handled-reset" class="btn btn-dark">
+          Zurück zur ruhigen Ansicht
+        </button>
+      </article>
+
+      <!-- Ruhige Status-Karte -->
+      <article id="card-calm" class="card status-card">
+        <div class="status-head">
+          <img src="/assets/seniorfuchs.svg" alt="" width="52" height="52" class="status-fox">
+          <div>
+            <h1 id="contact-name" class="contact-title">Verbundenes Handy</h1>
+            <p id="status-meta" class="muted meta-line">Verbunden · ruhig im Hintergrund</p>
+          </div>
+        </div>
+
+        <div id="status-pill" class="pill pill-ok">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="status-pill-text">Schutz aktiv</span>
+        </div>
+
+        <p id="status-note" class="status-note">
+          „Alles ist gut“ (es wurde normale Handy-Aktivität erkannt – die Person kann sich bei
+          Bedarf selbst Hilfe holen). Du hörst nur von uns, wenn es ungewöhnlich lange still
+          bleibt.
+        </p>
+
+        <div class="btn-stack">
+          <a id="btn-calm-call" href="tel:" class="btn btn-primary" hidden>Jetzt anrufen</a>
+          <button type="button" id="btn-ring-open" class="btn btn-secondary">
+            Handy klingeln lassen
+          </button>
+          <p id="ring-feedback" class="feedback-line" role="status" hidden></p>
+        </div>
+
+        <div class="link-row">
+          <button type="button" id="btn-edit-name" class="text-btn">Name &amp; Nummer</button>
+          <button type="button" id="btn-refresh" class="text-btn">Aktualisieren</button>
+        </div>
+      </article>
+
+      <!-- Push-Mitteilungen Karte -->
+      <article id="card-push" class="card push-card">
+        <div class="push-head">
+          <h2>Mitteilungen auf diesem Gerät</h2>
+          <span id="push-badge" class="badge badge-neutral">Aus</span>
+        </div>
+        <p id="push-text" class="muted">
+          Aktiviere Mitteilungen, damit du im Ernstfall (und bei Akku &le;&nbsp;14&nbsp;%) direkt
+          benachrichtigt wirst – kostenlos und ohne Werbung.
+        </p>
+        <div id="ios-install-hint-connected" class="hint-inline" hidden>
+          <strong>Auf dem iPhone (ab iOS 16.4):</strong> Tippe unten in Safari auf
+          <strong>Teilen</strong> → <strong>„Zum Home-Bildschirm“</strong>. Öffne
+          <em>SeniorFuchs</em> danach vom Home-Bildschirm und aktiviere hier die Mitteilungen.
+        </div>
+        <button type="button" id="btn-push-toggle" class="btn btn-secondary">
+          Mitteilungen aktivieren
+        </button>
+        <p id="push-feedback" class="feedback-line" role="status" hidden></p>
+        <p class="small-note">
+          Ehrlicher Hinweis für iPhones: Web-Mitteilungen nutzen den normalen iPhone-Ton (keine
+          Sirene über Stumm-Schalter). Durch die automatische 5-Minuten-Erinnerung geht ein offener
+          Alarm aber nicht unter.
+        </p>
+      </article>
+
+      <!-- Verlauf -->
+      <article class="card">
+        <h2 class="section-heading">Letzte Einträge</h2>
+        <ul id="timeline-list" class="timeline-list">
+          <li class="muted">Noch keine Ereignisse – bisher alles unauffällig.</li>
+        </ul>
+      </article>
+
+      <div class="footer-actions">
+        <button type="button" id="btn-unlink-open" class="text-btn danger-text">
+          Verbindung lösen
+        </button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <a href="/seniorfuchs/">Über SeniorFuchs</a>
+      <span aria-hidden="true">·</span>
+      <a href="/seniorfuchs/datenschutz.html">Datenschutz</a>
+      <span aria-hidden="true">·</span>
+      <a href="/impressum.html">Impressum</a>
+    </footer>
+  </main>
+
+  <!-- Dialog: Name & Direkt-Anruf (lokal gespeichert) -->
+  <dialog id="dialog-name" aria-labelledby="dialog-name-title" closedby="any">
+    <h1 id="dialog-name-title">Name &amp; Direkt-Anruf</h1>
+    <p class="muted">Diese Angaben bleiben ausschließlich lokal auf diesem Gerät und werden niemals an den Server gesendet.</p>
+    <form id="form-name" method="dialog" class="dialog-form">
+      <label for="input-contact-name" class="field-label">Anzeigename (z.&nbsp;B. Mama)</label>
+      <input id="input-contact-name" type="text" maxlength="40" placeholder="z. B. Mama" class="text-input" autofocus>
+
+      <label for="input-contact-phone" class="field-label">Telefonnummer (optional)</label>
+      <input id="input-contact-phone" type="tel" maxlength="30" placeholder="z. B. 0170 1234567" class="text-input">
+
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="text-btn">Abbrechen</button>
+        <button type="submit" value="save" class="btn btn-primary btn-compact">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Handy klingeln lassen -->
+  <dialog id="dialog-ring" aria-labelledby="dialog-ring-title" closedby="any">
+    <h1 id="dialog-ring-title">Handy klingeln lassen?</h1>
+    <p class="muted">
+      Das verbundene Android-Handy klingelt bis zu 30&nbsp;Sekunden lang (auch im Stumm-Modus),
+      damit es leicht gefunden wird. Sobald es bewegt wird, bekommst du eine kurze Rückmeldung.
+    </p>
+    <form method="dialog" class="dialog-form">
+      <label class="checkbox-row">
+        <input type="checkbox" id="input-ring-flash" checked>
+        <span>Blitzlicht mitblinken lassen (falls vorhanden)</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="text-btn" autofocus>Abbrechen</button>
+        <button type="submit" value="ring" class="btn btn-primary btn-compact">Jetzt klingeln</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Verbindung lösen -->
+  <dialog id="dialog-unlink" aria-labelledby="dialog-unlink-title" closedby="closerequest">
+    <h1 id="dialog-unlink-title">Verbindung lösen?</h1>
+    <p class="muted">
+      Nur dieses Gerät wird getrennt – andere Vertrauenspersonen bleiben verbunden. Der lokale
+      Verlauf auf diesem Gerät wird gelöscht.
+    </p>
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="text-btn" autofocus>Abbrechen</button>
+        <button type="submit" value="unlink" class="btn btn-danger btn-compact">Trennen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Hinweise & ehrliche Zusage -->
+  <dialog id="dialog-info" aria-labelledby="dialog-info-title" closedby="any">
+    <h1 id="dialog-info-title">Über SeniorFuchs (Web-App)</h1>
+    <p>
+      <strong>Leitgedanke:</strong> Niemand soll stunden- oder gar tagelang unbemerkt hilflos
+      bleiben.
+    </p>
+    <p class="muted">
+      <strong>Was „Alles ist gut“ bedeutet:</strong> Gemeint ist ausschließlich, dass normale
+      Handy-Aktivität erkannt oder bestätigt wurde – die Person sich bei Bedarf also selbst Hilfe
+      holen kann. SeniorFuchs ist ein privater Begleiter und kein zertifizierter Hausnotruf.
+    </p>
+    <p class="muted">
+      <strong>Warum iPhone als Beobachter (nicht als Sender)?</strong> Apple erlaubt Web-Apps und
+      Apps im Hintergrund keinen dauerhaften Zugriff auf Bewegungssensoren. Als
+      Vertrauensperson funktioniert das iPhone über diese kostenlose Web-App jedoch zuverlässig.
+    </p>
+    <p class="muted">
+      <strong>Datenschutz:</strong> Keine Cookies, keine Werbung, keine Analyse-Tracker. Alle
+      Server-Daten liegen pseudonym in der EU (Frankfurt).
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="close" class="btn btn-primary btn-compact" autofocus>Schließen</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/seniorfuchs/app/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzerklärung | SeniorFuchs</title>
+  <meta name="description" content="Datenschutzerklärung für die Android-App SeniorFuchs (DE / EN) – ohne SMS, Kontakte, GPS-Ortung oder Werbung.">
+  <link rel="icon" href="/assets/seniorfuchs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#inhalt" class="skip-link visually-hidden">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">
+          <img src="/assets/seniorfuchs.svg" alt="" width="34" height="34">
+        </span>
+        <span>SeniorFuchs</span>
+      </a>
+      <nav aria-label="Navigation">
+        <ul class="nav-list">
+          <li><a href="/">Günter Struck</a></li>
+          <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
+          <li><a href="/seniorfuchs/datenschutz.html" aria-current="page">Datenschutz</a></li>
+          <li><a href="/impressum.html">Impressum</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap" style="padding-block: 1.75rem 2.5rem;">
+      <p class="eyebrow">io.github.gunterstruck.seniorfuchs · Stand: 23.12.2026</p>
+      <h1 id="inhalt" tabindex="-1" style="margin: 0; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.75rem); color: #fff;">
+        Datenschutzerklärung
+      </h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap section">
+      <div class="lang-switch">
+        <a class="btn btn-outline" href="#deutsch">Deutsch</a>
+        <a class="btn btn-outline" href="#english">English</a>
+      </div>
+
+      <article class="prose-card" id="deutsch">
+        <h2>Deutsch</h2>
+
+        <p class="notice-box">
+          <strong>Kurz gesagt:</strong> SeniorFuchs schützt dich – er beobachtet dich nicht.
+          Kein GPS, kein Adressbuch, keine SMS-Rechte, keine Kamera, keine Werbung und kein
+          Bewegungsprofil.
+        </p>
+
+        <h3>1. Verantwortlicher</h3>
+        <p>
+          Günter Struck<br>
+          Lönsberg 8<br>
+          45136 Essen<br>
+          Deutschland<br>
+          E-Mail: <a href="mailto:caresms@online.de">caresms@online.de</a>
+        </p>
+
+        <h3>2. Welche Daten ausschließlich lokal auf deinem Handy bleiben</h3>
+        <p>
+          Folgende Angaben werden <strong>nur lokal</strong> auf deinem eigenen Smartphone
+          gespeichert und <strong>niemals</strong> an unseren Server übertragen:
+        </p>
+        <ul>
+          <li>Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Anna &amp; Thomas“)</li>
+          <li>Optionale Telefonnummer für den Direkt-Anruf (öffnet nur die Wähl-App)</li>
+          <li>Optionale 4-stellige Schutz-PIN für den Einstellungsbereich</li>
+          <li>Lokaler Ereignisverlauf (max. 25 Einträge) und die lokale Auswertung von Bewegung, Entsperren und Laden</li>
+        </ul>
+
+        <h3>3. Welche minimalen Daten auf dem Server verarbeitet werden</h3>
+        <p>
+          Damit gekoppelte Geräte sich verbinden können und ein plötzlicher Ausfall (z.&nbsp;B.
+          Akku leer oder Funkloch) erkannt wird, verarbeitet unser Server ausschließlich folgende
+          <strong>pseudonyme</strong> Angaben:
+        </p>
+        <ul>
+          <li>Zufällige Geräte-ID (z.&nbsp;B. <code>sf_...</code>) und SHA-256-Hash eines zufälligen Gerätegeheimnisses</li>
+          <li>Rolle (geschütztes Handy oder Vertrauensperson) und Verknüpfungen (max. 5 Vertrauenspersonen)</li>
+          <li>Push-Zustell-Adresse (Firebase Cloud Messaging für Android bzw. verschlüsseltes Web&nbsp;Push / VAPID für die iPhone- und Browser-Web-App) zur Auslieferung von Alarm-, Übernahme- und Entwarnungsmeldungen</li>
+          <li>Zeitstempel des letzten Lebenszeichens, Nachtruhe-Status, nächste Prüf-Deadline, Alarmstatus, optional den aktuellen Akku-Stand in&nbsp;% sowie punktuelle Akku- und Geräte-Hinweise (niedriger Akku &le;&nbsp;14&nbsp;%, Laden/Entwarnung, Ein-/Ausschalten – keine Historie, kein Bewegungsprofil)</li>
+          <li>Kurzlebiger 6-stelliger Einmal-Kopplungscode (wird nach Einlösung oder nach 10 Minuten automatisch gelöscht)</li>
+        </ul>
+        <p>
+          <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der
+          gewünschten Schutzfunktion) sowie Art. 6 Abs. 1 lit. a DSGVO (Einwilligung bei Kopplung
+          und Benachrichtigungen).
+        </p>
+
+        <h3>4. Bewusst nicht genutzte Berechtigungen &amp; Dienste</h3>
+        <ul>
+          <li>Kein GPS / kein Standortverlauf</li>
+          <li>Kein Zugriff auf Kontakte, SMS oder Kamera</li>
+          <li>Keine Werbe-ID (<code>AD_ID</code>), kein Firebase Analytics, keine Drittanbieter-Werbung</li>
+          <li>Auf dieser Webseite selbst: keine Cookies, keine Tracker, keine externen Schriftarten</li>
+        </ul>
+
+        <h3>5. Eingesetzte Dienstleister &amp; Hosting</h3>
+        <ul>
+          <li>
+            <strong>Cloudflare Workers &amp; D1-Datenbank (Hosting &amp; Ablaufprüfung):</strong>
+            Datenverarbeitung in der EU (Region Frankfurt / <code>FRA</code>). Übertragung
+            durchgehend TLS-/HTTPS-verschlüsselt.
+          </li>
+          <li>
+            <strong>Google Firebase Cloud Messaging (Google Ireland Limited):</strong>
+            Ausschließlich zur technischen Zustellung von Push-Meldungen an gekoppelte Android-Geräte
+            (Projekt <code>seniorfuchs-eu</code>). Die iPhone-/Browser-Web-App nutzt direktes,
+            VAPID-signiertes und Inhalts-verschlüsseltes Web&nbsp;Push (ohne Google-SDK im Browser).
+          </li>
+        </ul>
+
+        <h3>6. Speicherdauer &amp; Löschung</h3>
+        <p>
+          Kopplungscodes werden nach Nutzung oder spätestens nach Ablauf (10 Min. plus
+          regelmäßige Bereinigung) gelöscht. Über <em>„Verbindung lösen &amp; neu starten“</em>
+          oder die Deinstallation löschst du alle lokalen Daten. Zur Löschung gespeicherter
+          Server-Einträge genügt eine kurze E-Mail an
+          <a href="mailto:caresms@online.de">caresms@online.de</a>.
+        </p>
+
+        <h3>7. Deine Rechte &amp; ehrliche Grenze</h3>
+        <p>
+          Du hast nach DSGVO jederzeit das Recht auf Auskunft, Berichtigung, Löschung,
+          Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer
+          Datenschutz-Aufsichtsbehörde. SeniorFuchs hilft dabei, dass niemand stunden- oder gar
+          tagelang unbemerkt hilflos bleibt. <strong>Wichtig zur Bedeutung von „Alles ist gut“:</strong>
+          Gemeint ist ausschließlich, dass normale Handy-Aktivität erkannt oder bestätigt wurde –
+          die Person sich bei Bedarf also selbst Hilfe holen kann. SeniorFuchs trifft keine
+          medizinische Aussage über den Gesundheitszustand und ersetzt keinen zertifizierten
+          medizinischen Hausnotruf; ein plötzlicher Strom- oder Netzausfall wird erst nach Ablauf
+          der eingestellten Wartezeit plus Pufferzeit erkannt.
+        </p>
+      </article>
+
+      <article class="prose-card" id="english" lang="en" style="margin-block-start: 2rem;">
+        <h2>English</h2>
+
+        <h3>1. Controller</h3>
+        <p>
+          Günter Struck<br>
+          Lönsberg 8<br>
+          45136 Essen<br>
+          Germany<br>
+          Email: <a href="mailto:caresms@online.de">caresms@online.de</a>
+        </p>
+
+        <h3>2. Privacy by Design</h3>
+        <p>
+          SeniorFuchs collects no GPS location, no contacts, no SMS, no camera access, no ads,
+          no advertising ID (<code>AD_ID</code>), and no analytics or movement profiles.
+          Optional display names, phone numbers for direct dialing, the optional 4-digit settings
+          PIN, recent local events (max. 25 items), and all motion/unlock/charging checks remain
+          strictly on your device.
+        </p>
+
+        <h3>3. Minimal Server Data &amp; Hosting</h3>
+        <p>
+          To link devices, send alerts, and detect unexpected power or network loss, our EU backend
+          (Cloudflare Workers &amp; D1, Frankfurt / <code>FRA</code>, HTTPS/TLS) stores only: a
+          random pseudonymous device ID (<code>sf_...</code>), a SHA-256 hash of a random secret,
+          role and pairing links (max. 5 trusted contacts), a push delivery address (Firebase Cloud
+          Messaging for Android or encrypted VAPID Web&nbsp;Push for the iPhone/browser web app,
+          push only), the latest
+          heartbeat timestamp, quiet-hours flag, deadline, alert status, optional battery
+          percentage, and one-off battery/power notices (low battery &le;&nbsp;14&nbsp;%,
+          charging/recovery, power on/off – no history). Temporary 6-digit pairing codes are deleted
+          on use or after 10 minutes.
+        </p>
+
+        <h3>4. Deletion &amp; Rights</h3>
+        <p>
+          Unlinking or uninstalling removes local data immediately. To request deletion of
+          server-side records, email <a href="mailto:caresms@online.de">caresms@online.de</a>.
+          You hold all GDPR rights (access, rectification, erasure, restriction, portability, and
+          complaint to a supervisory authority). SeniorFuchs is designed so that no one remains
+          helpless and unnoticed for hours – or even days. <strong>Important – what “all good” means:</strong>
+          It strictly indicates that ordinary phone activity was detected or confirmed – meaning
+          the person can call for help themselves if needed. SeniorFuchs makes no medical
+          assessment and is not a certified medical alarm system.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin: 0;">© 2026 Günter Struck · Essen</p>
+      <ul class="footer-links">
+        <li><a href="/">Startseite</a></li>
+        <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

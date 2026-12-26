@@ -1,0 +1,340 @@
+/* Progressive Enhancement for Günter Struck Homepage
+   - Subtle cursor spotlight on glass cards (desktop fine pointers only)
+   - Active section highlight for desktop pill nav & mobile floating bottom dock
+   - Native <dialog closedby="any"> lightbox with Safari/Firefox fallbacks
+   - Clearly visible yet tasteful seasonal overlay (Winter/Spring/Summer/Autumn)
+   - Explicit opt-in support for Windows PCs with prefers-reduced-motion enabled */
+
+(() => {
+  const root = document.documentElement;
+  const osReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Motion state management (respects OS reduced-motion by default, allows explicit user opt-in/pause)
+  const motionBtn = document.getElementById('motion-toggle');
+  const isMotionActive = () => {
+    if (root.dataset.motion === 'paused') return false;
+    if (root.dataset.motion === 'force') return true;
+    return !osReducedMotion;
+  };
+
+  const syncMotionButton = () => {
+    if (!motionBtn) return;
+    motionBtn.textContent = isMotionActive() ? '⏸ Effekte pausieren' : '✦ Effekte aktivieren';
+  };
+
+  try {
+    const saved = sessionStorage.getItem('gs-motion');
+    if (saved === 'paused' || saved === 'force') {
+      root.dataset.motion = saved;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  syncMotionButton();
+
+  // 2. Background Golden Lightpoints + Foreground Seasonal SVG Overlay
+  const ambientLayer = document.getElementById('ambient-layer');
+  const seasonOverlay = document.getElementById('season-overlay');
+  const seasonBtn = document.getElementById('season-toggle');
+
+  const SEASONS = [
+    { id: 'winter', label: '❄ Winter' },
+    { id: 'spring', label: '✿ Frühling' },
+    { id: 'summer', label: '✦ Sommer' },
+    { id: 'autumn', label: '❧ Herbst' },
+  ];
+
+  const SVG_SHAPES = {
+    winter:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
+    spring:
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c2.2 2.8 2.6 5.8 0 8.5-2.6-2.7-2.2-5.7 0-8.5Z" opacity=".95"/><path d="M21.5 12c-2.8 2.2-5.8 2.6-8.5 0 2.7-2.6 5.7-2.2 8.5 0Z" opacity=".88"/><path d="M12 21.5c-2.2-2.8-2.6-5.8 0-8.5 2.6 2.7 2.2 5.7 0 8.5Z" opacity=".9"/><path d="M2.5 12c2.8-2.2 5.8-2.6 8.5 0-2.7 2.6-5.7 2.2-8.5 0Z" opacity=".85"/><circle cx="12" cy="12" r="2.4" fill="#ffb84d"/></svg>',
+    autumn:
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 4.2C13.5 3.6 7.5 6.8 5.2 12.6c-.7 1.8-.9 3.7-.7 5.5 1.9.3 3.9.1 5.7-.6 5.8-2.3 9-8.3 9.6-13.3Z"/><path d="M4.5 19.5 14.2 9.8" stroke="#fff3d6" stroke-width="1.3" stroke-linecap="round" opacity=".65"/></svg>',
+  };
+
+  const detectSeason = () => {
+    const month = new Date().getMonth();
+    if (month === 11 || month <= 1) return 'winter';
+    if (month >= 2 && month <= 4) return 'spring';
+    if (month >= 5 && month <= 7) return 'summer';
+    return 'autumn';
+  };
+
+  let currentSeason = detectSeason();
+
+  const renderAmbientParticles = (seasonId) => {
+    const meta = SEASONS.find((s) => s.id === seasonId) || SEASONS[0];
+    if (seasonBtn) {
+      seasonBtn.textContent = meta.label;
+      seasonBtn.title = 'Jahreszeiten-Effekt wechseln (Winter · Frühling · Sommer · Herbst)';
+    }
+
+    if (ambientLayer) {
+      ambientLayer.querySelectorAll('.ambient-particle').forEach((n) => n.remove());
+    }
+    if (seasonOverlay) {
+      seasonOverlay.replaceChildren();
+    }
+
+    if (!isMotionActive()) return;
+
+    const isMobile = window.matchMedia('(max-width: 55.99rem)').matches;
+    let seed = seasonId.charCodeAt(0) * 193 + 31;
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+
+    // A) Background golden Lichtpunkte
+    if (ambientLayer) {
+      const frag = document.createDocumentFragment();
+      const lightCount = isMobile ? 5 : 8;
+      for (let i = 0; i < lightCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-particle ambient-particle--lightpoint';
+        const size = (3 + rnd() * 2.8).toFixed(1);
+        el.style.left = `${(6 + rnd() * 88).toFixed(1)}%`;
+        el.style.top = `${(48 + rnd() * 48).toFixed(1)}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.setProperty('--dur', `${(14 + rnd() * 10).toFixed(1)}s`);
+        el.style.setProperty('--delay', `${(-rnd() * 14).toFixed(1)}s`);
+        el.style.setProperty('--drift', `${((rnd() - 0.5) * 60).toFixed(0)}px`);
+        el.style.setProperty('--op', (0.38 + rnd() * 0.28).toFixed(2));
+        frag.appendChild(el);
+      }
+      ambientLayer.appendChild(frag);
+    }
+
+    // B) Delicate, unmistakable seasonal foreground veil (spread across the entire viewport immediately!)
+    if (seasonOverlay) {
+      const frag = document.createDocumentFragment();
+      const count = isMobile ? 9 : 14;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = `season-particle season-particle--${seasonId}`;
+        const size = seasonId === 'summer'
+          ? 7 + rnd() * 6
+          : seasonId === 'winter'
+            ? 11 + rnd() * 7
+            : 13 + rnd() * 7;
+        // Spread horizontally, keeping slight emphasis near screen margins so central reading stays effortless
+        const lane = (i + 0.25 + rnd() * 0.5) / count;
+        el.style.left = `${(4 + lane * 92).toFixed(1)}%`;
+        el.style.top = seasonId === 'summer'
+          ? `${(52 + rnd() * 44).toFixed(1)}%`
+          : '0%';
+        el.style.width = `${size.toFixed(1)}px`;
+        el.style.height = `${size.toFixed(1)}px`;
+        const dur = 11 + rnd() * 9;
+        // Negative staggered delay ensures shapes are ALREADY visible mid-screen the instant you switch seasons!
+        el.style.setProperty('--dur', `${dur.toFixed(1)}s`);
+        el.style.setProperty('--delay', `${(-(i / count) * dur).toFixed(1)}s`);
+        el.style.setProperty('--drift', `${(seasonId === 'summer' ? (rnd() - 0.5) * 80 : 28 + rnd() * 58).toFixed(0)}px`);
+        el.style.setProperty('--op', (0.42 + rnd() * 0.28).toFixed(2));
+        if (SVG_SHAPES[seasonId]) {
+          el.innerHTML = SVG_SHAPES[seasonId];
+        }
+        frag.appendChild(el);
+      }
+      seasonOverlay.appendChild(frag);
+    }
+  };
+
+  renderAmbientParticles(currentSeason);
+
+  if (motionBtn) {
+    motionBtn.addEventListener('click', () => {
+      if (isMotionActive()) {
+        root.dataset.motion = 'paused';
+      } else {
+        root.dataset.motion = 'force';
+      }
+      syncMotionButton();
+      renderAmbientParticles(currentSeason);
+      try {
+        sessionStorage.setItem('gs-motion', root.dataset.motion || 'running');
+      } catch {
+        // Ignore storage restrictions
+      }
+    });
+  }
+
+  if (seasonBtn) {
+    seasonBtn.addEventListener('click', () => {
+      const idx = SEASONS.findIndex((s) => s.id === currentSeason);
+      currentSeason = SEASONS[(idx + 1) % SEASONS.length].id;
+      // Clicking the seasonal button explicitly activates effects even on corporate PCs with reduced-motion!
+      if (!isMotionActive()) {
+        root.dataset.motion = 'force';
+        syncMotionButton();
+        try {
+          sessionStorage.setItem('gs-motion', 'force');
+        } catch {}
+      }
+      renderAmbientParticles(currentSeason);
+    });
+  }
+
+  // 3. Smooth one-shot count-up for Hero highlight numbers (e.g. 20+)
+  if (isMotionActive() && 'IntersectionObserver' in window) {
+    const counters = document.querySelectorAll('[data-count-to]');
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          countObserver.unobserve(el);
+          const target = Number(el.getAttribute('data-count-to'));
+          const suffix = el.getAttribute('data-count-suffix') || '';
+          const duration = 900;
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach((c) => countObserver.observe(c));
+  }
+
+  // 4. Desktop pointer spotlight glow on glass cards
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    document.querySelectorAll('.glass-card').forEach((card) => {
+      card.addEventListener('pointermove', (ev) => {
+        if (!isMotionActive()) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${Math.round(ev.clientX - rect.left)}px`);
+        card.style.setProperty('--my', `${Math.round(ev.clientY - rect.top)}px`);
+      }, { passive: true });
+    });
+  }
+
+  // 5. Active section highlight across desktop nav & mobile bottom dock
+  const sections = ['start', 'projekte', 'geschichte', 'ki', 'haltung', 'kontakt']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+
+  if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
+    const setActive = (id) => {
+      navLinks.forEach((link) => {
+        const target = link.getAttribute('data-nav-target');
+        const active =
+          target === id ||
+          (id === 'ki' && target === 'projekte') ||
+          (id === 'haltung' && target === 'geschichte');
+        link.classList.toggle('is-active', active);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.05, 0.15] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // 6. Native Modal Lightbox (<dialog closedby="any">) with Modern Web Guidance fallbacks
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbCaption = document.getElementById('lightbox-caption');
+
+  if (lightbox && lbImg && lbTitle && lbCaption) {
+    let supportsDisplayTransition;
+    const canTransitionDisplay = () => {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    };
+
+    const supportsTopLayerExit = () =>
+      Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+
+    const closeLightbox = async () => {
+      if (!lightbox.open) return;
+      if (!supportsTopLayerExit()) {
+        lightbox.setAttribute('data-closing', '');
+        const animations = lightbox.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+          await Promise.race([
+            Promise.allSettled(animations.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 600)),
+          ]);
+        }
+        if (!lightbox.hasAttribute('data-closing')) return;
+        lightbox.removeAttribute('data-closing');
+      }
+      lightbox.close();
+    };
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        lbImg.src = trigger.getAttribute('data-lightbox-src') || '';
+        lbImg.alt = trigger.getAttribute('data-lightbox-alt') || '';
+        lbTitle.textContent = trigger.getAttribute('data-lightbox-title') || 'Großansicht';
+        lbCaption.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+        lightbox.removeAttribute('data-closing');
+        lightbox.showModal();
+      });
+    });
+
+    const closeBtn = document.getElementById('lightbox-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => closeLightbox());
+    }
+
+    lightbox.addEventListener('cancel', (ev) => {
+      if (!supportsTopLayerExit()) {
+        ev.preventDefault();
+        closeLightbox();
+      }
+    });
+
+    lightbox.addEventListener('close', () => {
+      lightbox.returnValue = '';
+    });
+
+    // Safari fallback for closedby="any" light dismiss
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (ev) => {
+        const r = lightbox.getBoundingClientRect();
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      lightbox.addEventListener('pointerdown', (ev) => {
+        pressedOutside = outside(ev);
+      });
+      lightbox.addEventListener('pointerup', (ev) => {
+        if (pressedOutside && outside(ev)) {
+          closeLightbox();
+        }
+      });
+    }
+  }
+})();

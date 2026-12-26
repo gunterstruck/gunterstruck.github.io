@@ -1,0 +1,33 @@
+{
+  "name": "SeniorFuchs – Vertrauensperson",
+  "short_name": "SeniorFuchs",
+  "description": "Ruhige Vertrauensperson-Ansicht für iPhone & Browser – ohne SMS, Ortung oder Tracking.",
+  "lang": "de",
+  "id": "/seniorfuchs/app/",
+  "start_url": "/seniorfuchs/app/",
+  "scope": "/seniorfuchs/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/seniorfuchs/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/seniorfuchs/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/seniorfuchs/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,14 +1,809 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <title>Weiterleitung...</title>
-    <meta http-equiv="refresh" content="0; url=https://gunterstruck.github.io/Kalender/">
-    <script>
-        window.location.href = "https://gunterstruck.github.io/Kalender/";
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Günter Struck – Diplom-Ingenieur, Erfinder &amp; KI-Werkstatt</title>
+  <meta name="description" content="Private Seite von Dipl.-Ing. Günter Struck aus Essen: Patente, Dragons' Den Pitch, Thomas Alva Edison Patent Award, KI-Werkstatt und die Fuchs-Familie rund um TourFuchs, SoundFuchs, SeniorFuchs und BergFuchs.">
+  <meta name="theme-color" content="#0a1929">
+  <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/home.css">
+  <script src="/home.js" defer></script>
 </head>
 <body>
-    <p>Falls Sie nicht automatisch weitergeleitet werden, <a href="https://gunterstruck.github.io/Kalender/">klicken Sie bitte hier</a>.</p>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cosmic Purple-Gold Morphing Backdrop & Starfield -->
+  <div class="cosmos-bg" aria-hidden="true">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-teal"></div>
+    <div class="stars-layer stars-layer--far"></div>
+    <div class="stars-layer stars-layer--near"></div>
+    <svg class="sparkle-field" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g fill="#ffb84d">
+        <path class="sparkle-star" d="M168 118 L171 129 L182 132 L171 135 L168 146 L165 135 L154 132 L165 129 Z" />
+        <path class="sparkle-star sparkle-star--delay-1" d="M1260 174 L1264 188 L1278 192 L1264 196 L1260 210 L1256 196 L1242 192 L1256 188 Z" />
+        <path class="sparkle-star sparkle-star--delay-2" d="M980 710 L983 720 L993 723 L983 726 L980 736 L977 726 L967 723 L977 720 Z" />
+      </g>
+      <g fill="#93c5fd">
+        <path class="sparkle-star sparkle-star--delay-1" d="M510 88 L512 96 L520 98 L512 100 L510 108 L508 100 L500 98 L508 96 Z" />
+        <path class="sparkle-star sparkle-star--delay-2" d="M118 620 L121 629 L130 632 L121 635 L118 644 L115 635 L106 632 L115 629 Z" />
+        <path class="sparkle-star" d="M1340 520 L1342 528 L1350 530 L1342 532 L1340 540 L1338 532 L1330 530 L1338 528 Z" />
+      </g>
+    </svg>
+    <div id="ambient-layer" class="ambient-layer">
+      <span class="shooting-star"></span>
+      <span class="shooting-star shooting-star--two"></span>
+    </div>
+  </div>
+
+  <!-- Delicate Seasonal Foreground Veil (Winter / Frühling / Sommer / Herbst) -->
+  <div id="season-overlay" class="season-overlay" aria-hidden="true"></div>
+
+  <a href="#inhalt" class="skip-link visually-hidden">Zum Hauptinhalt springen</a>
+
+  <!-- Top Navigation: Floating Glass Pill on Desktop, Clean Compact Bar on Mobile -->
+  <header class="site-nav-shell">
+    <div class="wrap">
+      <div class="nav-pill">
+        <a class="brand" href="#start">
+          <span class="brand-mark" aria-hidden="true">GS</span>
+          <span>Günter <span class="brand-surname">Struck</span></span>
+        </a>
+
+        <a class="nav-mobile-cta" href="/seniorfuchs/">SeniorFuchs</a>
+
+        <nav class="nav-desktop" aria-label="Hauptnavigation">
+          <ul class="nav-list">
+            <li><a href="#start" data-nav-target="start" class="is-active">Start</a></li>
+            <li><a href="#projekte" data-nav-target="projekte">Fuchs-Familie</a></li>
+            <li><a href="#geschichte" data-nav-target="geschichte">Geschichte</a></li>
+            <li><a href="#ki" data-nav-target="ki">KI-Werkstatt</a></li>
+            <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
+          </ul>
+          <a class="nav-cta-desktop" href="#kontakt" data-nav-target="kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bento Stage -->
+    <section class="hero-section" id="start">
+      <div class="wrap">
+        <div class="hero-bento">
+          <div class="glass-card hero-copy-card">
+            <p class="eyebrow-pill">
+              <span class="eyebrow-star" aria-hidden="true">✦</span>
+              <span>Essen · Dipl.-Ing. · Erfinder · KI-Werkstatt</span>
+            </p>
+            <h1 id="inhalt" tabindex="-1" class="hero-title">
+              Eine gute Frage<br>
+              <span class="text-gold-glow">kann vieles verändern.</span>
+            </h1>
+            <p class="hero-lead">
+              Ich bin Günter Struck – Elektrotechnik-Ingenieur aus Bochum, seit über 25 Jahren im
+              Industrie-Vertrieb zuhause und neugierig darauf, wie aus Alltagsbeobachtungen,
+              Erfindungen und moderner KI ehrliche Werkzeuge für Menschen entstehen.
+            </p>
+
+            <div class="cta-row cta-row--mobile-stack">
+              <a class="btn btn-gold" href="#projekte">
+                <span>Fuchs-Familie entdecken</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-glass" href="#geschichte">Von der Skizze auf die Bühne</a>
+            </div>
+
+            <div class="stats-strip" aria-label="Kurzüberblick">
+              <div class="stat-tile">
+                <span class="stat-value" data-count-to="20" data-count-suffix="+">20+</span>
+                <span class="stat-label">Erfindungsmeldungen seit 2005</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-value">2023</span>
+                <span class="stat-label">Thomas Alva Edison Patent Award</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Cookies, Werbung oder Tracking</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card hero-visual-card" aria-label="Portrait und Eckdaten von Günter Struck">
+            <div class="portrait-halo">
+              <img src="/assets/portrait.jpg" alt="Günter Struck" width="744" height="1075" fetchpriority="high">
+            </div>
+            <div>
+              <p class="portrait-name">Dipl.-Ing. Günter Struck</p>
+              <p class="portrait-role">Ruhrgebiet · Technik, Vertrieb &amp; KI</p>
+            </div>
+            <div class="portrait-facts">
+              <span class="chip chip--gold">✦ Edison Award 2023</span>
+              <span class="chip chip--violet">25+ J. Vertrieb</span>
+              <span class="chip chip--teal">Local-First Apps</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projekte: TourFuchs Spotlight + SoundFuchs/Zanobo Spotlight + Bento Grid -->
+    <section class="section" id="projekte">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <p class="section-label"><span aria-hidden="true">✦</span> Die Fuchs-Familie &amp; private Apps</p>
+          <h2>Kleine, ehrliche Werkzeuge mit <span class="text-gold-glow">Respekt vor Privatsphäre</span></h2>
+          <p class="lead">
+            Meine privaten Projekte folgen einem klaren Prinzip: schnell verstanden, möglichst lokal
+            auf dem eigenen Gerät und ohne unnötige Datenwolken.
+          </p>
+        </div>
+
+        <!-- Spotlight 1: TourFuchs Lichterkarte -->
+        <article class="glass-card tourfuchs-spot reveal" aria-labelledby="tourfuchs-title">
+          <div class="spot-layout">
+            <div class="spot-copy">
+              <div class="spot-brand">
+                <img src="/assets/tourfuchs.svg" alt="" width="52" height="52">
+                <div>
+                  <div class="spot-brand-name">Tour<em>Fuchs</em></div>
+                  <span class="spot-brand-sub">Kunden sehen. Tour planen.</span>
+                </div>
+              </div>
+
+              <h3 id="tourfuchs-title" class="spot-headline">
+                Jeder <span class="text-gold-glow">Lichtpunkt</span> ein Kunde.
+              </h3>
+              <p>
+                Entstanden aus einer Frage im Vertriebsalltag: ganz Deutschland als dunkle
+                Lichterkarte direkt im Browser. Gebiet per Lasso einkreisen, Kunden in der Nähe
+                entdecken, KI-Briefing vorbereiten und die Tour in Sekunden planen – alle Daten
+                bleiben lokal auf dem eigenen Gerät.
+              </p>
+
+              <div class="tag-row">
+                <span class="chip chip--gold">✦ Lichterkarte</span>
+                <span class="chip chip--teal">100 % im Browser</span>
+                <span class="chip chip--violet">Keine Cloud · Open Source</span>
+              </div>
+
+              <div class="cta-row cta-row--mobile-stack">
+                <a class="btn btn-gold" href="https://tourfuchs.vercel.app" rel="noreferrer noopener">
+                  <span>TourFuchs ausprobieren</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="spot-media">
+              <div class="device-stage">
+                <div class="device-stage-inner">
+                  <button
+                    type="button"
+                    class="zoom-trigger"
+                    data-lightbox-src="/assets/tourfuchs-spot.jpg"
+                    data-lightbox-title="TourFuchs – Die Lichterkarte"
+                    data-lightbox-alt="TourFuchs Lichterkarte im Dunkelmodus mit gelben Lichtpunkten über Deutschland"
+                    data-lightbox-caption="Echte TourFuchs-Oberfläche im Dunkelmodus mit frei erfundenen Demo-Daten. 100 % lokal im Browser ohne Cloud-Upload."
+                    aria-label="TourFuchs Lichterkarte vergrößern"
+                  >
+                    <img
+                      src="/assets/tourfuchs-spot.jpg"
+                      alt="TourFuchs Lichterkarte im Dunkelmodus: Deutschland übersät mit leuchtenden gelben Kunden-Lichtpunkten, violette Glas-Leiste oben und schwebende Pill-Buttons Kunden in meiner Nähe und Lasso ziehen unten"
+                      width="1180"
+                      height="740"
+                      loading="lazy"
+                    >
+                    <span class="zoom-badge" aria-hidden="true">⤢ Groß ansehen</span>
+                  </button>
+                  <div class="device-caption">
+                    <span><strong>✦ Echte App-Ansicht:</strong> TourFuchs Lichterkarte</span>
+                    <span>Erfundene Demo-Daten · lokal im Browser</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 2: SoundFuchs / Zanobo 2.0 (Brücke vom Edison-Patent ins Heute) -->
+        <article class="glass-card soundfuchs-spot reveal" aria-labelledby="soundfuchs-title">
+          <div class="spot-layout">
+            <div class="spot-media">
+              <div class="soundfuchs-stage">
+                <div class="soundfuchs-stage-inner">
+                  <button
+                    type="button"
+                    class="zoom-trigger"
+                    data-lightbox-src="/assets/zanobo-onepager.jpg"
+                    data-lightbox-title="SoundFuchs / Zanobo 2.0 – Maschinenakustik per Smartphone"
+                    data-lightbox-alt="Onepager zu Zanobo 2.0: Maschinenstillstand verhindern – Die Brücke zwischen Bauchgefühl und harter Analyse"
+                    data-lightbox-caption="Die konzeptionelle Brücke hinter SoundFuchs 2.0 (ehem. Zanobo): akustischer Ähnlichkeits-Score (0–100 %) für Trend- und Flotten-Check, 100 % offline im Browser."
+                    aria-label="Zanobo / SoundFuchs Onepager in voller Größe ansehen"
+                  >
+                    <img
+                      src="/assets/zanobo-onepager.jpg"
+                      alt="Infografik Zanobo 2.0: Maschinenstillstand verhindern – einfach per Smartphone. Ähnlichkeits-Score 0 bis 100 Prozent, 100 Prozent Datensouveränität komplett offline, Trendvergleich und Flotten-Check."
+                      width="1024"
+                      height="572"
+                      loading="lazy"
+                    >
+                    <span class="zoom-badge" aria-hidden="true">⤢ Onepager lesen</span>
+                  </button>
+                  <div class="device-caption">
+                    <span><strong>✦ Konzept-Onepager:</strong> Zanobo 2.0 → SoundFuchs</span>
+                    <span>100 % offline · kein Audio-Upload</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="spot-copy">
+              <p class="section-label" style="margin-block-end: 0.45rem;">
+                <span aria-hidden="true">✦</span> Weiterentwicklung meiner Patent-Idee
+              </p>
+              <h3 id="soundfuchs-title" class="spot-headline">
+                Sound<span class="text-aurora">Fuchs</span> <span style="font-size: 0.72em; color: var(--muted);">(ehem. Zanobo)</span>
+              </h3>
+              <p>
+                <strong>Macht hörbar, was du meinst:</strong> Die Brücke zwischen erfahrenem
+                Bauchgefühl an der Maschine und objektivem Zahlen-Vergleich – einfach mit dem
+                Smartphone-Mikrofon. Ähnlichkeits-Score (0–100 %), Trend- und Flotten-Check sowie
+                kompaktes Geräusch-Briefing – <strong>komplett offline im Browser</strong>.
+              </p>
+
+              <div class="tag-row">
+                <span class="chip chip--teal">100 % Offline-PWA</span>
+                <span class="chip chip--gold">Ähnlichkeits-Score</span>
+                <span class="chip chip--violet">MIT Open Source</span>
+              </div>
+
+              <div class="cta-row cta-row--mobile-stack">
+                <a class="btn btn-aurora" href="https://soundfuchs.vercel.app" rel="noreferrer noopener">
+                  <span>SoundFuchs öffnen</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Asymmetrical Bento Grid for the rest of the Fuchs-Familie -->
+        <div class="bento-grid">
+          <article class="glass-card glass-card--interactive bento-card bento-card--featured span-7 reveal">
+            <div class="card-head">
+              <span class="card-icon">
+                <img src="/assets/seniorfuchs.svg" alt="" width="42" height="42">
+              </span>
+              <div>
+                <h3>SeniorFuchs</h3>
+                <span class="card-note">Live im Google Play Store · Android &amp; iPhone Web-App</span>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--teal">Android · Play Store</span>
+              <span class="chip chip--gold">Ohne SMS &amp; GPS</span>
+              <span class="chip">8 Sprachen</span>
+            </div>
+            <p>
+              Damit niemand stunden- oder gar tagelang unbemerkt hilflos bleibt: stiller
+              Alltagsbegleiter für alleinlebende Menschen. Kein täglicher Knopf, kein
+              Bewegungsprofil – nur ein freundliches Bimmeln und im Ernstfall eine klare Meldung an
+              die Familie.
+            </p>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.seniorfuchs" rel="noreferrer noopener">Google Play</a>
+              <a class="card-link" href="/seniorfuchs/">Mehr erfahren →</a>
+              <a class="card-link" href="/seniorfuchs/app/">iPhone Web-App</a>
+              <a class="card-link" href="/seniorfuchs/datenschutz.html">Datenschutz</a>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-5 reveal">
+            <div class="card-head">
+              <span class="card-icon">
+                <img src="/assets/bergfuchs.svg" alt="" width="42" height="42">
+              </span>
+              <h3>BergFuchs</h3>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--violet">Web-App (PWA)</span>
+              <span class="chip">Local-first</span>
+            </div>
+            <p>
+              „Welcher Berg ist das?“ – legt eine feine Gratlinie aus dem Höhenmodell über das
+              Kamerabild, beschriftet sichtbare Gipfel und zeigt Sonne, Mond, Sterne und GPX-Touren.
+            </p>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://bergfuchs.vercel.app/" rel="noreferrer noopener">BergFuchs öffnen</a>
+              <a class="card-link" href="https://github.com/gunterstruck/bergfuchs" rel="noreferrer noopener">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-5 reveal">
+            <div class="card-head">
+              <span class="card-icon">
+                <img src="/assets/wanderfuchs.svg" alt="" width="42" height="42">
+              </span>
+              <h3>WanderFuchs</h3>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--violet">Web-App (PWA)</span>
+              <span class="chip chip--gold">3D &amp; Film</span>
+            </div>
+            <p>
+              Macht aus einer GPX-Datei und Fotos einer Wanderung einen ruhigen 3D-Tourflug, einen
+              30-Sekunden-Film und ein persönliches Erinnerungsbild – komplett ohne Konto.
+            </p>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://wanderfuchs.vercel.app/" rel="noreferrer noopener">WanderFuchs öffnen</a>
+              <span class="card-note">✦ Ableger von BergFuchs</span>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-7 reveal">
+            <div class="card-head">
+              <span class="card-icon card-icon--violet" aria-hidden="true">WF</span>
+              <h3>WattFuchs, TürchenKalender 365 &amp; SeniorSafe</h3>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--teal">WattFuchs PWA</span>
+              <span class="chip chip--gold">Google Play Store</span>
+            </div>
+            <p>
+              Mit <em>WattFuchs</em> entdeckst du Inseln, Leuchttürme und das Watt direkt im
+              Browser. Dazu kommen mein <em>TürchenKalender 365</em> mit täglichen Lebensweisheiten
+              sowie meine erste KI-App <em>SeniorSafe / CareSMS</em> – der Vorläufer von
+              SeniorFuchs.
+            </p>
+            <div class="mini-banner">
+              <a href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener" aria-label="TürchenKalender 365 bei Google Play öffnen">
+                <img
+                  src="/assets/tuerchenkalender.jpg"
+                  alt="Türchenkalender mit Lebensweisheiten bekannter Persönlichkeiten"
+                  width="416"
+                  height="139"
+                  loading="lazy"
+                >
+              </a>
+            </div>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://wattfuchs.vercel.app/" rel="noreferrer noopener">WattFuchs öffnen</a>
+              <a class="card-link" href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener">TürchenKalender 365 (Play Store) →</a>
+              <a class="card-link" href="https://gunterstruck.github.io/Kalender/" rel="noreferrer noopener">Kalender Web-App</a>
+              <a class="card-link" href="https://play.google.com/store/apps/details?id=de.warmundsonnig.caresmsbasic" rel="noreferrer noopener">SeniorSafe (Play Store) →</a>
+              <a class="card-link" href="https://caresms.wordpress.com" rel="noreferrer noopener">CareSMS-Hinweise</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Geschichte: Von der Skizze auf die große Bühne -->
+    <section class="section" id="geschichte">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <p class="section-label"><span aria-hidden="true">✦</span> Werdegang &amp; Auszeichnung</p>
+          <h2>Von der Handskizze auf die <span class="text-gold-glow">große Bühne</span></h2>
+          <p class="lead">
+            Manchmal startet eine zwanzigjährige Innovationsreise nicht im Labor, sondern mitten in
+            einem kurzen Gespräch in der Kantine – und führt bis vor die Jury und nach New Jersey.
+          </p>
+        </div>
+
+        <!-- Cinema Proof Moment: Dragons' Den Stage Pitch -->
+        <figure class="glass-card stage-showcase reveal" aria-label="Bühnen-Pitch Dragons Den">
+          <div class="stage-frame">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-lightbox-src="/assets/dragons-den-stage.jpg"
+              data-lightbox-title="SiMobile – Pitch im Dragons' Den (2017/2018)"
+              data-lightbox-alt="Günter Struck im Scheinwerferlicht auf der Bühne mit laufender Demo-Maschine vor der applaudierenden siebenköpfigen Jury"
+              data-lightbox-caption="Gewinner der Siemens Hackathon Days 2017 und Live-Pitch im Dragons' Den mit funktionierendem Prototyp auf der Palette → Werner-von-Siemens-Award Finalist 2018."
+              aria-label="Dragons' Den Bühnenfoto in voller Größe ansehen"
+            >
+              <img
+                src="/assets/dragons-den-stage.jpg"
+                alt="Günter Struck steht im Scheinwerferlicht auf großer Bühne neben einer Demo-Maschine auf einer Europalette, während die siebenköpfige Jury im Halbkreis applaudiert"
+                width="1440"
+                height="814"
+                loading="lazy"
+              >
+              <span class="zoom-badge" aria-hidden="true">⤢ Groß ansehen</span>
+            </button>
+          </div>
+          <figcaption class="stage-meta">
+            <div>
+              <h3>SiMobile – Pitch im Dragons’ Den</h3>
+              <p>
+                Gewinner Siemens Hackathon Days 2017 · Live-Demo auf der Bühne →
+                <strong>Werner-von-Siemens-Award Finalist 2018</strong>.
+              </p>
+            </div>
+            <span class="chip chip--gold">✦ Echter Prototyp auf der Bühne</span>
+          </figcaption>
+        </figure>
+
+        <div class="story-grid">
+          <div class="story-stack reveal">
+            <figure class="glass-card quote-box">
+              <blockquote>
+                <p>„Günter, hast du das eigentlich als Erfindung angemeldet?“</p>
+              </blockquote>
+              <figcaption>
+                Die Frage eines Studienkollegen aus Bochum (Patentanwalt Lutz Keferstein) im Jahr
+                2005 – veröffentlicht in der Alumni-Geschichte der Fakultät ETIT an der
+                <a href="https://www.ruhr-uni-bochum.de/" rel="noreferrer noopener">Ruhr-Universität Bochum</a>.<br>
+                Direkt zum Artikel:
+                <a href="https://etit.ruhr-uni-bochum.de/news/detail/eine-einzige-frage-kann-unser-leben-veraendern/" rel="noreferrer noopener">Deutsch</a>
+                ·
+                <a href="https://etit.ruhr-uni-bochum.de/en/news/details/a-single-question-can-change-our-lives/" rel="noreferrer noopener">English</a>
+              </figcaption>
+            </figure>
+
+            <!-- Original Inventor Hand Sketch -->
+            <div class="glass-card sketch-card">
+              <div class="sketch-paper">
+                <button
+                  type="button"
+                  class="zoom-trigger"
+                  data-lightbox-src="/assets/inventor-sketch.jpg"
+                  data-lightbox-title="Original-Handskizze aus dem Erfinder-Notizbuch"
+                  data-lightbox-alt="Handschriftliche Konstruktionsskizze von Günter Struck aus Essen: Vorher-Nachher-Vergleich, bei dem Nut, Schraube und Feder komplett wegfallen"
+                  data-lightbox-caption="So beginnen Erfindungen in der Praxis: Papier, Stift, Vorher/Nachher – „Nut, Schraube, Feder fällt komplett weg. Rückfragen? Gerne :)“"
+                  aria-label="Original-Handskizze vergrößern"
+                >
+                  <img
+                    src="/assets/inventor-sketch.jpg"
+                    alt="Handschriftliche Erfinder-Skizze von Günter Struck, Essen: Vorher mit Nut, Schraube, Feder – nachher direkt durchs Gehäuse gelöst"
+                    width="597"
+                    height="843"
+                    loading="lazy"
+                  >
+                  <span class="zoom-badge" style="inset-block-end: 0.45rem; inset-inline-end: 0.45rem; font-size: 0.7rem; padding: 0.25rem 0.55rem;" aria-hidden="true">⤢</span>
+                </button>
+              </div>
+              <div class="sketch-copy">
+                <h3>Aus dem Erfinder-Notizbuch</h3>
+                <p>
+                  Gute Technik wird nicht besser, indem man noch ein Teil dazuschraubt – sondern
+                  indem man Überflüssiges weglässt. So starten bei mir über 20 Erfindungsmeldungen:
+                  mit einer schnellen Skizze.
+                </p>
+                <p class="sketch-quote">„Nut, Schraube, Feder fällt komplett weg. Rückfragen? Gerne :)“</p>
+              </div>
+            </div>
+
+            <p class="disclaimer-box">
+              <strong>Hinweis:</strong> Dies ist meine <strong>rein private Webseite</strong>.
+              Berufliche Stationen, Fotos und Auszeichnungen sind als persönlicher Rückblick
+              genannt; es besteht keine offizielle Verbindung zu oder Beauftragung durch die
+              Siemens AG.
+            </p>
+          </div>
+
+          <ol class="timeline reveal" aria-label="Wichtige Stationen">
+            <li>
+              <span class="year">1996</span>
+              <span class="entry"><strong>Diplomarbeit &amp; Studium</strong> – Elektrotechnik (Dipl.-Ing.) an der Ruhr-Universität Bochum.</span>
+            </li>
+            <li>
+              <span class="year">2000/01</span>
+              <span class="entry"><strong>Start bei Siemens &amp; Vertrieb</strong> – seit 2001 im technischen Industrie-Vertrieb zuhause.</span>
+            </li>
+            <li>
+              <span class="year">2005</span>
+              <span class="entry"><strong>Die eine Frage</strong> – Auslöser für über 20 Erfindungsmeldungen und Patentanmeldungen.</span>
+            </li>
+            <li>
+              <span class="year">2017/18</span>
+              <span class="entry"><strong>Hackathon-Sieg &amp; Dragons’ Den</strong> – Gewinner Siemens Hackathon Days 2017 &amp; <em>Werner-von-Siemens-Award</em> Finalist 2018 (<em>SIMOBILE</em>).</span>
+            </li>
+            <li>
+              <span class="year">2023</span>
+              <span class="entry"><strong>Thomas Alva Edison Patent Award</strong> in New Jersey (Kategorie <em>Industrial Process</em>, US 2020/0356898).</span>
+            </li>
+            <li>
+              <span class="year">Heute</span>
+              <span class="entry"><strong>KI-Werkstatt &amp; Fuchs-Familie</strong> – von der ersten KI-App <em>SeniorSafe</em> bis <em>SeniorFuchs</em>, <em>TourFuchs</em> und <em>SoundFuchs</em>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="glass-card award-gallery reveal" aria-label="Auszeichnungen 2023">
+          <button
+            type="button"
+            class="zoom-trigger"
+            data-lightbox-src="/assets/edison-award-combined.jpg"
+            data-lightbox-title="2023 Thomas Alva Edison Patent Award & New Jersey Assembly Resolution"
+            data-lightbox-alt="Bronzebüste des Thomas Alva Edison Patent Award 2023 neben der offiziellen Urkunde der New Jersey General Assembly"
+            data-lightbox-caption="Verliehen am 15. November 2023 im Liberty Science Center in Jersey City für US 2020/0356898 („Machine Diagnosis Using Mobile Devices and Cloud Computers“)."
+            aria-label="Thomas Alva Edison Patent Award und Urkunde groß ansehen"
+          >
+            <span class="award-img-link" style="position: relative;">
+              <img
+                src="/assets/edison-award-combined.jpg"
+                alt="2023 Thomas Alva Edison Patent Award (Bronzebüste für Günter Struck, U.S. Patent 2020/0356898) neben der offiziellen Assembly Resolution der New Jersey General Assembly vom 15. November 2023"
+                loading="lazy"
+                width="1125"
+                height="825"
+              >
+              <span class="zoom-badge" aria-hidden="true">⤢ Groß ansehen</span>
+            </span>
+          </button>
+          <figcaption>
+            <span class="chip chip--gold" style="align-self: flex-start;">✦ New Jersey · 15. Nov. 2023</span>
+            <h3>Thomas Alva Edison Patent Award</h3>
+            <p style="margin: 0;">
+              <strong>Edison Patent Award &amp; New Jersey General Assembly Resolution</strong> –
+              Würdigung durch das R&amp;D Council of New Jersey und das Parlament von New Jersey zur
+              44. Verleihung im Liberty Science Center in Jersey City.
+            </p>
+            <p style="margin: 0; color: var(--muted);">
+              Ausgezeichnet für <em>„Machine Diagnosis Using Mobile Devices and Cloud Computers“</em>
+              (U.S. Patent <strong>US 2020/0356898</strong>).
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- KI-Werkstatt mit epischem Antennen-Kosmos-Banner -->
+    <section class="section" id="ki">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <p class="section-label"><span aria-hidden="true">✦</span> Hobby &amp; KI-Werkstatt</p>
+          <h2>Ein Privileg – und ein <span class="text-aurora">regelrechtes Wunder</span></h2>
+          <p class="lead">
+            Zu unseren Lebzeiten vor unseren eigenen Augen eine solche technische Revolution
+            erleben zu dürfen – für mich ist das ein riesiges Privileg. KI ersetzt keine eigenen
+            Ideen, aber sie öffnet Türen, die früher ganzen Entwicklerteams vorbehalten waren.
+          </p>
+        </div>
+
+        <div class="glass-card ki-banner reveal">
+          <img
+            src="/assets/ki-antenna-cosmos.jpg"
+            alt="Ein einzelner Mensch steht unter dem Sternenhimmel vor einer riesigen, golden leuchtenden Parabolantenne"
+            width="1440"
+            height="822"
+            loading="lazy"
+            class="ki-banner-img"
+          >
+          <div class="ki-banner-content">
+            <span class="chip chip--gold">✦ Mein größter Aha-Moment</span>
+            <h3>
+              „Als ChatGPT herauskam, dauerte meine erste App 12 Wochen – und 6 weitere bis in den
+              Play Store. <span class="text-gold-glow">Für mich war das wie ein Wunder.</span>“
+            </h3>
+            <p>
+              Damals entstand <em>CareSMS / SeniorSafe</em> für meine Mutter – mein erster Schritt
+              in diese neue Welt. Heute wächst aus derselben Neugier eine ganze Fuchs-Familie von
+              <em>SeniorFuchs</em> über <em>TourFuchs</em> bis <em>SoundFuchs</em>. Diese technische
+              Revolution hautnah mitzuerleben und selbst mitzugestalten, empfinde ich als echtes
+              Privileg.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card glass-card--interactive bento-card span-4 reveal">
+            <div class="ki-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+            </div>
+            <h3>Werkzeuge im Alltag</h3>
+            <div class="tag-row">
+              <span class="chip chip--violet">Gemini / Antigravity</span>
+              <span class="chip">Claude</span>
+              <span class="chip">Codex</span>
+            </div>
+            <p>
+              Ich kombiniere verschiedene KI-Assistenten bewusst je nach Aufgabe: Konzept und
+              Produktblick, sauberer Code, automatische Tests, Erklärfilme mit lokaler Stimme
+              und klare Dokumentation.
+            </p>
+            <div class="card-actions">
+              <span class="card-note">Offen, neugierig, praxisnah</span>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-4 reveal">
+            <div class="ki-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Leitprinzip für Software</h3>
+            <div class="tag-row">
+              <span class="chip chip--teal">Aufmerksamkeit</span>
+              <span class="chip chip--gold">Datensparsam</span>
+            </div>
+            <p>
+              Zeige immer nur das, was für den nächsten Gedanken wichtig ist. Keine überladenen
+              Menüs, keine unnötigen Berechtigungen – gerade für ältere Menschen entscheidet Ruhe
+              über Vertrauen.
+            </p>
+            <div class="card-actions">
+              <a class="card-link" href="/seniorfuchs/">Beispiel ansehen: SeniorFuchs →</a>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-4 reveal">
+            <div class="ki-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            </div>
+            <h3>3-Schicht-Innovationsmethode (3SIM)</h3>
+            <div class="tag-row">
+              <span class="chip chip--violet">Methodik</span>
+              <span class="chip">Ideenkonzepte</span>
+            </div>
+            <p>
+              Mein eigenes offenes Werkzeug, um aus rohen Ideen bewertbare Ideenkonzepte zu
+              entwickeln – ergänzt um Klassiker wie Brainstorming und das bewusste
+              „Regeln brechen“. <em>(Früher auf warmundsonnig.de – Domain ist inzwischen offline.)</em>
+            </p>
+            <div class="card-actions">
+              <a class="card-link" href="mailto:caresms@online.de?subject=3SIM">Infos auf Anfrage →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensch & Haltung -->
+    <section class="section" id="haltung">
+      <div class="wrap">
+        <div class="section-header reveal">
+          <p class="section-label"><span aria-hidden="true">✦</span> Hinter den Projekten</p>
+          <h2>Mensch, Haltung &amp; <span class="text-gold-glow">was wirklich zählt</span></h2>
+        </div>
+
+        <div class="attitude-grid">
+          <figure class="glass-card dreams-card reveal" style="margin: 0;">
+            <div class="dreams-photo">
+              <button
+                type="button"
+                class="zoom-trigger"
+                data-lightbox-src="/assets/follow-your-dreams.jpg"
+                data-lightbox-title="Reminder: Follow your dreams."
+                data-lightbox-alt="Abendlicher beleuchteter Weg mit warmem Laternenlicht und halbtransparentem Hinweis Reminder: Follow your dreams."
+                data-lightbox-caption="„Follow your dreams. Wir haben nur ein Leben.“"
+                aria-label="Foto Follow your dreams vergrößern"
+              >
+                <img
+                  src="/assets/follow-your-dreams.jpg"
+                  alt="Warm beleuchteter Abendweg mit Laternen und einem Hinweis-Popup: Reminder: Follow your dreams."
+                  width="900"
+                  height="1342"
+                  loading="lazy"
+                >
+                <span class="zoom-badge" aria-hidden="true">⤢</span>
+              </button>
+            </div>
+            <figcaption class="dreams-caption">
+              <span>✦ Follow your dreams.</span>
+              <span style="color: var(--muted);">Wir haben nur ein Leben.</span>
+            </figcaption>
+          </figure>
+
+          <div class="attitude-pillars reveal">
+            <article class="glass-card glass-card--interactive pillar-card">
+              <span class="pillar-kicker">01 · Lebensmotto</span>
+              <h3>„Follow your dreams.“ – Wir haben nur ein Leben.</h3>
+              <p>
+                Ideen werden nicht besser, wenn man sie jahrelang in der Schublade poliert. Lieber
+                ein ehrlicher erster Schritt, echte Nutzer fragen, zuhören und weiterbauen.
+              </p>
+            </article>
+
+            <article class="glass-card glass-card--interactive pillar-card">
+              <span class="pillar-kicker">02 · Wie Neues entsteht</span>
+              <h3>Freiraum zum Ausprobieren, ein offenes Team &amp; gute Tools.</h3>
+              <p>
+                Ob bei Patenten, beim Bühnen-Pitch oder in der KI-Werkstatt: Die besten Lösungen
+                entstehen dort, wo man Fragen stellen darf, statt sofort „geht nicht“ zu sagen.
+              </p>
+            </article>
+
+            <article class="glass-card glass-card--interactive pillar-card">
+              <span class="pillar-kicker">03 · Geerdet im Ruhrgebiet</span>
+              <h3>Familie als Anker &amp; unterwegs auf dem E-Bike.</h3>
+              <p>
+                Seit 1996 glücklich verheiratet, zwei erwachsene Söhne – die Familie ist für mich
+                immer das Wichtigste. Und wenn der Kopf mal frische Luft braucht, bin ich am
+                liebsten draußen auf dem E-Bike unterwegs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <div class="glass-card contact-banner reveal">
+          <div class="contact-portrait-halo">
+            <img
+              src="/assets/portrait-smile.jpg"
+              alt="Günter Struck lachend im goldenen Sonnenlicht"
+              width="720"
+              height="720"
+              loading="lazy"
+            >
+          </div>
+          <p class="section-label"><span aria-hidden="true">✦</span> Kontakt</p>
+          <h2>Schreib mir <span class="text-gold-glow">gern</span></h2>
+          <p class="lead">
+            Fragen zu TourFuchs, SoundFuchs, SeniorFuchs, zu einer Idee rund um KI oder zu einer
+            Erfindung? Ich freue mich über eine kurze Nachricht.
+          </p>
+
+          <div class="cta-row cta-row--mobile-stack">
+            <a class="btn btn-gold" href="mailto:caresms@online.de">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+              <span>E-Mail schreiben (caresms@online.de)</span>
+            </a>
+            <a class="btn btn-glass" href="https://play.google.com/store/apps/dev?id=5103281746277409463" rel="noreferrer noopener">Alle Apps bei Google Play</a>
+            <a class="btn btn-glass" href="https://github.com/gunterstruck" rel="noreferrer noopener">GitHub</a>
+            <a class="btn btn-glass" href="/seniorfuchs/datenschutz.html">SeniorFuchs Datenschutz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin: 0;">© 2026 Günter Struck · Essen · Privatprojekt ohne Cookies &amp; ohne Werbung.</p>
+      <ul class="footer-links">
+        <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
+        <li><a href="/seniorfuchs/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li>
+          <button type="button" id="season-toggle" class="motion-toggle" title="Jahreszeiten-Hauch wechseln">❄ Winter</button>
+        </li>
+        <li>
+          <button type="button" id="motion-toggle" class="motion-toggle">⏸ Effekte pausieren</button>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Mobile-Only Native Floating Glass Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Schnellnavigation Mobil">
+    <a href="#start" data-nav-target="start" class="is-active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2Z"/></svg>
+      <span>Start</span>
+    </a>
+    <a href="#projekte" data-nav-target="projekte">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+      <span>Füchse</span>
+    </a>
+    <a href="#geschichte" data-nav-target="geschichte">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Story</span>
+    </a>
+    <a href="#kontakt" data-nav-target="kontakt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-10 6L2 7"/></svg>
+      <span>Kontakt</span>
+    </a>
+  </nav>
+
+  <!-- Native Modal Lightbox (<dialog closedby="any">) -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <h1 id="lightbox-title" class="lightbox-title">Großansicht</h1>
+        <button type="button" id="lightbox-close" class="lightbox-close" autofocus>✕ Schließen</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </dialog>
 </body>
 </html>
