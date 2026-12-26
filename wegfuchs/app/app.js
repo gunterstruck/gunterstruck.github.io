@@ -34,9 +34,11 @@
       statusHome: "Zuhause · GPS ruht",
       statusIdle: "Gut verbunden · bereit",
       statusOutdoor: "Draußen gut verbunden (Heimzone verlassen)",
-      statusTour: "Aktiv-Tour läuft",
+      statusTour: "Aktiv-Tour · Bewegungswächter aktiv",
+      statusPaused: "☕ Kaffee-Pause aktiv",
       statusAlert: "BITTE NACHSEHEN – Keine Rückmeldung!",
-      locationTitle: "Letzter bekannter Standort",
+      locationTitle: "Einziger letzter Standort (kein Verlauf)",
+      locationPrivacyNote: "Frühere Punkte werden sofort überschrieben und bei Rückkehr gelöscht.",
       locationErased: "Kein Standort gespeichert (zuhause automatisch gelöscht).",
       accuracyPrefix: "Genauigkeit ca. ±",
       callBtn: "Jetzt anrufen",
@@ -46,11 +48,14 @@
       defaultName: "Verbundenes Handy",
       lastSeen: "Letzter Kontakt",
       battery: "Akku",
-      expectedBack: "Geplante Rückkehr",
+      expectedBack: "Pause bis",
       activities: { walk: "Spaziergang", run: "Joggen", bike: "E-Bike / Rad", hike: "Wandern" },
       events: {
-        tour_started: "Aktiv-Tour gestartet",
+        tour_started: "Aktiv-Tour gestartet (Bewegungswächter)",
         tour_extended: "Tour verlängert",
+        tour_paused: "☕ Pause eingelegt",
+        tour_resumed: "Pause beendet · wieder unterwegs",
+        all_clear: "✓ Entwarnung – Bewegung erkannt",
         returned_safe: "Gut zurück – Standort gelöscht",
         homezone_left: "Heimzone verlassen (unterwegs)",
         homezone_arrived: "Wieder gut zuhause – Standort gelöscht",
@@ -96,9 +101,11 @@
       statusHome: "At home · GPS rests",
       statusIdle: "Well connected · ready",
       statusOutdoor: "Well connected outdoors (left Home Zone)",
-      statusTour: "Active Tour running",
+      statusTour: "Active Tour · motion watch active",
+      statusPaused: "☕ Break active",
       statusAlert: "PLEASE CHECK IN – No reply!",
-      locationTitle: "Last known location",
+      locationTitle: "Single latest spot (no history)",
+      locationPrivacyNote: "Earlier points are overwritten immediately and erased on safe return.",
       locationErased: "No location stored (erased automatically back at home).",
       accuracyPrefix: "Accuracy approx. ±",
       callBtn: "Call now",
@@ -108,11 +115,14 @@
       defaultName: "Connected phone",
       lastSeen: "Last contact",
       battery: "Battery",
-      expectedBack: "Expected return",
+      expectedBack: "Break until",
       activities: { walk: "Walk", run: "Run", bike: "E-Bike / Cycle", hike: "Hike" },
       events: {
-        tour_started: "Active Tour started",
+        tour_started: "Active Tour started (motion watch)",
         tour_extended: "Tour extended",
+        tour_paused: "☕ Break started",
+        tour_resumed: "Break ended · back outdoors",
+        all_clear: "✓ All-clear – motion detected",
         returned_safe: "Back safely – location erased",
         homezone_left: "Left Home Zone (outdoors)",
         homezone_arrived: "Back home safely – location erased",
@@ -373,7 +383,7 @@
         const ts = Number(ev.createdAtMs || 0);
         if (ts > maxSeen) {
           maxSeen = ts;
-          if (!isFirstSync && ["test_alert", "alert_triggered", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
+          if (!isFirstSync && ["test_alert", "alert_triggered", "all_clear", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind)) {
             if (!newestNotable || ts > newestNotable.ts) {
               newestNotable = {
                 ts,
@@ -431,11 +441,14 @@
       if (tr.alertActive) {
         pillClass = "pill-alert";
         statusText = s.statusAlert;
+      } else if (tr.mode === "paused") {
+        pillClass = "pill-gold";
+        const until = tr.tourExpectedReturnMs ? ` (${s.expectedBack} ${fmtTime(tr.tourExpectedReturnMs)})` : "";
+        statusText = `${s.statusPaused}${until}`;
       } else if (tr.mode === "tour_running") {
         pillClass = "pill-gold";
         const act = s.activities[tr.tourActivity] || s.activities.walk;
-        const back = tr.tourExpectedReturnMs ? ` · ${s.expectedBack} ${fmtTime(tr.tourExpectedReturnMs)}` : "";
-        statusText = `${s.statusTour} (${act}${back})`;
+        statusText = `${s.statusTour} (${act})`;
       } else if (tr.mode === "home_outdoor") {
         pillClass = "pill-gold";
         statusText = s.statusOutdoor;
@@ -456,6 +469,7 @@
         locHtml = `
           <div class="map-box">
             <strong>📍 ${s.locationTitle} (${fmtTime(recordedAtMs)}${acc})</strong>
+            <p class="muted" style="font-size:0.8rem;">${s.locationPrivacyNote}</p>
             <div class="map-links">
               <a href="${mapUrl}" target="_blank" rel="noreferrer">OpenStreetMap ↗</a>
               <a href="${gUrl}" target="_blank" rel="noreferrer">Google Maps ↗</a>
