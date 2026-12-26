@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lizenzen &amp; Quellen | WegFuchs / SafeFuchs</title>
+  <meta name="description" content="Vollständige Lizenz- und Quellenangaben für WegFuchs / SafeFuchs: Musik (Sascha Ende, CC BY 4.0), Stimme (Thorsten-Voice, CC0 1.0), Schriftart (Nunito, SIL OFL 1.1) und Open-Source-Bibliotheken.">
+  <link rel="icon" href="/assets/wegfuchs.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #f6f2e8; --card: #ffffff; --ink: #132540; --muted: #465a75; --accent: #0f4c81; --border: #dfd7c6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; padding: 28px 18px 64px; }
+    main { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-weight: 600; font-size: 0.94rem; }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    .box { background: #eef4fb; border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    a { color: var(--accent); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="topnav" aria-label="Navigation">
+      <a href="/wegfuchs/">← WegFuchs Übersicht</a>
+      <a href="/wegfuchs/app/">Web-App</a>
+      <a href="/wegfuchs/datenschutz.html">Datenschutz</a>
+      <a href="/impressum.html">Impressum</a>
+    </nav>
+
+    <h1>Lizenzen &amp; Quellen – WegFuchs / SafeFuchs</h1>
+    <p class="meta">Stand: 26.12.2026 · App-Paket: <code>io.github.gunterstruck.wegfuchs</code> · © 2026 Günter Struck</p>
+
+    <div class="box">
+      WegFuchs (international: SafeFuchs) ist ein kostenloses, werbefreies Privatprojekt von Günter Struck. Alle im Erklärfilm verwendeten Medien (Musik, Stimme), Schriftarten und Open-Source-Bibliotheken werden hier vollständig mit ihren Urhebern und Lizenzen ausgewiesen.
+    </div>
+
+    <h2 id="musik">1. Hintergrundmusik im Erklärfilm (CC BY 4.0)</h2>
+    <p>
+      <strong>Titel:</strong> <a href="https://ende.app/en/song/12259-tropical-island-house" target="_blank" rel="noreferrer noopener">Tropical Island House 2024</a><br>
+      <strong>Urheber:</strong> Sascha Ende (<a href="https://ende.app" target="_blank" rel="noreferrer noopener">ende.app</a>)<br>
+      <strong>Lizenz:</strong> <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noreferrer noopener">Creative Commons Namensnennung 4.0 International (CC BY 4.0)</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noreferrer noopener">Vollständiger Lizenztext</a> · <a href="https://ende.app/de/standard-license" target="_blank" rel="noreferrer noopener">Anbieterbedingungen</a>
+    </p>
+    <p>
+      <strong>Hinweis zu Änderungen &amp; Nutzung:</strong> Die Originaldatei liegt unverändert in der App (kein Abruf von externen Servern beim Abspielen) und wird im Erklärfilm leiser abgespielt, während der Sprache automatisch abgesenkt (Ducking), in Schleife wiederholt sowie sanft ein- und ausgeblendet. Laut <a href="https://ende.app/de/faq" target="_blank" rel="noreferrer noopener">Angaben des Urhebers</a> besteht keine Mitgliedschaft in GEMA, GVL oder einer anderen Verwertungsgesellschaft. Keine Registrierung in Content-ID-Systemen.
+    </p>
+
+    <h2 id="stimme">2. Deutsche Stimme im Erklärfilm (CC0 1.0 · Thorsten-Voice)</h2>
+    <p>
+      <strong>Stimme &amp; Sprachdaten:</strong> <a href="https://github.com/thorstenMueller/Thorsten-Voice" target="_blank" rel="noreferrer noopener">Thorsten Müller / Thorsten-Voice</a> (<a href="https://www.thorsten-voice.de/en/about/recordings/" target="_blank" rel="noreferrer noopener">thorsten-voice.de</a>)<br>
+      <strong>Lizenz der Sprachdaten:</strong> <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noreferrer noopener">CC0 1.0 Universal (Public Domain / gemeinfrei)</a><br>
+      <strong>Erzeugung:</strong> Offline mit <a href="https://github.com/rhasspy/piper" target="_blank" rel="noreferrer noopener">Piper TTS</a> (MIT-Lizenz) und dem Modell <code>de_DE-thorsten-high</code> (<a href="https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/de/de_DE/thorsten/high/MODEL_CARD" target="_blank" rel="noreferrer noopener">Modellkarte</a>). Die App enthält ausschließlich die vorab erzeugten Audio-Dateien und ruft keinen externen Sprachdienst auf. Auf Englisch nutzt die App die lokale Offline-Vorlesestimme (Android TextToSpeech) des jeweiligen Geräts.
+    </p>
+
+    <h2 id="schrift">3. Schriftart &amp; Karten-Verweise</h2>
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Urheber / Quelle</th><th>Lizenz</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Schriftart <strong>Nunito</strong> (App &amp; Web-App, lokal eingebettet)</td>
+          <td>Vernon Adams, Cyreal, Jacques Le Bailly</td>
+          <td><a href="https://scripts.sil.org/OFL" target="_blank" rel="noreferrer noopener">SIL Open Font License 1.1 (OFL-1.1)</a></td>
+        </tr>
+        <tr>
+          <td>Externe Karten-Links (nur beim aktiven Klick durch Vertrauensperson)</td>
+          <td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">© OpenStreetMap-Mitwirkende</a>, Google Maps, Apple Karten</td>
+          <td>OpenStreetMap: <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noreferrer noopener">ODbL 1.0</a> (keine Kartenkacheln in der App eingebettet)</td>
+        </tr>
+        <tr>
+          <td>WegFuchs-App-Symbol &amp; Gestaltung</td>
+          <td>Günter Struck (Fuchs-Familie)</td>
+          <td>Eigene Gestaltung</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="software">4. Verwendete Open-Source-Bibliotheken (Android-App &amp; Tests)</h2>
+    <table>
+      <thead>
+        <tr><th>Bibliothek</th><th>Zweck</th><th>Lizenz</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AndroidX Core, Activity, Lifecycle &amp; Jetpack Compose / Material 3</td><td>Benutzeroberfläche &amp; Systemintegration</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer noopener">Apache License 2.0</a></td></tr>
+        <tr><td>Kotlin Standard Library &amp; Kotlinx Coroutines</td><td>Programmiersprache &amp; asynchrone Abläufe</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer noopener">Apache License 2.0</a></td></tr>
+        <tr><td>ZXing Core (<code>com.google.zxing:core</code>)</td><td>Lokale QR-Code-Erzeugung ohne Kamera-Berechtigung</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer noopener">Apache License 2.0</a></td></tr>
+        <tr><td>Firebase Cloud Messaging Android SDK (ohne Analytics / ohne AD_ID)</td><td>Push-Zustellung für Android-Vertrauenspersonen</td><td><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer noopener">Apache License 2.0</a></td></tr>
+        <tr><td>Google Play Services Location (<code>GeofencingClient</code> / <code>FusedLocation</code>)</td><td>Stromsparende Heimzone-Erkennung &amp; einzelner Standortpunkt</td><td>Google APIs Terms of Service</td></tr>
+        <tr><td>JUnit 4 (nur Entwicklung/Tests)</td><td>Automatisierte Qualitäts- &amp; Guardrail-Tests</td><td><a href="https://www.eclipse.org/legal/epl-v10.html" target="_blank" rel="noreferrer noopener">Eclipse Public License 1.0</a></td></tr>
+      </tbody>
+    </table>
+    <p class="meta">Hinweis zum EU-Backend &amp; zur Web-App: Das Cloudflare-Worker-Backend (inkl. RFC-8291-Web-Push-Verschlüsselung und VAPID-Signatur) sowie die Vertrauensperson-Web-App kommen zur Laufzeit vollständig ohne externe NPM-Laufzeitbibliotheken aus (reines Web-Crypto-API &amp; Standard-Web-APIs).</p>
+
+    <footer>
+      <span>© 2026 Günter Struck · Essen</span>
+      <span>
+        <a href="/">Günter Struck</a> ·
+        <a href="/wegfuchs/">WegFuchs</a> ·
+        <a href="/wegfuchs/datenschutz.html">Datenschutz</a> ·
+        <a href="/impressum.html">Impressum</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
