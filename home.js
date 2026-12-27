@@ -703,4 +703,45 @@
       tfIo.observe(tfStage);
     }
   }
+
+  // 7. 3er-Gruppen-Filter für Projekte (#projekte)
+  const filterBtns = Array.from(document.querySelectorAll('[data-project-filter]'));
+  const filterItems = Array.from(document.querySelectorAll('#projekte [data-category]'));
+  const bentoGridEl = document.querySelector('#projekte .bento-grid');
+
+  if (filterBtns.length && filterItems.length) {
+    const applyProjectFilter = (category) => {
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.projectFilter === category;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      const visibleBento = [];
+      filterItems.forEach((el) => {
+        const cats = (el.dataset.category || '').split(/\s+/);
+        const match = category === 'all' || cats.includes(category);
+        el.classList.toggle('is-filtered-out', !match);
+        el.classList.toggle('is-filtered-visible', match);
+        el.classList.remove('is-span-full');
+        if (match) {
+          el.classList.add('is-visible');
+          if (el.classList.contains('bento-card')) visibleBento.push(el);
+        }
+      });
+
+      // Bei ungerader Kartenzahl in der gefilterten Ansicht (z. B. Natur: 3 Karten)
+      // spannt die letzte sichtbare Karte sauber über die volle Breite statt eine Lücke zu lassen.
+      if (category !== 'all' && visibleBento.length % 2 === 1) {
+        visibleBento[visibleBento.length - 1].classList.add('is-span-full');
+      }
+      syncTidePlayback();
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyProjectFilter(btn.dataset.projectFilter || 'all');
+      });
+    });
+  }
 })();

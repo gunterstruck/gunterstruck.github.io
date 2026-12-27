@@ -1556,6 +1556,99 @@ h3 {
 }
 
 /* ==========================================================================
+   3er-Gruppen-Filter nach Lebenswelt (Fürsorge · Natur · Alltag)
+   ========================================================================== */
+
+.project-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0 1.45rem;
+}
+
+.filter-pill {
+  appearance: none;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 6%);
+  backdrop-filter: blur(12px);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.52rem 0.96rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.filter-pill:hover {
+  color: #ffffff;
+  border-color: rgb(255 184 77 / 45%);
+  transform: translateY(-1px);
+}
+
+.filter-pill:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.filter-pill.is-active {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgb(245 158 11 / 28%);
+}
+
+.filter-count {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  color: inherit;
+}
+
+:root[data-theme="pastel"] .filter-pill {
+  background: rgb(255 255 255 / 86%);
+  border-color: rgb(15 23 42 / 14%);
+  color: #334155;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 5%);
+}
+
+:root[data-theme="pastel"] .filter-pill:hover {
+  color: #0f172a;
+  border-color: rgb(13 148 136 / 42%);
+}
+
+:root[data-theme="pastel"] .filter-pill.is-active {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgb(13 148 136 / 26%);
+}
+
+:root[data-theme="pastel"] .filter-pill .filter-count {
+  background: rgb(15 23 42 / 8%);
+}
+
+:root[data-theme="pastel"] .filter-pill.is-active .filter-count {
+  background: rgb(255 255 255 / 22%);
+}
+
+.is-filtered-out {
+  display: none !important;
+}
+
+@media (min-width: 56rem) {
+  .bento-grid > .bento-card.is-span-full {
+    grid-column: span 12;
+  }
+}
+
+/* ==========================================================================
    Featured Spot: TourFuchs Lichterkarte Showcase
    ========================================================================== */
 
