@@ -1,7 +1,7 @@
 {
   "id": "/wegfuchs/app/",
-  "name": "WegFuchs – Vertrauensperson",
-  "short_name": "WegFuchs",
+  "name": "BegleitFuchs – Vertrauensperson",
+  "short_name": "BegleitFuchs",
   "description": "Frei unterwegs. Gut verbunden. Status, Push-Meldungen & Karten-Link für verbundene Angehörige.",
   "lang": "de",
   "start_url": "/wegfuchs/app/",

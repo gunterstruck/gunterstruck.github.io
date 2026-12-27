@@ -3,15 +3,16 @@
 
   const API_BASE = "https://wegfuchs-backend.seniorfuchs-backend.workers.dev";
   const STORAGE_KEY = "wegfuchs_trusted_v1";
+  const APP_BASE = location.pathname.startsWith("/begleitfuchs/") ? "/begleitfuchs/app" : "/wegfuchs/app";
 
   const STRINGS = {
     de: {
-      brandTitle: "WegFuchs",
+      brandTitle: "BegleitFuchs",
       brandSub: "Vertrauensperson · Frei unterwegs. Gut verbunden.",
       langBtn: "EN",
       pushTitle: "Push-Meldungen auf diesem Gerät",
       pushHint: "Bitte aktiviere Benachrichtigungen, damit Probe-Nachrichten und Alarme sofort automatisch ankommen (auf dem iPhone zuerst über „Teilen → Zum Home-Bildschirm“ speichern).",
-      pushDeniedHint: "Benachrichtigungen sind auf diesem Gerät aktuell blockiert. Öffne Android-Einstellungen → Apps → WegFuchs (bzw. Chrome) → Benachrichtigungen → Zulassen, und tippe dann unten auf „Push jetzt verbinden“.",
+      pushDeniedHint: "Benachrichtigungen sind auf diesem Gerät aktuell blockiert. Öffne Android-Einstellungen → Apps → BegleitFuchs (bzw. Chrome) → Benachrichtigungen → Zulassen, und tippe dann unten auf „Push jetzt verbinden“.",
       pushSyncHint: "Berechtigung ist erteilt – Push-Abo wird noch mit dem Server verbunden. Tippe kurz auf „Push jetzt verbinden“.",
       pushBtn: "🔔 Benachrichtigungen jetzt erlauben",
       pushBtnRetry: "🔄 Push jetzt verbinden",
@@ -20,7 +21,7 @@
       pushBadgeSyncing: "⏳ Push noch nicht am Server registriert",
       pushActiveShort: "✓ Push-Meldungen aktiv",
       localTestBtnShort: "🔔 Test",
-      localTestTitle: "WegFuchs · Test-Meldung funktioniert",
+      localTestTitle: "BegleitFuchs · Test-Meldung funktioniert",
       localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
       bannerNewBadge: "Neue Meldung",
       bannerAlertBadge: "BITTE NACHSEHEN",
@@ -28,7 +29,7 @@
       bannerReceivedAt: "Eingegangen um",
       pushUnsupported: "Dieser Browser unterstützt hier kein Web-Push (Live-Status-Abruf funktioniert trotzdem).",
       pairTitle: "Mit einem Handy verbinden",
-      pairHint: "Gib den 6-stelligen Code aus der WegFuchs-App ein – oder scanne einfach den QR-Code.",
+      pairHint: "Gib den 6-stelligen Code aus der BegleitFuchs-App ein – oder scanne einfach den QR-Code.",
       codeLabel: "6-stelliger Code",
       nameLabel: "Name (bleibt nur lokal auf deinem Gerät)",
       phoneLabel: "Telefonnummer für Direkt-Anruf (optional, nur lokal)",
@@ -81,12 +82,12 @@
       confirmUnlink: "Verbindung zu diesem Handy wirklich lösen?",
     },
     en: {
-      brandTitle: "SafeFuchs",
+      brandTitle: "BuddyFuchs",
       brandSub: "Trusted Contact · Free outdoors. Well connected.",
       langBtn: "DE",
       pushTitle: "Push notifications on this device",
       pushHint: "Please enable notifications so test notices and alerts arrive automatically right away (on iPhone, first tap Share → Add to Home Screen).",
-      pushDeniedHint: "Notifications are currently blocked on this device. Open Settings → Apps → SafeFuchs (or Chrome) → Notifications → Allow, then tap “Connect push now” below.",
+      pushDeniedHint: "Notifications are currently blocked on this device. Open Settings → Apps → BuddyFuchs (or Chrome) → Notifications → Allow, then tap “Connect push now” below.",
       pushSyncHint: "Permission is granted – push subscription still needs to sync with the server. Tap “Connect push now”.",
       pushBtn: "🔔 Allow notifications now",
       pushBtnRetry: "🔄 Connect push now",
@@ -95,7 +96,7 @@
       pushBadgeSyncing: "⏳ Push not synced to server yet",
       pushActiveShort: "✓ Push active",
       localTestBtnShort: "🔔 Test",
-      localTestTitle: "SafeFuchs · Test notification works",
+      localTestTitle: "BuddyFuchs · Test notification works",
       localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
       bannerNewBadge: "New notice",
       bannerAlertBadge: "PLEASE CHECK IN",
@@ -103,7 +104,7 @@
       bannerReceivedAt: "Received at",
       pushUnsupported: "Web Push is unavailable in this browser (live status refresh still works).",
       pairTitle: "Connect to a phone",
-      pairHint: "Enter the 6-digit code shown in the SafeFuchs app – or simply scan its QR code.",
+      pairHint: "Enter the 6-digit code shown in the BuddyFuchs app – or simply scan its QR code.",
       codeLabel: "6-digit code",
       nameLabel: "Display name (stays strictly local on your device)",
       phoneLabel: "Phone number for direct call (optional, local only)",
@@ -481,9 +482,9 @@
         const reg = await navigator.serviceWorker.ready;
         await reg.showNotification(s.localTestTitle, {
           body: s.localTestBody,
-          icon: "/wegfuchs/app/icon-192.png",
-          badge: "/wegfuchs/app/badge-96.png",
-          tag: "wegfuchs-local-test",
+          icon: `${APP_BASE}/icon-192.png`,
+          badge: `${APP_BASE}/badge-96.png`,
+          tag: "begleitfuchs-local-test",
           renotify: true,
         });
       }
@@ -602,7 +603,7 @@
       if (tr.lastLocation) {
         const { lat, lng, accuracyMeters, recordedAtMs, mapUrl } = tr.lastLocation;
         const gUrl = `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-        const aUrl = `https://maps.apple.com/?ll=${lat.toFixed(6)},${lng.toFixed(6)}&q=WegFuchs`;
+        const aUrl = `https://maps.apple.com/?ll=${lat.toFixed(6)},${lng.toFixed(6)}&q=${encodeURIComponent(s.brandTitle)}`;
         const acc = accuracyMeters != null ? ` · ${s.accuracyPrefix}${Math.round(accuracyMeters)} m` : "";
         locHtml = `
           <div class="map-box">
@@ -762,7 +763,7 @@
     renderTravelers(Array.isArray(state.lastTravelers) ? state.lastTravelers : [], { isCacheHydration: true });
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/wegfuchs/app/sw.js").catch(() => {});
+      navigator.serviceWorker.register(`${APP_BASE}/sw.js`).catch(() => {});
       navigator.serviceWorker.addEventListener("message", (ev) => {
         if (ev.data && ev.data.kind === "wegfuchs-push") {
           const p = ev.data.payload || {};

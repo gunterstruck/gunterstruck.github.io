@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BegleitFuchs – Vertrauensperson (Web-App)</title>
+  <meta name="theme-color" content="#0f1d32">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/assets/begleitfuchs.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/begleitfuchs/app/apple-touch-icon-180.png">
+  <link rel="manifest" href="/begleitfuchs/app/manifest.webmanifest">
+  <link rel="stylesheet" href="/begleitfuchs/app/app.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
+        <div>
+          <h1 id="brandTitle">BegleitFuchs</h1>
+          <p id="brandSub">Vertrauensperson · Frei unterwegs. Gut verbunden.</p>
+        </div>
+      </div>
+      <button id="langToggle" class="lang-btn" type="button">EN</button>
+    </header>
+
+    <p class="sr-only">Aktuelle BegleitFuchs-Hinweise</p>
+    <div id="srLive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Sichtbares Inline-Meldungs-Banner (erscheint bei Push ODER Status-Aktualisierung) -->
+    <section id="incomingBanner" class="card banner hidden" role="region" aria-label="Neue Meldung">
+      <div class="banner-head">
+        <span id="bannerBadge" class="pill pill-emerald">Neue Meldung</span>
+        <button id="bannerCloseBtn" class="icon-close" type="button" aria-label="Meldung schließen">✕</button>
+      </div>
+      <h2 id="bannerTitle">BegleitFuchs-Hinweis</h2>
+      <p id="bannerBody" class="muted"></p>
+      <div id="bannerMeta" class="banner-meta"></div>
+      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 Standort auf Karte öffnen ↗</a>
+    </section>
+
+    <!-- Push-Karte (startet hidden; app.js setzt synchron vor erstem Paint den exakten Zustand – kein Layout-Springen) -->
+    <section id="pushCard" class="card hidden">
+      <div class="push-compact-row">
+        <div id="pushBadge" class="pill pill-gold hidden"></div>
+        <button id="localPushTestBtn" class="btn btn-ghost btn-compact hidden" type="button">🔔 Test</button>
+      </div>
+      <h2 id="pushTitle">Push-Meldungen auf diesem Gerät</h2>
+      <p id="pushHint" class="muted"></p>
+      <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen erlauben</button>
+    </section>
+
+    <!-- Verbundene Personen -->
+    <section id="travelersWrap" class="travelers-wrap hidden"></section>
+
+    <!-- Kopplungs-Karte (startet hidden; nur sichtbar wenn kein Handy gekoppelt oder manuell geöffnet) -->
+    <section id="pairCard" class="card hidden">
+      <h2 id="pairTitle">Mit einem Handy verbinden</h2>
+      <p id="pairHint" class="muted">Gib den 6-stelligen Code aus der BegleitFuchs-App ein – oder scanne einfach den QR-Code.</p>
+      <div>
+        <label class="field-label" for="codeInput" id="codeLabel">6-stelliger Code</label>
+        <input id="codeInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+      </div>
+      <div>
+        <label class="field-label" for="nameInput" id="nameLabel">Name (bleibt nur lokal auf deinem Gerät)</label>
+        <input id="nameInput" type="text" maxlength="40" placeholder="z. B. Günter / Mama">
+      </div>
+      <div>
+        <label class="field-label" for="phoneInput" id="phoneLabel">Telefonnummer für Direkt-Anruf (optional, nur lokal)</label>
+        <input id="phoneInput" type="tel" maxlength="30" placeholder="+49 ...">
+      </div>
+      <button id="pairBtn" class="btn btn-gold" type="button">Jetzt verbinden</button>
+    </section>
+
+    <div id="refreshRow" class="btn-row hidden">
+      <button id="refreshBtn" class="btn btn-ghost" type="button">Status aktualisieren</button>
+      <button id="showPairBtn" class="btn btn-ghost" type="button">+ Weiteres Handy</button>
+    </div>
+
+    <footer>
+      <p id="honestFoot" class="muted" style="font-size:0.78rem;margin-bottom:8px;">
+        „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).
+      </p>
+      <a href="/begleitfuchs/">Übersicht</a> · <a href="/begleitfuchs/datenschutz.html">Datenschutz</a> · <a href="/begleitfuchs/lizenzen.html">Lizenzen</a> · <a href="/impressum.html">Impressum</a> · <a href="mailto:gstruck@online.de">Kontakt</a>
+    </footer>
+  </main>
+
+  <script src="/begleitfuchs/app/app.js"></script>
+</body>
+</html>

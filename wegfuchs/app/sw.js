@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v8";
+const CACHE_NAME = "wegfuchs-pwa-v9";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
@@ -9,7 +9,7 @@ const APP_SHELL = [
   "/wegfuchs/app/icon-512.png",
   "/wegfuchs/app/apple-touch-icon-180.png",
   "/wegfuchs/app/badge-96.png",
-  "/assets/wegfuchs.svg",
+  "/assets/begleitfuchs.svg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -66,7 +66,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   let payload = {
     type: "info",
-    title: "WegFuchs",
+    title: "BegleitFuchs",
     body: "Bitte kurz öffnen, um den aktuellen Status zu sehen.",
     isCritical: false,
     mapUrl: null,
@@ -86,7 +86,7 @@ self.addEventListener("push", (event) => {
   const isCritical = Boolean(payload.isCritical);
   const tag = isCritical ? `wegfuchs-alarm-${payload.reminderNumber || 0}` : `wegfuchs-${payload.type || "info"}`;
 
-  const showPromise = self.registration.showNotification(payload.title || "WegFuchs", {
+  const showPromise = self.registration.showNotification(payload.title || "BegleitFuchs", {
     body: payload.body || "",
     icon: "/wegfuchs/app/icon-192.png",
     badge: "/wegfuchs/app/badge-96.png",

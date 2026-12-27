@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung | BegleitFuchs / BuddyFuchs</title>
+  <meta name="description" content="Datenschutzerklärung für die Android-App BegleitFuchs / BuddyFuchs und die Vertrauensperson-Web-App (DE / EN) – ohne SMS, Kontakte, Werbung oder Standortverlauf.">
+  <link rel="icon" href="/assets/begleitfuchs.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #f6f2e8; --card: #ffffff; --ink: #132540; --muted: #465a75; --accent: #0f4c81; --border: #dfd7c6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; padding: 28px 18px 64px; }
+    main { max-width: 840px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; font-weight: 600; font-size: 0.94rem; }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    .box { background: #eef4fb; border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+    a { color: var(--accent); }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="topnav" aria-label="Navigation">
+      <a href="/begleitfuchs/">← BegleitFuchs Übersicht</a>
+      <a href="/begleitfuchs/app/">Web-App</a>
+      <a href="/begleitfuchs/lizenzen.html">Lizenzen</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="#en">English version ↓</a>
+    </nav>
+
+    <h1 id="de">Datenschutzerklärung – BegleitFuchs</h1>
+    <p class="meta">Stand: 27.12.2026 · App-Paket: <code>io.github.gunterstruck.begleitfuchs</code></p>
+
+    <div class="box">
+      <strong>Kurz gesagt:</strong> BegleitFuchs (international: BuddyFuchs) arbeitet nach dem Grundsatz <em>„Frei unterwegs. Gut verbunden.“</em> Es gibt <strong>kein Benutzerkonto</strong>, <strong>keine Werbung</strong>, <strong>keine SMS-Berechtigung</strong>, <strong>keinen Adressbuch-Zugriff</strong>, <strong>keine Kamera-Berechtigung</strong> und <strong>keinen Standortverlauf</strong>.
+    </div>
+
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      Günter Struck<br>
+      Lönsberg 8<br>
+      45136 Essen<br>
+      Deutschland<br>
+      E-Mail: <a href="mailto:gstruck@online.de">gstruck@online.de</a> · <a href="/impressum.html">Zum Impressum</a>
+    </p>
+
+    <h2>2. Was ausschließlich lokal auf deinem Gerät bleibt</h2>
+    <ul>
+      <li><strong>Heimbereich:</strong> Dein gewählter Mittelpunkt und Radius der Heimzone bleiben ausschließlich lokal auf deinem Handy.</li>
+      <li><strong>Bewegungsauswertung:</strong> Gyroskop-, Beschleunigungs-, Schritt- und Entsperr-Signale des Bewegungswächters werden ausschließlich lokal auf deinem Handy ausgewertet – es entsteht kein Bewegungs- oder Nutzungsprofil.</li>
+      <li><strong>Kontaktdaten:</strong> Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Günter“) und optionale Telefonnummern für den Direkt-Anruf (öffnet nur die Wähl-App) bleiben ausschließlich lokal auf deinem eigenen Handy bzw. in deinem Browser.</li>
+    </ul>
+
+    <h2>3. Welche minimalen Daten auf dem EU-Server verarbeitet werden</h2>
+    <ul>
+      <li><strong>Anonyme Kopplung &amp; Status:</strong> Eine zufällige pseudonyme Geräte-ID (<code>wf_...</code>), ein PBKDF2-Hash eines zufälligen Gerätegeheimnisses, die Verknüpfung zu bis zu 5 selbst gekoppelten Vertrauenspersonen, kurzlebige 6-stellige Kopplungscodes (15 Min. gültig), optional ein Push-Token, der aktuelle Status (Zuhause / Unterwegs / Aktiv-Tour / Pause / Alarm) sowie optional der Akku-Stand in % (inkl. Hinweis bei &le;&nbsp;15&nbsp;% unterwegs).</li>
+      <li><strong>Standortdaten (streng ein einziger Punkt, kein Verlauf):</strong> Erst nachdem du unseren klaren Vorab-Hinweis (Prominent Disclosure) bestätigt und die Android-Standortberechtigung erteilt hast, nutzt BegleitFuchs GPS für die Heimzone-Automatik (über den stromsparenden Android <code>GeofencingClient</code>) oder während einer aktiv gestarteten Tour (auch bei geschlossener oder minimierter App). Auf dem EU-Server existiert technisch nur <strong>ein einziges Koordinaten-Feld</strong> – jeder neue Punkt überschreibt den vorherigen sofort. Es wird niemals eine Route, Spur oder Historie gespeichert.</li>
+    </ul>
+    <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der gewünschten Verbindungs- und Alarmfunktion) sowie Art. 6 Abs. 1 lit. a DSGVO (ausdrückliche Einwilligung bei Standortfreigabe, Kopplung und Push-Meldungen).</p>
+
+    <h2>4. Bewusst nicht genutzte Berechtigungen &amp; Dienste</h2>
+    <ul>
+      <li>Keine SMS-Berechtigung, kein Adressbuch-/Kontakte-Zugriff, keine Kamera-Berechtigung</li>
+      <li>Keine Werbe-ID (<code>AD_ID</code>), kein Firebase Analytics, keine Drittanbieter-Werbung</li>
+      <li>Auf dieser Webseite und in der Web-App: keine Tracking-Cookies, keine Analyse-Tracker, keine externen Schriftarten</li>
+    </ul>
+
+    <h2>5. Eingesetzte Dienstleister, Hosting &amp; externe Karten-Links</h2>
+    <ul>
+      <li><strong>Cloudflare Workers &amp; Cloudflare D1 (Hosting &amp; Ablaufprüfung):</strong> Speicherung und Verarbeitung in der <strong>Europäischen Union</strong> (Region <code>EEUR</code>), durchgehend TLS-/HTTPS-verschlüsselt.</li>
+      <li><strong>Push-Zustellung (Web Push &amp; Google Firebase Cloud Messaging):</strong> Die iPhone- und Browser-Web-App nutzt direktes, VAPID-signiertes und nach RFC 8291 inhaltsverschlüsseltes Web&nbsp;Push. Für gekoppelte Android-Vertrauenspersonen nutzt BegleitFuchs ausschließlich Google Firebase Cloud Messaging (Google Ireland Limited, Projekt <code>seniorfuchs-eu</code>) als reinen technischen Zustelldienst.</li>
+      <li><strong>Externe Karten-Links (erst bei aktivem Klick):</strong> BegleitFuchs lädt im Hintergrund keine externen Kartenkacheln. Erst wenn eine Vertrauensperson aktiv auf einen Karten-Link klickt, öffnet sich der gewählte externe Dienst (OpenStreetMap, Google Maps oder Apple Karten) nach dessen eigenen Datenschutzbestimmungen.</li>
+    </ul>
+
+    <h2>6. Speicherdauer &amp; automatische Löschung</h2>
+    <p>Kopplungscodes werden nach Einlösung oder nach 15 Minuten gelöscht. Sobald du <strong>„Gut zurück“</strong> tippst oder wieder in deine Heimzone zurückkehrst, wird der gespeicherte letzte Standortpunkt auf dem Server <strong>sofort gelöscht</strong>. Unabhängig davon löscht ein automatischer Cron-Job jeden gespeicherten Standortpunkt spätestens nach <strong>24 Stunden</strong>. Über „Verbindung lösen“ oder Deinstallation entfernst du lokale Daten sofort; für die vollständige Löschung serverseitiger Einträge genügt eine kurze E-Mail an <a href="mailto:gstruck@online.de">gstruck@online.de</a>.</p>
+
+    <h2>7. Deine Rechte, ehrliche Grenze &amp; Quellen</h2>
+    <p>Du hast nach DSGVO jederzeit das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerruf erteilter Einwilligungen (Art. 7 Abs. 3) sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (z.&nbsp;B. Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen – LDI NRW).</p>
+    <p><strong>Ehrliche Grenze:</strong> „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich, dass normale Bewegung, Heimkehr oder eine eigene Bestätigung erkannt wurde – die Person sich bei Bedarf also selbst Hilfe holen kann. BegleitFuchs trifft keine medizinische Aussage und ersetzt keinen zertifizierten Notruf (112).</p>
+    <p><strong>Quellen im Erklärfilm:</strong> Musik <a href="https://ende.app/en/song/12259-tropical-island-house" target="_blank" rel="noreferrer noopener">„Tropical Island House 2024“</a> von Sascha Ende (ende.app, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noreferrer noopener">CC BY 4.0</a>) · Deutsche Stimme: <a href="https://github.com/thorstenMueller/Thorsten-Voice" target="_blank" rel="noreferrer noopener">Thorsten-Voice</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noreferrer noopener">CC0 1.0</a>, lokal mit Piper erzeugt). Alle Nachweise siehe <a href="/begleitfuchs/lizenzen.html">Lizenzen &amp; Quellen</a>.</p>
+
+    <hr id="en">
+    <h1 lang="en">Privacy Policy – BuddyFuchs (BegleitFuchs)</h1>
+    <p class="meta" lang="en">Updated: December 27, 2026 · Package: <code>io.github.gunterstruck.begleitfuchs</code></p>
+
+    <div class="box" lang="en">
+      <strong>In short:</strong> BuddyFuchs is built on <em>“Free outdoors. Well connected.”</em> No user account, no ads, no SMS permission, no contact list access, no camera permission, no advertising ID (<code>AD_ID</code>), and <strong>no location history</strong>.
+    </div>
+
+    <h2 lang="en">1. Controller</h2>
+    <p lang="en">Günter Struck, Lönsberg 8, 45136 Essen, Germany · Email: <a href="mailto:gstruck@online.de">gstruck@online.de</a> · <a href="/impressum.html">Legal Notice (Impressum)</a></p>
+
+    <h2 lang="en">2. Data Processed &amp; Purpose</h2>
+    <ul lang="en">
+      <li><strong>Strictly on-device:</strong> Home Zone center/radius, all motion sensor evaluations (gyroscope/accelerometer/steps/unlocks), optional display names, and phone numbers for direct dialing remain strictly local on your device.</li>
+      <li><strong>Minimal EU server state:</strong> Random pseudonymous device ID (<code>wf_...</code>), PBKDF2 secret hash, links to up to 5 paired trusted contacts, temporary 6-digit pairing codes (15 min TTL), optional push token (encrypted VAPID Web Push or Google Firebase Cloud Messaging strictly for delivery), current mode (home / outdoors / active tour / break / alert), and optional battery % (including low-battery notice &le;&nbsp;15%).</li>
+      <li><strong>Location data (strictly single-point, no trail):</strong> Only after you review our Prominent Disclosure and grant Android location permission, BuddyFuchs uses GPS for Automatic Home Zone (<code>GeofencingClient</code>) or an Active Tour (including when the app is closed or minimized). Our EU Cloudflare D1 database stores at most <strong>one single latest location point</strong> – earlier points are overwritten immediately, erased upon tapping “Back safely” or returning home, and automatically deleted after at most <strong>24 hours</strong>.</li>
+      <li><strong>External map links:</strong> No third-party map tiles are loaded in the background. OpenStreetMap, Google Maps, or Apple Maps only open when a trusted contact actively taps a map link.</li>
+    </ul>
+
+    <h2 lang="en">3. Hosting, Rights &amp; Honest Boundary</h2>
+    <p lang="en">Hosted in the EU on Cloudflare Workers &amp; D1 (TLS/HTTPS; legal basis GDPR Art. 6(1)(a) &amp; (b)). Android push delivery uses Google Firebase Cloud Messaging (Google Ireland Limited, project <code>seniorfuchs-eu</code>) for message delivery only. You may unlink anytime or email <a href="mailto:gstruck@online.de">gstruck@online.de</a> to request deletion of server records, and you hold all GDPR rights (access, rectification, erasure, restriction, portability, withdrawal of consent, and complaint to a supervisory authority). <strong>Honest boundary:</strong> “All is well” / “Back safely” strictly means ordinary motion, return home, or confirmation was recorded (able to call for help if needed). BuddyFuchs is not a certified medical emergency dispatch service (911/112).</p>
+
+    <footer>
+      <span>© 2026 Günter Struck · Essen</span>
+      <span>
+        <a href="/">Günter Struck</a> ·
+        <a href="/begleitfuchs/">BegleitFuchs</a> ·
+        <a href="/begleitfuchs/app/">Web-App</a> ·
+        <a href="/begleitfuchs/lizenzen.html">Lizenzen</a> ·
+        <a href="/impressum.html">Impressum</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
