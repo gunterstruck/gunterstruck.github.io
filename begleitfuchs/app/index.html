@@ -14,6 +14,7 @@
 </head>
 <body>
   <main class="app">
+    <!-- Kompakte Kopfzeile (wie Android-App) -->
     <header class="topbar">
       <div class="brand">
         <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
@@ -29,7 +30,7 @@
     <div id="srLive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Sichtbares Inline-Meldungs-Banner (erscheint bei Push ODER Status-Aktualisierung) -->
+    <!-- Sichtbares Inline-Meldungs-Banner (bei eingehendem Push oder lokalem Test) -->
     <section id="incomingBanner" class="card banner hidden" role="region" aria-label="Neue Meldung">
       <div class="banner-head">
         <span id="bannerBadge" class="pill pill-emerald">Neue Meldung</span>
@@ -41,23 +42,84 @@
       <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 Standort auf Karte öffnen ↗</a>
     </section>
 
-    <!-- Push-Karte (startet hidden; app.js setzt synchron vor erstem Paint den exakten Zustand – kein Layout-Springen) -->
-    <section id="pushCard" class="card hidden">
-      <div class="push-compact-row">
-        <div id="pushBadge" class="pill pill-gold hidden"></div>
-        <button id="localPushTestBtn" class="btn btn-ghost btn-compact hidden" type="button">🔔 Test</button>
+    <!-- Prominente Push-Hinweis-Karte (NUR sichtbar, wenn Push noch nicht erlaubt oder blockiert ist!) -->
+    <section id="pushWarnCard" class="card hidden">
+      <div class="widget-head">
+        <div class="widget-title-group">
+          <span id="pushWarnDot" class="status-dot dot-gold"></span>
+          <h2 id="pushTitle">Push-Meldungen</h2>
+        </div>
+        <span id="pushWarnBadge" class="tag tag-gold"></span>
       </div>
-      <h2 id="pushTitle">Push-Meldungen auf diesem Gerät</h2>
       <p id="pushHint" class="muted"></p>
-      <button id="enablePushBtn" class="btn btn-emerald" type="button">Benachrichtigungen erlauben</button>
+      <button id="enablePushBtn" class="btn btn-emerald" type="button">🔔 Benachrichtigungen jetzt erlauben</button>
     </section>
 
-    <!-- Verbundene Personen -->
-    <section id="travelersWrap" class="travelers-wrap hidden"></section>
+    <!-- 3-Widget-Cockpit (startet hidden; app.js füllt synchron in 0 ms aus localStorage – kein Flackern!) -->
+    <section id="cockpitWrap" class="cockpit hidden">
+      <!-- Personen-Umschalter (nur sichtbar, wenn 2+ Handys verbunden sind) -->
+      <div id="travelerTabs" class="traveler-tabs hidden" role="tablist" aria-label="Verbundene Handys"></div>
 
-    <!-- Kopplungs-Karte (startet hidden; nur sichtbar wenn kein Handy gekoppelt oder manuell geöffnet) -->
+      <!-- Widget 1 (~40 %): Live-Status & Direkt-Aktion -->
+      <article id="statusWidget" class="card widget-tall">
+        <div class="widget-head">
+          <div class="widget-title-group">
+            <span id="statusDot" class="status-dot dot-emerald"></span>
+            <h2 id="travelerName">Verbundenes Handy</h2>
+            <span id="statusTag" class="tag tag-emerald">Bereit</span>
+          </div>
+          <span id="travelerMeta" class="meta-chip"></span>
+        </div>
+
+        <div class="widget-surface">
+          <div id="statusPrimary" class="surface-primary">Gut verbunden · bereit</div>
+          <p id="statusSecondary" class="surface-sub"></p>
+        </div>
+
+        <div id="statusActions" class="widget-actions"></div>
+      </article>
+
+      <!-- Widget 2 (~40 %): Einziger letzter Standort (kein Verlauf) & letzte 3 Meldungen -->
+      <article id="locationWidget" class="card widget-tall">
+        <div class="widget-head">
+          <div class="widget-title-group">
+            <span id="locDot" class="status-dot dot-emerald"></span>
+            <h2 id="locWidgetTitle">Letzter Punkt</h2>
+            <span id="locNoTrailTag" class="tag tag-muted">Kein Verlauf</span>
+          </div>
+          <span id="locMeta" class="meta-chip"></span>
+        </div>
+
+        <div id="locSurface" class="widget-surface"></div>
+
+        <ul id="eventsList" class="events hidden"></ul>
+      </article>
+
+      <!-- Widget 3 (~20 %, kompakt): Verbunden & Push -->
+      <article id="connectedWidget" class="card widget-compact">
+        <div class="widget-head">
+          <div class="widget-title-group">
+            <span id="connDot" class="status-dot dot-emerald"></span>
+            <h2 id="connWidgetTitle">Verbunden</h2>
+            <span id="pushStatusTag" class="tag tag-emerald">✓ Push aktiv</span>
+          </div>
+          <button id="openManageBtn" class="pill-action" type="button">⚙ Mehr ›</button>
+        </div>
+        <div class="compact-btn-row">
+          <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">↻ Aktualisieren</button>
+          <button id="localPushTestBtn" class="btn btn-ghost btn-sm" type="button">🔔 Test</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Erst-Kopplungs-Karte (nur sichtbar, wenn noch kein Handy gekoppelt ist) -->
     <section id="pairCard" class="card hidden">
-      <h2 id="pairTitle">Mit einem Handy verbinden</h2>
+      <div class="widget-head">
+        <div class="widget-title-group">
+          <span class="status-dot dot-gold"></span>
+          <h2 id="pairTitle">Mit einem Handy verbinden</h2>
+        </div>
+      </div>
       <p id="pairHint" class="muted">Gib den 6-stelligen Code aus der BegleitFuchs-App ein – oder scanne einfach den QR-Code.</p>
       <div>
         <label class="field-label" for="codeInput" id="codeLabel">6-stelliger Code</label>
@@ -74,18 +136,65 @@
       <button id="pairBtn" class="btn btn-gold" type="button">Jetzt verbinden</button>
     </section>
 
-    <div id="refreshRow" class="btn-row hidden">
-      <button id="refreshBtn" class="btn btn-ghost" type="button">Status aktualisieren</button>
-      <button id="showPairBtn" class="btn btn-ghost" type="button">+ Weiteres Handy</button>
-    </div>
-
+    <!-- Ruhige rechtliche Fußzeile -->
     <footer>
-      <p id="honestFoot" class="muted" style="font-size:0.78rem;margin-bottom:8px;">
+      <p id="honestFoot" class="muted foot-honest">
         „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).
       </p>
       <a href="/begleitfuchs/">Übersicht</a> · <a href="/begleitfuchs/datenschutz.html">Datenschutz</a> · <a href="/begleitfuchs/lizenzen.html">Lizenzen</a> · <a href="/impressum.html">Impressum</a> · <a href="mailto:gstruck@online.de">Kontakt</a>
     </footer>
   </main>
+
+  <!-- Einstellungs-Bottom-Sheet („⚙ Mehr“ – exakt wie in der Android-App!) -->
+  <div id="manageBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="sheetTitle">Verwalten &amp; Anpassen</h2>
+        <button id="closeManageBtn" class="btn btn-gold btn-compact" type="button">Fertig</button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Bereich A: Kontakt-Name & Telefonnummer (nur lokal) -->
+        <div id="editContactSection" class="sheet-section hidden">
+          <h3 id="editContactTitle">Kontakt auf diesem Gerät</h3>
+          <div>
+            <label class="field-label" for="editNameInput" id="editNameLabel">Anzeigename (nur lokal)</label>
+            <input id="editNameInput" type="text" maxlength="40" placeholder="z. B. Günter / Mama">
+          </div>
+          <div>
+            <label class="field-label" for="editPhoneInput" id="editPhoneLabel">Telefonnummer für Direkt-Anruf (nur lokal)</label>
+            <input id="editPhoneInput" type="tel" maxlength="30" placeholder="+49 ...">
+          </div>
+          <button id="saveContactBtn" class="btn btn-emerald btn-sm" type="button">Änderungen speichern</button>
+        </div>
+
+        <!-- Bereich B: Weiteres Handy koppeln -->
+        <div class="sheet-section">
+          <h3 id="sheetPairTitle">+ Weiteres Handy verbinden</h3>
+          <p id="sheetPairHint" class="muted" style="font-size:0.84rem;">6-stelligen Code aus der BegleitFuchs-App eingeben:</p>
+          <input id="sheetCodeInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+          <input id="sheetNameInput" type="text" maxlength="40" placeholder="Name (optional, lokal)">
+          <input id="sheetPhoneInput" type="tel" maxlength="30" placeholder="Telefonnummer (optional, lokal)">
+          <button id="sheetPairBtn" class="btn btn-gold btn-sm" type="button">Jetzt verbinden</button>
+        </div>
+
+        <!-- Bereich C: Push-Verbindung & Test -->
+        <div class="sheet-section">
+          <h3 id="sheetPushTitle">Push-Benachrichtigungen</h3>
+          <p id="sheetPushHint" class="muted" style="font-size:0.84rem;"></p>
+          <div class="compact-btn-row">
+            <button id="sheetSyncPushBtn" class="btn btn-ghost btn-sm" type="button">🔄 Push prüfen</button>
+            <button id="sheetTestPushBtn" class="btn btn-ghost btn-sm" type="button">🔔 Test-Meldung</button>
+          </div>
+        </div>
+
+        <!-- Bereich D: Verbindung lösen (sicher vor Fehltippen geschützt) -->
+        <div id="unlinkSection" class="sheet-section sheet-danger hidden">
+          <button id="sheetUnlinkBtn" class="btn btn-danger-outline btn-sm" type="button">Verbindung lösen</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="/begleitfuchs/app/app.js"></script>
 </body>
