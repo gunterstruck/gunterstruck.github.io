@@ -2643,9 +2643,6 @@ html[data-motion="paused"] .kfx-item {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="force"]) .kfx-item {
-    display: none;
-  }
   .kalender-stage-img,
   .cartoon-stage-img {
     transition: none;

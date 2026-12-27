@@ -59,7 +59,7 @@
   };
 
   try {
-    const saved = sessionStorage.getItem('gs-motion');
+    const saved = localStorage.getItem('gs-motion') || sessionStorage.getItem('gs-motion');
     if (saved === 'paused' || saved === 'force') {
       root.dataset.motion = saved;
     }
@@ -180,6 +180,17 @@
 
   renderAmbientParticles(currentSeason);
 
+  const saveMotionChoice = (value) => {
+    try {
+      localStorage.setItem('gs-motion', value);
+      sessionStorage.setItem('gs-motion', value);
+    } catch {
+      // Ignore storage restrictions
+    }
+  };
+
+  let syncTidePlayback = () => {};
+
   if (motionBtn) {
     motionBtn.addEventListener('click', () => {
       if (isMotionActive()) {
@@ -189,11 +200,8 @@
       }
       syncMotionButton();
       renderAmbientParticles(currentSeason);
-      try {
-        sessionStorage.setItem('gs-motion', root.dataset.motion || 'running');
-      } catch {
-        // Ignore storage restrictions
-      }
+      syncTidePlayback();
+      saveMotionChoice(root.dataset.motion || 'running');
     });
   }
 
@@ -205,11 +213,10 @@
       if (!isMotionActive()) {
         root.dataset.motion = 'force';
         syncMotionButton();
-        try {
-          sessionStorage.setItem('gs-motion', 'force');
-        } catch {}
+        saveMotionChoice('force');
       }
       renderAmbientParticles(currentSeason);
+      syncTidePlayback();
     });
   }
 
@@ -374,11 +381,11 @@
     }
   }
 
-  // WattFuchs Gezeiten-Vorschau: sparsam abspielen, wenn sichtbar, & Phase live anzeigen
+  // WattFuchs Gezeiten-Vorschau: läuft sichtbar ruhig mit (nur bei ausdrücklicher Pause anhalten)
   const tideVideo = document.querySelector('[data-watt-tide]');
   if (tideVideo) {
     const tideLabel = document.querySelector('[data-watt-tide-label]');
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let tideVisible = true;
 
     const syncTideLabel = () => {
       if (!tideLabel) return;
@@ -396,25 +403,30 @@
       }
     };
 
+    syncTidePlayback = () => {
+      if (root.dataset.motion === 'paused' || !tideVisible) {
+        tideVideo.pause();
+      } else {
+        tideVideo.muted = true;
+        tideVideo.play().catch(() => {});
+      }
+    };
+
     tideVideo.addEventListener('timeupdate', syncTideLabel);
 
-    if (reducedMotion) {
-      tideVideo.removeAttribute('autoplay');
-      tideVideo.pause();
-    } else if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
-              tideVideo.play().catch(() => {});
-            } else {
-              tideVideo.pause();
-            }
+            tideVisible = entry.isIntersecting;
+            syncTidePlayback();
           }
         },
-        { threshold: 0.2 }
+        { threshold: 0.15 }
       );
       io.observe(tideVideo);
+    } else {
+      syncTidePlayback();
     }
   }
 
