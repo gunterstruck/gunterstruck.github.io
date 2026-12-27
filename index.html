@@ -7,19 +7,7 @@
   <meta name="description" content="Erleben wir gerade das größte Privileg unserer Zeit? Private Seite von Dipl.-Ing. Günter Struck aus Essen: 20+ Erfindungen, Thomas Alva Edison Patent Award, KI-Werkstatt und die Fuchs-Familie rund um SeniorFuchs, TourFuchs, SoundFuchs und BergFuchs.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f7ff">
-  <script>
-    try {
-      var q = new URLSearchParams(location.search).get('theme');
-      var t = (q === 'pastel' || q === 'night') ? q : (localStorage.getItem('gs-theme') || 'pastel');
-      document.documentElement.dataset.theme = t;
-      var cs = document.querySelector('meta[name="color-scheme"]');
-      var tc = document.querySelector('meta[name="theme-color"]');
-      if (cs) cs.content = t === 'pastel' ? 'light' : 'dark';
-      if (tc) tc.content = t === 'pastel' ? '#f8f7ff' : '#0a1929';
-    } catch (e) {
-      document.documentElement.dataset.theme = 'pastel';
-    }
-  </script>
+  <script src="/theme-boot.js"></script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/home.css">
   <script src="/home.js" defer></script>
@@ -296,11 +284,19 @@
             </div>
 
             <div class="spot-copy">
+              <div class="spot-brand">
+                <img src="/assets/soundfuchs.svg" alt="" width="52" height="52">
+                <div>
+                  <div class="spot-brand-name">Sound<em>Fuchs</em></div>
+                  <span class="spot-brand-sub">Macht hörbar, was du meinst.</span>
+                </div>
+              </div>
+
               <p class="section-label" style="margin-block-end: 0.45rem;">
                 <span aria-hidden="true">✦</span> Weiterentwicklung meiner Patent-Idee
               </p>
               <h3 id="soundfuchs-title" class="spot-headline">
-                Sound<span class="text-aurora">Fuchs</span> <span style="font-size: 0.72em; color: var(--muted);">(ehem. Zanobo)</span>
+                Maschinen<span class="text-aurora">akustik</span> <span style="font-size: 0.72em; color: var(--muted);">(ehem. Zanobo)</span>
               </h3>
               <p>
                 <strong>Macht hörbar, was du meinst:</strong> Die Brücke zwischen erfahrenem
@@ -368,9 +364,9 @@
               </div>
             </div>
             <div class="tag-row">
-              <span class="chip chip--gold">Bewegungswächter</span>
+              <span class="chip chip--gold">Dein Begleiter</span>
               <span class="chip chip--teal">☕ Kaffee-Pause</span>
-              <span class="chip">Nur 1 Punkt · kein Verlauf</span>
+              <span class="chip">Nur 1 Punkt · OpenStreetMap</span>
             </div>
             <p>
               <strong>Frei unterwegs. Gut verbunden:</strong> der Outdoor-Begleiter für E-Bike,
@@ -427,21 +423,70 @@
             </div>
           </article>
 
-          <article class="glass-card glass-card--interactive bento-card span-12 reveal">
+          <article class="glass-card glass-card--interactive bento-card span-6 reveal">
             <div class="card-head">
               <span class="card-icon card-icon--watt">
                 <img src="/assets/wattfuchs.svg" alt="" width="42" height="42">
               </span>
-              <h3>WattFuchs, TürchenKalender 365 &amp; SeniorSafe</h3>
+              <h3>WattFuchs</h3>
             </div>
             <div class="tag-row">
-              <span class="chip chip--teal">WattFuchs PWA</span>
-              <span class="chip chip--gold">Google Play Store</span>
+              <span class="chip chip--teal">Web-App (PWA)</span>
+              <span class="chip">Nordsee &amp; Tide</span>
             </div>
             <p>
-              Mit <em>WattFuchs</em> entdeckst du Inseln, Leuchttürme und das Watt direkt im
-              Browser. Dazu kommen mein <em>TürchenKalender 365</em> mit täglichen Lebensweisheiten
-              sowie meine erste KI-App <em>SeniorSafe / CareSMS</em> – der Vorläufer von
+              „Was sehe ich dort an der Küste?“ – entdeckt Inseln, Halligen, Leuchttürme, Priele
+              und Wasserstand direkt im Browser. Mit drei Küsten-Farbwelten und ehrlicher
+              Sicherheitsgrenze.
+            </p>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://wattfuchs.vercel.app/" rel="noreferrer noopener">WattFuchs öffnen</a>
+              <a class="card-link" href="https://github.com/gunterstruck/wattfuchs" rel="noreferrer noopener">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-6 reveal">
+            <div class="card-head">
+              <span class="card-icon">
+                <img src="/assets/einkaufsfuchs.svg" alt="" width="42" height="42">
+              </span>
+              <div>
+                <h3>EinkaufsFuchs <span style="font-size: 0.78em; color: var(--muted);">(Foxi)</span></h3>
+                <span class="card-note">Alltag · Tippen statt Tippen</span>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--teal">100 % Offline-PWA</span>
+              <span class="chip chip--gold">Lernender Katalog</span>
+              <span class="chip">Kein Konto · CSP-streng</span>
+            </div>
+            <p>
+              Einkaufsliste für Haushalt, Familie und WG: Kacheln antippen statt schreiben, der
+              Katalog merkt sich von selbst eure Lieblingsartikel und ordnet sie nach Supermarkt-Laufweg –
+              komplett lokal auf dem Gerät.
+            </p>
+            <div class="card-actions">
+              <a class="card-pill-btn" href="https://foxi-psi.vercel.app/" rel="noreferrer noopener">Foxi öffnen</a>
+              <a class="card-link" href="https://github.com/gunterstruck/einkaufsfuchs" rel="noreferrer noopener">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="glass-card glass-card--interactive bento-card span-12 reveal">
+            <div class="card-head">
+              <span class="card-icon card-icon--violet" aria-hidden="true" style="font-size: 1.45rem; color: #fff; font-weight: 800;">✦</span>
+              <div>
+                <h3>TürchenKalender 365 &amp; SeniorSafe</h3>
+                <span class="card-note">Wurzeln &amp; Ideen-Geber im Google Play Store</span>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="chip chip--gold">Google Play Store</span>
+              <span class="chip chip--teal">Lebensweisheiten &amp; erste KI-App</span>
+            </div>
+            <p>
+              Mein <em>TürchenKalender 365</em> verschenkt jeden Tag eine neue Lebensweisheit im
+              hellen Pastell-Design (das Vorbild für den Pastell-Tag dieser Seite) – und
+              <em>SeniorSafe / CareSMS</em> war meine allererste KI-App und der Vorläufer von
               SeniorFuchs.
             </p>
             <div class="mini-banner">
@@ -456,9 +501,8 @@
               </a>
             </div>
             <div class="card-actions">
-              <a class="card-pill-btn" href="https://wattfuchs.vercel.app/" rel="noreferrer noopener">WattFuchs öffnen</a>
-              <a class="card-link" href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener">TürchenKalender 365 (Play Store) →</a>
-              <a class="card-link" href="https://gunterstruck.github.io/Kalender/" rel="noreferrer noopener">Kalender Web-App</a>
+              <a class="card-pill-btn" href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener">TürchenKalender 365 (Play Store)</a>
+              <a class="card-link" href="https://gunterstruck.github.io/Kalender/" rel="noreferrer noopener">Kalender Web-App →</a>
               <a class="card-link" href="https://play.google.com/store/apps/details?id=de.warmundsonnig.caresmsbasic" rel="noreferrer noopener">SeniorSafe (Play Store) →</a>
               <a class="card-link" href="https://caresms.wordpress.com" rel="noreferrer noopener">CareSMS-Hinweise</a>
             </div>

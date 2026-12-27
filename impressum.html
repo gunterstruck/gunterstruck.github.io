@@ -6,19 +6,7 @@
   <title>Impressum | Günter Struck</title>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f7ff">
-  <script>
-    try {
-      var q = new URLSearchParams(location.search).get('theme');
-      var t = (q === 'pastel' || q === 'night') ? q : (localStorage.getItem('gs-theme') || 'pastel');
-      document.documentElement.dataset.theme = t;
-      var cs = document.querySelector('meta[name="color-scheme"]');
-      var tc = document.querySelector('meta[name="theme-color"]');
-      if (cs) cs.content = t === 'pastel' ? 'light' : 'dark';
-      if (tc) tc.content = t === 'pastel' ? '#f8f7ff' : '#0a1929';
-    } catch (e) {
-      document.documentElement.dataset.theme = 'pastel';
-    }
-  </script>
+  <script src="/theme-boot.js"></script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/home.css">
   <script src="/home.js" defer></script>
