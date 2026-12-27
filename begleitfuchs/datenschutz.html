@@ -51,7 +51,7 @@
     <ul>
       <li><strong>Heimbereich:</strong> Dein gewählter Mittelpunkt und Radius der Heimzone bleiben ausschließlich lokal auf deinem Handy.</li>
       <li><strong>Bewegungsauswertung:</strong> Gyroskop-, Beschleunigungs-, Schritt- und Entsperr-Signale des Bewegungswächters werden ausschließlich lokal auf deinem Handy ausgewertet – es entsteht kein Bewegungs- oder Nutzungsprofil.</li>
-      <li><strong>Kontaktdaten:</strong> Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Günter“) und optionale Telefonnummern für den Direkt-Anruf (öffnet nur die Wähl-App) bleiben ausschließlich lokal auf deinem eigenen Handy bzw. in deinem Browser.</li>
+      <li><strong>Anzeigename:</strong> Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Günter“) bleiben ausschließlich lokal auf deinem eigenen Handy bzw. in deinem Browser. Telefonnummern werden in BegleitFuchs bewusst gar nicht abgefragt.</li>
     </ul>
 
     <h2>3. Welche minimalen Daten auf dem EU-Server verarbeitet werden</h2>
@@ -72,7 +72,7 @@
     <ul>
       <li><strong>Cloudflare Workers &amp; Cloudflare D1 (Hosting &amp; Ablaufprüfung):</strong> Speicherung und Verarbeitung in der <strong>Europäischen Union</strong> (Region <code>EEUR</code>), durchgehend TLS-/HTTPS-verschlüsselt.</li>
       <li><strong>Push-Zustellung (Web Push &amp; Google Firebase Cloud Messaging):</strong> Die iPhone- und Browser-Web-App nutzt direktes, VAPID-signiertes und nach RFC 8291 inhaltsverschlüsseltes Web&nbsp;Push. Für gekoppelte Android-Vertrauenspersonen nutzt BegleitFuchs ausschließlich Google Firebase Cloud Messaging (Google Ireland Limited, Projekt <code>seniorfuchs-eu</code>) als reinen technischen Zustelldienst.</li>
-      <li><strong>Externe Karten-Vorschau &amp; Karten-Links (nur wenn ein Standort vorliegt):</strong> Zuhause wird kein Standort gespeichert und keine Karte geladen. Liegt unterwegs oder im Alarmfall ein letzter Standortpunkt vor, zeigt die Vertrauensperson-Web-App eine kompakte Karten-Vorschau über OpenStreetMap an; ein Tipp auf das Bild öffnet Google Maps (bzw. alternativ OpenStreetMap oder Apple Karten) nach deren eigenen Datenschutzbestimmungen.</li>
+      <li><strong>Offene Karten-Vorschau &amp; Karten-Links über OpenStreetMap (nur wenn ein Standort vorliegt):</strong> Zuhause wird kein Standort gespeichert und keine Karte geladen. Liegt unterwegs oder im Alarmfall ein letzter Standortpunkt vor, zeigt die Vertrauensperson-Web-App eine kompakte Karten-Vorschau über das offene Projekt <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">OpenStreetMap</a> an; ein Tipp auf das Bild öffnet die Karte direkt auf OpenStreetMap (<code>openstreetmap.org</code>, Lizenz ODbL) nach deren Datenschutzbestimmungen.</li>
     </ul>
 
     <h2>6. Speicherdauer &amp; automatische Löschung</h2>
@@ -96,10 +96,10 @@
 
     <h2 lang="en">2. Data Processed &amp; Purpose</h2>
     <ul lang="en">
-      <li><strong>Strictly on-device:</strong> Home Zone center/radius, all motion sensor evaluations (gyroscope/accelerometer/steps/unlocks), optional display names, and phone numbers for direct dialing remain strictly local on your device.</li>
+      <li><strong>Strictly on-device:</strong> Home Zone center/radius, all motion sensor evaluations (gyroscope/accelerometer/steps/unlocks), and optional display names remain strictly local on your device. BuddyFuchs never asks for phone numbers.</li>
       <li><strong>Minimal EU server state:</strong> Random pseudonymous device ID (<code>wf_...</code>), PBKDF2 secret hash, links to up to 5 paired trusted contacts, temporary 6-digit pairing codes (15 min TTL), optional push token (encrypted VAPID Web Push or Google Firebase Cloud Messaging strictly for delivery), current mode (home / outdoors / active tour / break / alert), and optional battery % (including low-battery notice &le;&nbsp;15%).</li>
       <li><strong>Location data (strictly single-point, no trail):</strong> Only after you review our Prominent Disclosure and grant Android location permission, BuddyFuchs uses GPS for Automatic Home Zone (<code>GeofencingClient</code>) or an Active Tour (including when the app is closed or minimized). Our EU Cloudflare D1 database stores at most <strong>one single latest location point</strong> – earlier points are overwritten immediately, erased upon tapping “Back safely” or returning home, and automatically deleted after at most <strong>24 hours</strong>.</li>
-      <li><strong>Map preview &amp; external links (only when a spot is stored):</strong> At home no location is stored and no map is loaded. Whenever a single latest spot exists outdoors or during an alert, the trusted-contact Web-App shows a compact OpenStreetMap preview; tapping the map opens Google Maps (or optionally OpenStreetMap / Apple Maps) under their respective privacy policies.</li>
+      <li><strong>OpenStreetMap preview &amp; link (only when a spot is stored):</strong> At home no location is stored and no map is loaded. Whenever a single latest spot exists outdoors or during an alert, the trusted-contact Web-App shows a compact preview from the open <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer noopener">OpenStreetMap</a> project; tapping the map opens the spot directly on OpenStreetMap (<code>openstreetmap.org</code>, ODbL) under their privacy policy.</li>
     </ul>
 
     <h2 lang="en">3. Hosting, Rights &amp; Honest Boundary</h2>

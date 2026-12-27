@@ -174,7 +174,7 @@ footer { order: 9; text-align: center; font-size: 0.76rem; color: var(--muted); 
   gap: 8px;
 }
 
-/* Echte klickbare Karten-Vorschau (nur wenn Standort vorliegt → 1 Tipp öffnet Google Maps!) */
+/* Echte klickbare OpenStreetMap-Vorschau (nur wenn Standort vorliegt → 1 Tipp öffnet OpenStreetMap!) */
 .map-preview-wrap {
   display: flex;
   flex-direction: column;

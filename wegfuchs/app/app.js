@@ -26,7 +26,7 @@
       localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
       bannerNewBadge: "Neue Meldung",
       bannerAlertBadge: "BITTE NACHSEHEN",
-      bannerMapBtn: "📍 In Google Maps öffnen ↗",
+      bannerMapBtn: "📍 In OpenStreetMap öffnen ↗",
       bannerReceivedAt: "Eingegangen um",
       pushUnsupported: "Dieser Browser unterstützt hier kein Web-Push (Live-Status-Abruf funktioniert trotzdem).",
       pairTitle: "Mit einem Handy verbinden",
@@ -41,7 +41,7 @@
       locWidgetTitleMap: "Letzter Punkt",
       locWidgetTitleEvents: "Letzte Meldungen",
       locNoTrailTag: "Kein Verlauf",
-      mapGooglePill: "📍 In Google Maps öffnen ↗",
+      mapOsmPill: "📍 In OpenStreetMap öffnen ↗",
       mapPrivacyInline: "Einziger Punkt · kein Verlauf",
       eventsEmpty: "Noch keine Meldungen eingegangen.",
       connWidgetTitle: "Verbunden",
@@ -126,7 +126,7 @@
       localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
       bannerNewBadge: "New notice",
       bannerAlertBadge: "PLEASE CHECK IN",
-      bannerMapBtn: "📍 Open in Google Maps ↗",
+      bannerMapBtn: "📍 Open in OpenStreetMap ↗",
       bannerReceivedAt: "Received at",
       pushUnsupported: "Web Push is unavailable in this browser (live status refresh still works).",
       pairTitle: "Connect to a phone",
@@ -141,7 +141,7 @@
       locWidgetTitleMap: "Latest spot",
       locWidgetTitleEvents: "Recent notices",
       locNoTrailTag: "No trail",
-      mapGooglePill: "📍 Open in Google Maps ↗",
+      mapOsmPill: "📍 Open in OpenStreetMap ↗",
       mapPrivacyInline: "Single latest spot · no trail",
       eventsEmpty: "No notices yet.",
       connWidgetTitle: "Connected",
@@ -297,8 +297,10 @@
     });
   }
 
-  function buildGoogleMapsUrl(lat, lng) {
-    return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+  function buildOsmUrl(lat, lng) {
+    const la = lat.toFixed(6);
+    const lo = lng.toFixed(6);
+    return `https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=16/${la}/${lo}`;
   }
 
   function buildOsmEmbedUrl(lat, lng) {
@@ -453,7 +455,7 @@
     $("brandSub").textContent = s.brandSub;
     $("langToggle").textContent = s.langBtn;
     $("pushTitle").textContent = s.pushTitle;
-    $("mapGooglePill").textContent = s.mapGooglePill;
+    $("mapOsmPill").textContent = s.mapOsmPill;
     $("mapPrivacyInline").textContent = s.mapPrivacyInline;
     $("eventsEmpty").textContent = s.eventsEmpty;
     $("connWidgetTitle").textContent = s.connWidgetTitle;
@@ -642,8 +644,7 @@
 
     if (tr.lastLocation) {
       const { lat, lng, accuracyMeters, recordedAtMs, mapUrl } = tr.lastLocation;
-      const gUrl = buildGoogleMapsUrl(lat, lng);
-      const aUrl = `https://maps.apple.com/?ll=${lat.toFixed(6)},${lng.toFixed(6)}&q=${encodeURIComponent(s.brandTitle)}`;
+      const osmUrl = mapUrl || buildOsmUrl(lat, lng);
       const acc = accuracyMeters != null ? ` · ${s.accuracyPrefix}${Math.round(accuracyMeters)} m` : "";
       const coordKey = `${lat.toFixed(5)},${lng.toFixed(5)}`;
 
@@ -658,9 +659,7 @@
         $("mapIframe").src = buildOsmEmbedUrl(lat, lng);
         lastMapCoordKey = coordKey;
       }
-      $("mapGoogleOverlay").href = gUrl;
-      $("mapOsmLink").href = mapUrl;
-      $("mapAppleLink").href = aUrl;
+      $("mapOsmOverlay").href = osmUrl;
       mapWrap.classList.remove("hidden");
     } else {
       // Kein Standort da → nichts Überflüssiges anzeigen, Platz sparen, kein Karten-Abruf!
@@ -870,13 +869,13 @@
           maxSeen = ts;
           if (isNotableKind && (!isFirstSync || isVeryRecentAlertOrTest)) {
             if (!newestNotable || ts > newestNotable.ts) {
-              const gUrl = tr.lastLocation ? buildGoogleMapsUrl(tr.lastLocation.lat, tr.lastLocation.lng) : null;
+              const osmUrl = tr.lastLocation ? (tr.lastLocation.mapUrl || buildOsmUrl(tr.lastLocation.lat, tr.lastLocation.lng)) : null;
               newestNotable = {
                 ts,
                 who,
                 kind: ev.kind,
                 isCritical: ev.kind === "alert_triggered",
-                mapUrl: gUrl,
+                mapUrl: osmUrl,
               };
             }
           }

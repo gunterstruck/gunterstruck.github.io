@@ -39,7 +39,7 @@
       <h2 id="bannerTitle">BegleitFuchs-Hinweis</h2>
       <p id="bannerBody" class="muted"></p>
       <div id="bannerMeta" class="banner-meta"></div>
-      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 In Google Maps öffnen ↗</a>
+      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 In OpenStreetMap öffnen ↗</a>
     </section>
 
     <!-- Automatisches Verbinden bei Einladungs-Link (?code=123456) -->
@@ -101,19 +101,18 @@
           <span id="locMeta" class="meta-chip"></span>
         </div>
 
-        <!-- Echte Karten-Vorschau (NUR sichtbar, wenn tatsächlich ein Standort gespeichert ist – 1 Tipp öffnet Google Maps!) -->
+        <!-- Echte OpenStreetMap-Vorschau (NUR sichtbar, wenn tatsächlich ein Standort gespeichert ist – 1 Tipp öffnet OpenStreetMap!) -->
         <div id="mapPreviewWrap" class="map-preview-wrap hidden">
           <div class="map-frame-box">
-            <iframe id="mapIframe" class="map-iframe" title="Standort-Vorschau" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <a id="mapGoogleOverlay" class="map-overlay-link" href="#" target="_blank" rel="noreferrer" aria-label="Standort in Google Maps öffnen">
-              <span id="mapGooglePill" class="map-cta-pill">📍 In Google Maps öffnen ↗</span>
+            <iframe id="mapIframe" class="map-iframe" title="OpenStreetMap-Vorschau" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <a id="mapOsmOverlay" class="map-overlay-link" href="#" target="_blank" rel="noreferrer" aria-label="Standort in OpenStreetMap öffnen">
+              <span id="mapOsmPill" class="map-cta-pill">📍 In OpenStreetMap öffnen ↗</span>
             </a>
           </div>
           <div class="map-alt-row">
             <span id="mapPrivacyInline" class="map-privacy-inline">Einziger Punkt · kein Verlauf</span>
             <span class="map-alt-links">
-              <a id="mapOsmLink" href="#" target="_blank" rel="noreferrer">OSM ↗</a> ·
-              <a id="mapAppleLink" href="#" target="_blank" rel="noreferrer">Apple ↗</a>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap (ODbL)</a>
             </span>
           </div>
         </div>
