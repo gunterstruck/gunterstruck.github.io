@@ -61,7 +61,7 @@
       subLastContact: "Letzter Kontakt um",
       accuracyPrefix: "±",
       ackBtn: "✓ Ich kümmere mich",
-      ackDone: "✓ Übernommen – Familie informiert",
+      ackDone: "✓ Übernommen – alle Verbundenen informiert",
       defaultName: "Verbundenes Handy",
       expectedBack: "bis",
       sheetTitle: "Verwalten & Anpassen",
@@ -161,7 +161,7 @@
       subLastContact: "Last contact at",
       accuracyPrefix: "±",
       ackBtn: "✓ I’m on it",
-      ackDone: "✓ Handled – family notified",
+      ackDone: "✓ Handled – everyone linked notified",
       defaultName: "Connected phone",
       expectedBack: "until",
       sheetTitle: "Manage & Adjust",
@@ -247,6 +247,7 @@
   let currentTravelers = Array.isArray(state.lastTravelers) ? state.lastTravelers : [];
   let lastCockpitSig = "";
   let lastMapCoordKey = "";
+  let activeBannerTravelerId = null;
 
   const $ = (id) => document.getElementById(id);
   const t = () => STRINGS[state.locale === "en" ? "en" : "de"];
@@ -315,7 +316,7 @@
     return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
   }
 
-  function showIncomingBanner({ title, body, isCritical = false, mapUrl = null, timestampMs = Date.now() }) {
+  function showIncomingBanner({ title, body, isCritical = false, mapUrl = null, timestampMs = Date.now(), travelerDeviceId = null, alreadyAcked = false }) {
     const s = t();
     const el = $("incomingBanner");
     const badge = $("bannerBadge");
@@ -337,8 +338,42 @@
       mapLink.classList.add("hidden");
     }
 
+    const ackBtn = $("bannerAckBtn");
+    activeBannerTravelerId = travelerDeviceId || null;
+    if (ackBtn) {
+      if (isCritical && travelerDeviceId && !alreadyAcked) {
+        ackBtn.textContent = s.ackBtn;
+        ackBtn.disabled = false;
+        ackBtn.classList.remove("hidden");
+      } else {
+        ackBtn.classList.add("hidden");
+      }
+    }
+
     playGentleChime(isCritical);
     announceSR(`${title}. ${body}`);
+  }
+
+  async function acknowledgeTravelerAlert(travelerDeviceId) {
+    if (!travelerDeviceId) return;
+    const s = t();
+    try {
+      await api("/api/v1/trusted/ack", "POST", { travelerDeviceId });
+      const ackBtn = $("bannerAckBtn");
+      if (ackBtn) ackBtn.classList.add("hidden");
+      const bannerEl = $("incomingBanner");
+      if (bannerEl && !bannerEl.classList.contains("hidden") && bannerEl.classList.contains("banner-critical")) {
+        bannerEl.classList.remove("banner-critical");
+        $("bannerBadge").className = "pill pill-emerald";
+        $("bannerBadge").textContent = s.bannerNewBadge;
+        $("bannerBody").textContent = s.ackDone;
+      }
+      showToast(s.msgAckOk);
+      lastCockpitSig = "";
+      await refreshStatus();
+    } catch {
+      showToast(s.msgErr, true);
+    }
   }
 
   function showToast(msg, isErr = false) {
@@ -621,13 +656,8 @@
         ackBtn.className = "btn btn-emerald";
         ackBtn.textContent = s.ackBtn;
         ackBtn.addEventListener("click", async () => {
-          try {
-            await api("/api/v1/trusted/ack", "POST", { travelerDeviceId: tr.deviceId });
-            showToast(t().msgAckOk);
-            await refreshStatus();
-          } catch {
-            showToast(t().msgErr, true);
-          }
+          ackBtn.disabled = true;
+          await acknowledgeTravelerAlert(tr.deviceId);
         });
         actionsEl.appendChild(ackBtn);
       }
@@ -863,8 +893,8 @@
       const who = prof.name || s.defaultName;
       for (const ev of tr.recentEvents || []) {
         const ts = Number(ev.createdAtMs || 0);
-        const isNotableKind = ["test_alert", "alert_triggered", "all_clear", "battery_low", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind);
-        const isVeryRecentAlertOrTest = (ev.kind === "test_alert" || ev.kind === "alert_triggered") && (nowRef - ts <= 90_000);
+        const isNotableKind = ["test_alert", "alert_triggered", "alert_ack", "all_clear", "battery_low", "homezone_left", "homezone_arrived", "returned_safe"].includes(ev.kind);
+        const isVeryRecentAlertOrTest = (ev.kind === "test_alert" || ev.kind === "alert_triggered" || ev.kind === "alert_ack") && (nowRef - ts <= 90_000);
         if (ts > maxSeen) {
           maxSeen = ts;
           if (isNotableKind && (!isFirstSync || isVeryRecentAlertOrTest)) {
@@ -873,6 +903,8 @@
               newestNotable = {
                 ts,
                 who,
+                travelerDeviceId: tr.deviceId,
+                alreadyAcked: Boolean(tr.alertAckAtMs),
                 kind: ev.kind,
                 isCritical: ev.kind === "alert_triggered",
                 mapUrl: osmUrl,
@@ -897,6 +929,8 @@
         isCritical: newestNotable.isCritical,
         mapUrl: newestNotable.mapUrl,
         timestampMs: newestNotable.ts,
+        travelerDeviceId: newestNotable.travelerDeviceId,
+        alreadyAcked: newestNotable.alreadyAcked,
       });
     }
   }
@@ -1045,6 +1079,8 @@
             isCritical: Boolean(p.isCritical),
             mapUrl: p.mapUrl || null,
             timestampMs: p.sentAtMs || Date.now(),
+            travelerDeviceId: p.travelerDeviceId || null,
+            alreadyAcked: p.type === "ack" || p.type === "all_clear",
           });
           state.lastSeenEventMs = Math.max(Number(state.lastSeenEventMs || 0), Number(p.sentAtMs || Date.now()));
           saveState(state);
@@ -1054,6 +1090,11 @@
     }
 
     $("bannerCloseBtn").addEventListener("click", () => $("incomingBanner").classList.add("hidden"));
+    $("bannerAckBtn").addEventListener("click", async () => {
+      if (!activeBannerTravelerId) return;
+      $("bannerAckBtn").disabled = true;
+      await acknowledgeTravelerAlert(activeBannerTravelerId);
+    });
     $("pairCloseBtn").addEventListener("click", () => {
       delete $("pairCard").dataset.urlCode;
       $("pairCard").classList.remove("pair-priority");

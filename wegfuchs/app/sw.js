@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v13";
+const CACHE_NAME = "wegfuchs-pwa-v14";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
@@ -87,16 +87,31 @@ self.addEventListener("push", (event) => {
   const isCritical = Boolean(payload.isCritical);
   const tag = isCritical ? `wegfuchs-alarm-${payload.reminderNumber || 0}` : `wegfuchs-${payload.type || "info"}`;
 
-  const showPromise = self.registration.showNotification(payload.title || "BegleitFuchs", {
-    body: payload.body || "",
-    icon: "/wegfuchs/app/icon-192.png",
-    badge: "/wegfuchs/app/badge-96.png",
-    tag,
-    renotify: true,
-    requireInteraction: isCritical,
-    vibrate: isCritical ? [400, 200, 400, 200, 600] : [180],
-    data: { url: "/wegfuchs/app/", mapUrl: payload.mapUrl || null },
-  });
+  // Bei „Ich kümmere mich“ (ack) oder Entwarnung (all_clear) offene Alarm-Benachrichtigungen sauber schließen
+  const closeOldAlarmsPromise =
+    payload.type === "ack" || payload.type === "all_clear"
+      ? self.registration
+          .getNotifications()
+          .then((list) => {
+            for (const n of list) {
+              if (n.tag && (n.tag.startsWith("wegfuchs-alarm") || n.tag.startsWith("begleitfuchs-alarm"))) n.close();
+            }
+          })
+          .catch(() => {})
+      : Promise.resolve();
+
+  const showPromise = closeOldAlarmsPromise.then(() =>
+    self.registration.showNotification(payload.title || "BegleitFuchs", {
+      body: payload.body || "",
+      icon: "/wegfuchs/app/icon-192.png",
+      badge: "/wegfuchs/app/badge-96.png",
+      tag,
+      renotify: true,
+      requireInteraction: isCritical,
+      vibrate: isCritical ? [400, 200, 400, 200, 600] : [180],
+      data: { url: "/wegfuchs/app/", mapUrl: payload.mapUrl || null, travelerDeviceId: payload.travelerDeviceId || null },
+    }),
+  );
 
   const broadcastPromise = self.clients
     .matchAll({ type: "window", includeUncontrolled: true })
