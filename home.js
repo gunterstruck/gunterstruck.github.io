@@ -594,14 +594,14 @@
         alt: 'TourFuchs Lichterkarte im Dunkelmodus mit realistischer Verteilung der Kunden-Lichtpunkte über Deutschland',
         caption: 'Echte TourFuchs-Ansicht im Dunkelmodus mit realistischer Ballungsraum-Verteilung (Demo-Daten). 100 % lokal im Browser.',
         barPrefix: '✦ Lichterkarte',
-        barSuffix: ' · Dunkelmodus (Ballungsräume)',
+        barSuffix: ' · Dunkelmodus',
       },
       light: {
         src: '/assets/tourfuchs-light.jpg',
         title: 'TourFuchs – Vertriebsgebiete im hellen Modus',
         alt: 'TourFuchs im hellen Modus mit farbigen Vertriebsgebieten Nord, Ost und Süd',
         caption: 'Dieselbe Karte im hellen Tageslicht-Modus mit klar abgegrenzten Vertriebsgebieten (Nord · Ost · Süd).',
-        barPrefix: '🗺️ Gebiete (Hell)',
+        barPrefix: '🗺️ Gebiete',
         barSuffix: ' · Nord, Ost & Süd',
       },
       bezirke: {
@@ -609,8 +609,8 @@
         title: 'TourFuchs GeoFuchs – 12 Vertriebsbezirke & Planung',
         alt: 'TourFuchs GeoFuchs im hellen Modus mit 12 farbigen Vertriebsbezirken, Umsatz-Kapseln und Gebietsplanung',
         caption: 'Detailansicht der Gebietsplanung im hellen Modus: 12 Bezirke auf Landkreisebene mit Umsatz-Übersicht (Demo-Daten).',
-        barPrefix: '📊 12 Bezirke (Hell)',
-        barSuffix: ' · Gebietsplanung & Umsatz',
+        barPrefix: '📊 12 Bezirke',
+        barSuffix: ' · Gebietsplanung',
       },
     };
 
