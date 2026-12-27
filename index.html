@@ -158,9 +158,18 @@
           </div>
 
           <aside class="glass-card hero-visual-card" aria-label="Portrait und Eckdaten von Günter Struck">
-            <div class="portrait-halo">
+            <button
+              type="button"
+              class="portrait-halo portrait-zoom-btn"
+              aria-label="Porträt von Günter Struck vergrößern"
+              data-lightbox-src="/assets/portrait.jpg"
+              data-lightbox-alt="Porträt von Günter Struck"
+              data-lightbox-title="Dipl.-Ing. Günter Struck"
+              data-lightbox-caption="Dipl.-Ing. Günter Struck – Elektrotechnik-Ingenieur aus Bochum, seit über 25 Jahren im Industrie-Vertrieb zuhause und Gründer der Fuchs-Familie."
+            >
               <img src="/assets/portrait.jpg" alt="Günter Struck" width="744" height="1075" fetchpriority="high">
-            </div>
+              <span class="portrait-zoom-badge" aria-hidden="true">⤢</span>
+            </button>
             <div>
               <p class="portrait-name">Dipl.-Ing. Günter Struck</p>
               <p class="portrait-role">Ruhrgebiet · Technik, Vertrieb &amp; KI</p>
@@ -802,7 +811,15 @@
     <section class="section" id="kontakt">
       <div class="wrap">
         <div class="glass-card contact-banner reveal">
-          <div class="contact-portrait-halo">
+          <button
+            type="button"
+            class="contact-portrait-halo portrait-zoom-btn"
+            aria-label="Sonnenlicht-Porträt von Günter Struck vergrößern"
+            data-lightbox-src="/assets/portrait-smile.jpg"
+            data-lightbox-alt="Günter Struck lachend im goldenen Sonnenlicht"
+            data-lightbox-title="Günter Struck"
+            data-lightbox-caption="Schön, dass du vorbeischaust – ich freue mich über eine kurze Nachricht zu KI, Erfindungen oder der Fuchs-Familie."
+          >
             <img
               src="/assets/portrait-smile.jpg"
               alt="Günter Struck lachend im goldenen Sonnenlicht"
@@ -810,7 +827,8 @@
               height="720"
               loading="lazy"
             >
-          </div>
+            <span class="portrait-zoom-badge" aria-hidden="true">⤢</span>
+          </button>
           <p class="section-label"><span aria-hidden="true">✦</span> Kontakt</p>
           <h2>Schreib mir <span class="text-gold-glow">gern</span></h2>
           <p class="lead">

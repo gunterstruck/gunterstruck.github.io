@@ -1971,6 +1971,7 @@ html[data-motion="force"] .timeline::after {
 }
 
 .contact-portrait-halo {
+  position: relative;
   inline-size: 112px;
   block-size: 112px;
   margin: 0 auto 1.15rem;
@@ -3119,6 +3120,55 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
 :root[data-theme="pastel"] .lightbox-close:hover {
   border-color: var(--violet);
   color: var(--violet);
+}
+
+.portrait-zoom-btn {
+  display: block;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.portrait-zoom-btn:hover {
+  transform: scale(1.045);
+}
+
+.portrait-zoom-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.portrait-zoom-badge {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: 2px;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(12 20 38 / 88%);
+  border: 1.5px solid rgb(255 201 118 / 65%);
+  color: #ffc976;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 32%);
+  pointer-events: none;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.portrait-zoom-btn:hover .portrait-zoom-badge {
+  transform: scale(1.1);
+}
+
+:root[data-theme="pastel"] .portrait-zoom-badge {
+  background: #ffffff;
+  border-color: rgb(201 93 10 / 48%);
+  color: var(--gold);
+  box-shadow: 0 4px 12px rgb(99 91 255 / 22%);
 }
 
 /* ==========================================================================
