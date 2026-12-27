@@ -662,3 +662,54 @@ dialog p {
     transition: none;
   }
 }
+
+/* ── Kontraststarker Farbwelt-Wechsler am Fuchskopf (Warm-Sand ↔ Sternennacht/Nachtruhe) ── */
+.brand-fox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+.brand-fox-btn:hover { transform: scale(1.06); }
+@keyframes foxTiltOnce {
+  0% { transform: rotate(0deg); }
+  28% { transform: rotate(-10deg) scale(1.06); }
+  66% { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+.fox-tilt-once { animation: foxTiltOnce 0.85s ease-in-out; }
+.fuchs-theme-toast {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 900;
+  padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--surface);
+  font-size: 0.86rem; font-weight: 800; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fuchs-theme-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #081326;
+  --surface: #10203c;
+  --surface-alt: #172b4d;
+  --line: #27406b;
+  --ink: #f8fafc;
+  --muted: #b8c7dc;
+  --teal: #2dd4bf;
+  --teal-dark: #14b8a6;
+  --ok-bg: #11382f;
+  --ok-ink: #86efac;
+  --hint-bg: #3b2d12;
+  --hint-border: #f59e0b;
+  --hint-ink: #fde68a;
+  --shadow: 0 8px 26px rgb(0 0 0 / 35%);
+}
+:root[data-theme="night"] .app-header {
+  background: rgb(8 19 38 / 92%);
+}

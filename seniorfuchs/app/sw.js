@@ -1,4 +1,4 @@
-const CACHE_NAME = "seniorfuchs-pwa-v2";
+const CACHE_NAME = "seniorfuchs-pwa-v3";
 const APP_SHELL = [
   "/seniorfuchs/app/",
   "/seniorfuchs/app/index.html",
@@ -10,6 +10,8 @@ const APP_SHELL = [
   "/seniorfuchs/app/icon-512.png",
   "/seniorfuchs/app/apple-touch-icon-180.png",
   "/assets/seniorfuchs.svg",
+  "/assets/fuchs-farbwelt.js",
+  "/theme-boot.js",
 ];
 
 self.addEventListener("install", (event) => {

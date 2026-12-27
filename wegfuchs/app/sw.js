@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v15";
+const CACHE_NAME = "wegfuchs-pwa-v16";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
@@ -10,6 +10,8 @@ const APP_SHELL = [
   "/wegfuchs/app/apple-touch-icon-180.png",
   "/wegfuchs/app/badge-96.png",
   "/assets/begleitfuchs.svg",
+  "/assets/fuchs-farbwelt.js",
+  "/theme-boot.js",
 ];
 
 self.addEventListener("install", (event) => {

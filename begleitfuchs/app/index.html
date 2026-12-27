@@ -11,13 +11,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/begleitfuchs/app/apple-touch-icon-180.png">
   <link rel="manifest" href="/begleitfuchs/app/manifest.webmanifest">
   <link rel="stylesheet" href="/begleitfuchs/app/app.css">
+  <script src="/theme-boot.js"></script>
 </head>
 <body>
   <main class="app">
     <!-- Schlanke Kopfzeile -->
     <header class="topbar">
       <div class="brand">
-        <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
+        <button id="brandFox" class="brand-fox-btn" type="button" data-fox-theme-toggle aria-label="Farbwelt wechseln">
+          <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
+        </button>
         <div>
           <h1 id="brandTitle">BegleitFuchs</h1>
           <p id="brandSub">Gut verbunden</p>
@@ -216,5 +219,6 @@
   </div>
 
   <script src="/begleitfuchs/app/app.js"></script>
+  <script src="/assets/fuchs-farbwelt.js" defer></script>
 </body>
 </html>

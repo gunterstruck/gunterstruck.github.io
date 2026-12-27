@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/seniorfuchs/app/apple-touch-icon-180.png">
   <link rel="icon" href="/assets/seniorfuchs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/seniorfuchs/app/app.css">
+  <script src="/theme-boot.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Zum Hauptinhalt springen</a>
@@ -21,7 +22,9 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <img src="/assets/seniorfuchs.svg" alt="" width="36" height="36" class="brand-icon">
+        <button type="button" class="brand-fox-btn" data-fox-theme-toggle aria-label="Farbwelt wechseln">
+          <img src="/assets/seniorfuchs.svg" alt="" width="36" height="36" class="brand-icon">
+        </button>
         <div>
           <div class="brand-title">SeniorFuchs</div>
           <div class="brand-sub" id="brand-sub">Vertrauensperson</div>
@@ -271,7 +274,7 @@
       holen kann. SeniorFuchs ist ein privater Begleiter und kein zertifizierter Hausnotruf.
     </p>
     <p class="muted">
-      <strong>Warum iPhone als Beobachter (nicht als Sender)?</strong> Apple erlaubt Web-Apps und
+      <strong>Warum iPhone als Vertrauensperson (nicht als Sender)?</strong> Apple erlaubt Web-Apps und
       Apps im Hintergrund keinen dauerhaften Zugriff auf Bewegungssensoren. Als
       Vertrauensperson funktioniert das iPhone über diese kostenlose Web-App jedoch zuverlässig.
     </p>
@@ -285,5 +288,6 @@
   </dialog>
 
   <script type="module" src="/seniorfuchs/app/app.js"></script>
+  <script src="/assets/fuchs-farbwelt.js" defer></script>
 </body>
 </html>

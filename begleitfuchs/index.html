@@ -6,6 +6,7 @@
   <title>BegleitFuchs – Frei unterwegs. Gut verbunden.</title>
   <meta name="description" content="BegleitFuchs (BuddyFuchs): Frei unterwegs beim E-Bike, Joggen, Wandern oder im Alltag – dein stiller Begleiter ohne Zeitdruck, mit Kaffee-Pause und nur einem letzten Punkt auf OpenStreetMap.">
   <link rel="icon" href="/assets/begleitfuchs.svg" type="image/svg+xml">
+  <script src="/theme-boot.js"></script>
   <style>
     @font-face { font-family: "Nunito"; font-weight: 400; src: url("/assets/fonts/nunito_regular.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "Nunito"; font-weight: 600; src: url("/assets/fonts/nunito_semibold.ttf") format("truetype"); font-display: swap; }
@@ -79,12 +80,29 @@
     footer { position: relative; z-index: 1; padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.9rem; }
     footer a { color: var(--emerald); text-decoration: none; font-weight: 700; }
     @media (max-width: 780px) { .hero { grid-template-columns: 1fr; text-align: left; } .hero-emblem { order: -1; justify-content: flex-start; } }
+    .brand-fox-btn { display: inline-flex; padding: 0; border: 0; background: transparent; border-radius: 12px; cursor: pointer; transition: transform 0.18s ease; }
+    .brand-fox-btn:hover { transform: scale(1.06); }
+    @keyframes foxTiltOnce { 0% { transform: rotate(0deg); } 28% { transform: rotate(-10deg) scale(1.06); } 66% { transform: rotate(4deg); } 100% { transform: rotate(0deg); } }
+    .fox-tilt-once { animation: foxTiltOnce 0.85s ease-in-out; }
+    .fuchs-theme-toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 900; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--card); font-size: 0.86rem; font-weight: 800; box-shadow: 0 10px 26px rgba(0,0,0,0.28); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .fuchs-theme-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    :root[data-theme="night"] { color-scheme: dark; --bg: #081326; --surface: #152747; --card: #10203c; --border: #253d66; --ink: #f1f5f9; --muted: #a6b7d0; --gold: #f59e0b; --gold-ink: #0f172a; --emerald: #2dd4bf; --emerald-soft: rgba(45, 212, 191, 0.16); --violet: #a5b4fc; --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36); }
+    :root[data-theme="night"] body { background-image: radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.22) 0%, transparent 46%), radial-gradient(circle at 86% 18%, rgba(45, 212, 191, 0.14) 0%, transparent 44%), linear-gradient(180deg, #081326 0%, #0b1931 55%, #071122 100%); }
+    :root[data-theme="night"] body::before { background-image: radial-gradient(circle 1.6px at 10% 14%, rgba(255,255,255,0.68) 0 1.5px, transparent 2px), radial-gradient(circle 2px at 90% 12%, rgba(251,191,36,0.68) 0 1.8px, transparent 2.4px), radial-gradient(circle 1.5px at 82% 32%, rgba(186,230,253,0.56) 0 1.4px, transparent 2px), radial-gradient(circle 1.7px at 12% 58%, rgba(45,212,191,0.52) 0 1.5px, transparent 2px); }
+    :root[data-theme="night"] .light-band { background: rgba(16, 32, 60, 0.72); }
+    :root[data-theme="night"] .nav-links a:hover, :root[data-theme="night"] .nav-links a.active { background: rgba(255,255,255,0.1); }
+    :root[data-theme="night"] .btn-ghost { background: rgba(16, 32, 60, 0.88); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="/begleitfuchs/"><img src="/assets/begleitfuchs.svg" alt="BegleitFuchs"><span>BegleitFuchs</span></a>
+      <div class="brand">
+        <button class="brand-fox-btn" type="button" data-fox-theme-toggle aria-label="Farbwelt wechseln">
+          <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
+        </button>
+        <a href="/begleitfuchs/" style="text-decoration:none;">BegleitFuchs</a>
+      </div>
       <div class="nav-links">
         <a href="/">Günter Struck</a>
         <a class="active" href="/begleitfuchs/">Übersicht</a>
@@ -153,5 +171,6 @@
       BegleitFuchs / BuddyFuchs · Ein privates Projekt von Günter Struck (Essen) · Kontakt: <a href="mailto:gstruck@online.de">gstruck@online.de</a> · <a href="/begleitfuchs/datenschutz.html">Datenschutz</a> · <a href="/begleitfuchs/lizenzen.html">Lizenzen</a> · <a href="/impressum.html">Impressum</a>
     </div>
   </footer>
+  <script src="/assets/fuchs-farbwelt.js" defer></script>
 </body>
 </html>

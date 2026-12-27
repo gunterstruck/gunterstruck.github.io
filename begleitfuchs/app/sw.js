@@ -1,4 +1,4 @@
-const CACHE_NAME = "begleitfuchs-pwa-v7";
+const CACHE_NAME = "begleitfuchs-pwa-v8";
 const APP_SHELL = [
   "/begleitfuchs/app/",
   "/begleitfuchs/app/index.html",
@@ -10,6 +10,8 @@ const APP_SHELL = [
   "/begleitfuchs/app/apple-touch-icon-180.png",
   "/begleitfuchs/app/badge-96.png",
   "/assets/begleitfuchs.svg",
+  "/assets/fuchs-farbwelt.js",
+  "/theme-boot.js",
 ];
 
 self.addEventListener("install", (event) => {
