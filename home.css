@@ -2297,6 +2297,71 @@ html[data-motion="force"] .timeline::after {
   aspect-ratio: 416 / 139;
 }
 
+/* WattFuchs Ebbe & Flut Live-Vorschau */
+.watt-tide-preview {
+  position: relative;
+  display: block;
+  margin-block: 0.25rem 0.45rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(13 148 136 / 26%);
+  background: #142a3a;
+  box-shadow: 0 10px 26px rgb(15 23 42 / 14%);
+  text-decoration: none;
+}
+
+.watt-tide-video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 640 / 340;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.watt-tide-preview:hover .watt-tide-video {
+  transform: scale(1.02);
+}
+
+.watt-tide-caption {
+  position: absolute;
+  inset-inline-start: 10px;
+  inset-block-end: 10px;
+  max-inline-size: calc(100% - 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgb(11 24 38 / 76%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 16%);
+  color: #f1f5f9;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.watt-tide-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgb(56 189 248 / 80%);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watt-tide-video {
+    transition: none;
+  }
+  .watt-tide-preview:hover .watt-tide-video {
+    transform: none;
+  }
+}
+
 /* KI-Werkstatt Atmospheric Antenna Banner */
 .ki-banner {
   position: relative;

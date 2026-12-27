@@ -373,4 +373,48 @@
       });
     }
   }
+
+  // WattFuchs Gezeiten-Vorschau: sparsam abspielen, wenn sichtbar, & Phase live anzeigen
+  const tideVideo = document.querySelector('[data-watt-tide]');
+  if (tideVideo) {
+    const tideLabel = document.querySelector('[data-watt-tide-label]');
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const syncTideLabel = () => {
+      if (!tideLabel) return;
+      const t = tideVideo.currentTime || 0;
+      const d = tideVideo.duration || 20.25;
+      const p = d > 0 ? t / d : 0;
+      if (p < 0.08 || p > 0.92) {
+        tideLabel.textContent = 'Niedrigwasser · Weg nach Neuwerk frei';
+      } else if (p < 0.42) {
+        tideLabel.textContent = 'Flut läuft auf · Simulation';
+      } else if (p < 0.58) {
+        tideLabel.textContent = 'Hochwasser · Simulation';
+      } else {
+        tideLabel.textContent = 'Ebbe · Wasser zieht sich zurück';
+      }
+    };
+
+    tideVideo.addEventListener('timeupdate', syncTideLabel);
+
+    if (reducedMotion) {
+      tideVideo.removeAttribute('autoplay');
+      tideVideo.pause();
+    } else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              tideVideo.play().catch(() => {});
+            } else {
+              tideVideo.pause();
+            }
+          }
+        },
+        { threshold: 0.2 }
+      );
+      io.observe(tideVideo);
+    }
+  }
 })();
