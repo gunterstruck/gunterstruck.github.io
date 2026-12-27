@@ -2574,6 +2574,554 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
 }
 
 /* ==========================================================================
+   Theme Toggle Button (Pastell-Tag ↔ Sternennacht · Desktop & Mobile)
+   ========================================================================== */
+
+.nav-mobile-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 26rem) {
+  .nav-mobile-actions .theme-switch,
+  .nav-mobile-actions .nav-mobile-cta {
+    padding: 0.36rem 0.64rem;
+    font-size: 0.78rem;
+    min-block-size: 36px;
+  }
+}
+
+@media (min-width: 56rem) {
+  .nav-mobile-actions {
+    display: none;
+  }
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(196 181 253 / 32%);
+  background: rgb(255 255 255 / 9%);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.theme-switch--desktop {
+  padding: 0.48rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* Zeige jeweils die Ziel-Ansicht zum Umklicken */
+.theme-switch-to-night,
+.theme-switch-to-pastel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+:root[data-theme="pastel"] .theme-switch-to-pastel {
+  display: none;
+}
+
+:root:not([data-theme="pastel"]) .theme-switch-to-night {
+  display: none;
+}
+
+/* ==========================================================================
+   TürchenKalender-365 Pastell-Tag Alternative ([data-theme="pastel"])
+   Luftig · Hell · Pastell-Aquarell-Wolken · Bunte Lebensfreude · WCAG AA+
+   ========================================================================== */
+
+:root[data-theme="pastel"] {
+  color-scheme: light;
+  --night: #f8f7ff;
+  --cosmos: #f6f8ff;
+  --indigo: #eeecfc;
+  --indigo-soft: #e5e1fa;
+
+  --steel: #4f46e5;
+  --steel-deep: #3730a3;
+  --steel-bright: #3b82f6;
+  --steel-ice: #4f46e5;
+
+  --violet: #635bff;
+  --violet-bright: #5348f5;
+  --violet-soft: #4c4599;
+  --violet-deep: #3730a3;
+
+  --gold: #c95d0a;
+  --gold-warm: #d4680c;
+  --gold-light: #f59e0b;
+  --gold-amber: #b45309;
+  --gold-ink: #ffffff;
+
+  --teal: #0f766e;
+  --blue: #2563eb;
+
+  --ink: #1e2448;
+  --ink-soft: #3a446c;
+  --muted: #566085;
+
+  --glass-bg: rgb(255 255 255 / 88%);
+  --glass-bg-elevated: rgb(255 255 255 / 95%);
+  --glass-bg-pill: rgb(99 91 255 / 7%);
+  --glass-border: rgb(165 157 228 / 34%);
+  --glass-border-strong: rgb(139 130 220 / 48%);
+  --glass-highlight: rgb(255 255 255 / 92%);
+
+  --aurora: linear-gradient(120deg, #0f766e 0%, #2563eb 50%, #635bff 100%);
+  --gold-grad: linear-gradient(125deg, #f59e0b 0%, #df6b0b 55%, #c95608 100%);
+  --violet-gold: linear-gradient(135deg, #38bdf8 0%, #635bff 50%, #f59e0b 100%);
+
+  --shadow-glass: 0 18px 44px rgb(99 91 255 / 10%), 0 2px 8px rgb(30 36 72 / 5%), inset 0 1px 0 rgb(255 255 255 / 95%);
+  --shadow-gold: 0 10px 26px rgb(201 93 10 / 26%), 0 2px 8px rgb(30 36 72 / 10%);
+  --shadow-violet: 0 14px 36px rgb(99 91 255 / 18%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .cosmos-bg,
+  .glass-card,
+  .nav-pill,
+  .mobile-dock,
+  .site-footer {
+    transition: background-color 0.28s ease, color 0.24s ease, border-color 0.24s ease;
+  }
+}
+
+:root[data-theme="pastel"] a:hover {
+  color: var(--violet);
+}
+
+/* Luftige Aquarell-Wolken + verspielte Pastell-Konfetti-Punkte (TürchenKalender 365) */
+:root[data-theme="pastel"] .cosmos-bg {
+  background:
+    radial-gradient(1080px 760px at 10% 4%, rgb(225 212 255 / 78%), transparent 56%),
+    radial-gradient(1040px 720px at 90% 8%, rgb(255 224 188 / 76%), transparent 54%),
+    radial-gradient(860px 620px at 14% 58%, rgb(196 247 234 / 62%), transparent 56%),
+    radial-gradient(980px 680px at 88% 82%, rgb(210 234 255 / 72%), transparent 58%),
+    linear-gradient(180deg, #faf8ff 0%, #f6f9ff 48%, #fffbf4 100%);
+}
+
+:root[data-theme="pastel"] .orb {
+  opacity: 0.56;
+  filter: blur(78px);
+}
+
+:root[data-theme="pastel"] .orb-violet {
+  background: radial-gradient(circle at 38% 38%, rgb(167 139 250 / 48%) 0%, rgb(196 181 253 / 34%) 52%, transparent 74%);
+}
+
+:root[data-theme="pastel"] .orb-gold {
+  background: radial-gradient(circle at 50% 50%, rgb(253 186 116 / 48%) 0%, rgb(254 215 170 / 32%) 56%, transparent 76%);
+}
+
+:root[data-theme="pastel"] .orb-teal {
+  background: radial-gradient(circle at 50% 50%, rgb(110 231 183 / 42%) 0%, rgb(125 211 252 / 34%) 54%, transparent 75%);
+}
+
+/* Verspielte bunte Pastell-Punkte & kleine Luftballon-Tupfer statt dunkler Sterne */
+:root[data-theme="pastel"] .stars-layer--far {
+  opacity: 0.68;
+  background-image:
+    radial-gradient(5px 5px at 28px 42px, rgb(251 113 133 / 62%) 0 3.5px, transparent 4.5px),
+    radial-gradient(4.5px 4.5px at 112px 152px, rgb(139 92 246 / 52%) 0 3.2px, transparent 4.2px),
+    radial-gradient(5.5px 5.5px at 204px 72px, rgb(245 158 11 / 62%) 0 4px, transparent 5px),
+    radial-gradient(4.5px 4.5px at 284px 196px, rgb(56 189 248 / 58%) 0 3.5px, transparent 4.5px),
+    radial-gradient(5px 5px at 362px 98px, rgb(16 185 129 / 52%) 0 3.5px, transparent 4.5px),
+    radial-gradient(4px 4px at 426px 242px, rgb(251 113 133 / 50%) 0 3px, transparent 4px),
+    radial-gradient(5.5px 5.5px at 78px 274px, rgb(56 189 248 / 55%) 0 3.8px, transparent 4.8px),
+    radial-gradient(4.5px 4.5px at 320px 308px, rgb(245 158 11 / 56%) 0 3.4px, transparent 4.4px);
+}
+
+:root[data-theme="pastel"] .stars-layer--near {
+  opacity: 0.72;
+  background-image:
+    radial-gradient(6px 6px at 66px 88px, rgb(245 158 11 / 62%) 0 4px, transparent 5.2px),
+    radial-gradient(5.5px 5.5px at 224px 214px, rgb(251 113 133 / 58%) 0 3.8px, transparent 5px),
+    radial-gradient(6px 6px at 402px 124px, rgb(139 92 246 / 52%) 0 4px, transparent 5.2px),
+    radial-gradient(5px 5px at 522px 302px, rgb(16 185 129 / 54%) 0 3.6px, transparent 4.8px),
+    radial-gradient(5.5px 5.5px at 146px 374px, rgb(56 189 248 / 58%) 0 3.8px, transparent 5px),
+    radial-gradient(5.5px 5.5px at 588px 60px, rgb(251 113 133 / 52%) 0 3.8px, transparent 5px);
+}
+
+:root[data-theme="pastel"] .sparkle-field g:first-child {
+  fill: #f59e0b;
+}
+
+:root[data-theme="pastel"] .sparkle-field g:last-child {
+  fill: #fb7185;
+}
+
+:root[data-theme="pastel"] .shooting-star {
+  display: none;
+}
+
+/* Jahreszeiten-Effekte im hellen Pastell-Tageslicht klar & fröhlich */
+:root[data-theme="pastel"] .ambient-particle--lightpoint {
+  background: radial-gradient(circle, #fde68a 0%, #fb7185 55%, transparent 100%);
+  box-shadow: 0 0 12px rgb(251 113 133 / 42%);
+}
+
+:root[data-theme="pastel"] .season-particle--winter {
+  color: #38bdf8;
+}
+
+:root[data-theme="pastel"] .season-particle--spring {
+  color: #f472b6;
+}
+
+:root[data-theme="pastel"] .season-particle--summer {
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 58%, rgb(245 158 11 / 0%) 100%);
+  box-shadow: 0 0 12px rgb(245 158 11 / 48%);
+}
+
+:root[data-theme="pastel"] .season-particle--autumn {
+  color: #d97706;
+}
+
+/* Navigation & Mobile Dock */
+:root[data-theme="pastel"] .nav-pill {
+  background: rgb(255 255 255 / 88%);
+  border-color: var(--glass-border);
+  box-shadow: 0 12px 32px rgb(99 91 255 / 10%), 0 2px 6px rgb(30 36 72 / 5%);
+}
+
+:root[data-theme="pastel"] .brand {
+  color: var(--ink);
+}
+
+:root[data-theme="pastel"] .brand-mark {
+  background: linear-gradient(135deg, #635bff 0%, #8b5cf6 56%, #f59e0b 130%);
+  box-shadow: 0 6px 16px rgb(99 91 255 / 32%);
+}
+
+:root[data-theme="pastel"] .nav-list a {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="pastel"] .nav-list a:hover,
+:root[data-theme="pastel"] .nav-list a.is-active {
+  background: rgb(99 91 255 / 11%);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] .theme-switch {
+  background: #f2f0fd;
+  border-color: var(--glass-border);
+  color: var(--ink);
+}
+
+:root[data-theme="pastel"] .theme-switch:hover {
+  background: #eae6fc;
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] .mobile-dock {
+  background: rgb(255 255 255 / 92%);
+  border-color: var(--glass-border);
+  box-shadow: 0 14px 36px rgb(99 91 255 / 15%), 0 2px 8px rgb(30 36 72 / 8%);
+}
+
+:root[data-theme="pastel"] .mobile-dock a {
+  color: var(--muted);
+}
+
+:root[data-theme="pastel"] .mobile-dock a.is-active,
+:root[data-theme="pastel"] .mobile-dock a[aria-current="page"] {
+  background: linear-gradient(135deg, rgb(99 91 255 / 14%), rgb(245 158 11 / 14%));
+  color: var(--violet);
+  box-shadow: inset 0 0 0 1px rgb(99 91 255 / 24%);
+}
+
+/* Schwebende weiße Pastell-Karten & Typografie */
+:root[data-theme="pastel"] .glass-card {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+:root[data-theme="pastel"] .glass-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(99 91 255 / 7%),
+    transparent 65%
+  );
+}
+
+:root[data-theme="pastel"] .glass-card:hover {
+  border-color: rgb(99 91 255 / 42%);
+  box-shadow: 0 22px 52px rgb(99 91 255 / 14%), 0 4px 12px rgb(30 36 72 / 6%);
+}
+
+:root[data-theme="pastel"] .hero-title,
+:root[data-theme="pastel"] h2,
+:root[data-theme="pastel"] h3,
+:root[data-theme="pastel"] .portrait-name,
+:root[data-theme="pastel"] .spot-brand-name,
+:root[data-theme="pastel"] .spot-headline,
+:root[data-theme="pastel"] .quote-box blockquote,
+:root[data-theme="pastel"] .timeline .entry strong,
+:root[data-theme="pastel"] .stage-meta h3,
+:root[data-theme="pastel"] .award-gallery figcaption h3,
+:root[data-theme="pastel"] .keynote-sparks strong {
+  color: var(--ink);
+}
+
+:root[data-theme="pastel"] .hero-title {
+  color: #2c2e6b;
+}
+
+:root[data-theme="pastel"] .eyebrow-pill {
+  background: rgb(99 91 255 / 10%);
+  border-color: rgb(99 91 255 / 26%);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] .hero-copy-card {
+  background: linear-gradient(155deg, rgb(255 255 255 / 94%) 0%, rgb(250 248 255 / 92%) 100%);
+}
+
+:root[data-theme="pastel"] .hero-visual-card {
+  background: linear-gradient(160deg, rgb(255 255 255 / 95%) 0%, rgb(255 247 238 / 92%) 100%);
+}
+
+:root[data-theme="pastel"] .keynote-sparks li,
+:root[data-theme="pastel"] .stat-tile,
+:root[data-theme="pastel"] .disclaimer-box {
+  background: #f5f3fe;
+  border-color: rgb(165 157 228 / 32%);
+}
+
+:root[data-theme="pastel"] .keynote-intro {
+  border-block-start-color: rgb(165 157 228 / 34%);
+}
+
+/* Buttons & Chips im Pastell-Tag */
+:root[data-theme="pastel"] .btn-gold,
+:root[data-theme="pastel"] .nav-cta-desktop,
+:root[data-theme="pastel"] .nav-mobile-cta,
+:root[data-theme="pastel"] .card-pill-btn {
+  box-shadow: 0 8px 22px rgb(201 93 10 / 24%);
+}
+
+:root[data-theme="pastel"] .btn-gold:hover,
+:root[data-theme="pastel"] .nav-cta-desktop:hover {
+  box-shadow: 0 12px 30px rgb(201 93 10 / 34%);
+}
+
+:root[data-theme="pastel"] .btn-aurora,
+:root[data-theme="pastel"] .btn-aurora:hover {
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgb(99 91 255 / 24%);
+}
+
+:root[data-theme="pastel"] .btn-glass {
+  background: #f4f2fd;
+  border-color: var(--glass-border-strong);
+  color: var(--ink);
+}
+
+:root[data-theme="pastel"] .btn-glass:hover {
+  background: #eae6fc;
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] .chip {
+  background: #f4f2fd;
+  border-color: var(--glass-border);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="pastel"] .chip--gold {
+  background: #fff4e6;
+  border-color: rgb(201 93 10 / 32%);
+  color: var(--gold);
+}
+
+:root[data-theme="pastel"] .chip--teal {
+  background: #e6faf6;
+  border-color: rgb(15 118 110 / 30%);
+  color: var(--teal);
+}
+
+:root[data-theme="pastel"] .chip--violet {
+  background: #efedff;
+  border-color: rgb(99 91 255 / 32%);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] .card-link:hover {
+  color: var(--violet);
+}
+
+/* Spotlight-Karten & Story-Sektionen */
+:root[data-theme="pastel"] .tourfuchs-spot {
+  background: linear-gradient(155deg, rgb(255 255 255 / 95%) 0%, rgb(243 241 255 / 92%) 100%);
+  border-color: rgb(99 91 255 / 28%);
+}
+
+:root[data-theme="pastel"] .soundfuchs-spot,
+:root[data-theme="pastel"] .bento-card--featured {
+  background: linear-gradient(155deg, rgb(255 255 255 / 95%) 0%, rgb(235 252 248 / 92%) 100%);
+  border-color: rgb(15 118 110 / 28%);
+}
+
+:root[data-theme="pastel"] .device-stage,
+:root[data-theme="pastel"] .soundfuchs-stage {
+  box-shadow: 0 18px 42px rgb(99 91 255 / 16%);
+}
+
+:root[data-theme="pastel"] .device-caption {
+  background: #1e2448;
+  color: #cbd5f5;
+}
+
+:root[data-theme="pastel"] .device-caption strong {
+  color: #ffc976;
+}
+
+:root[data-theme="pastel"] .quote-box {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f2ff 100%);
+  border-inline-start: 4px solid var(--gold);
+}
+
+:root[data-theme="pastel"] .sketch-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff8ee 100%);
+}
+
+:root[data-theme="pastel"] .sketch-paper {
+  box-shadow: 0 10px 26px rgb(30 36 72 / 14%);
+}
+
+:root[data-theme="pastel"] .sketch-quote {
+  color: var(--violet) !important;
+}
+
+:root[data-theme="pastel"] .stage-showcase {
+  background: linear-gradient(155deg, #ffffff 0%, #f4f7ff 100%);
+  border-color: var(--glass-border);
+}
+
+:root[data-theme="pastel"] .stage-frame {
+  box-shadow: 0 16px 38px rgb(30 36 72 / 18%);
+}
+
+:root[data-theme="pastel"] .award-gallery {
+  background: linear-gradient(155deg, #ffffff 0%, #fff7eb 100%);
+  border-color: rgb(201 93 10 / 28%);
+}
+
+:root[data-theme="pastel"] .award-gallery .award-img-link {
+  box-shadow: 0 12px 30px rgb(30 36 72 / 14%);
+}
+
+:root[data-theme="pastel"] .dreams-card {
+  background: linear-gradient(155deg, #ffffff 0%, #fff8ee 100%);
+  border-color: rgb(201 93 10 / 28%);
+}
+
+:root[data-theme="pastel"] .ki-icon {
+  background: linear-gradient(135deg, rgb(99 91 255 / 14%), rgb(245 158 11 / 16%));
+  border-color: rgb(201 93 10 / 28%);
+}
+
+/* KI-Werkstatt Banner hat dunkles Antennen-Kosmos-Foto → Text darauf bleibt hell & kontrastreich! */
+:root[data-theme="pastel"] .ki-banner h3,
+:root[data-theme="pastel"] .ki-banner .ki-banner-content h3 {
+  color: #ffffff;
+}
+
+:root[data-theme="pastel"] .ki-banner .ki-banner-content p {
+  color: #e2ecf8;
+}
+
+:root[data-theme="pastel"] .ki-banner .chip--gold {
+  background: rgb(255 184 77 / 22%);
+  border-color: rgb(255 184 77 / 55%);
+  color: #ffd080;
+}
+
+:root[data-theme="pastel"] .contact-banner {
+  background: linear-gradient(155deg, #ffffff 0%, #f4f3ff 52%, #fff6ea 100%);
+  border-color: rgb(99 91 255 / 28%);
+}
+
+:root[data-theme="pastel"] .contact-portrait-halo,
+:root[data-theme="pastel"] .portrait-halo {
+  box-shadow: 0 12px 30px rgb(99 91 255 / 22%), 0 0 22px rgb(245 158 11 / 20%);
+}
+
+:root[data-theme="pastel"] .timeline li::before {
+  box-shadow: 0 0 0 4px rgb(201 93 10 / 18%);
+}
+
+:root[data-theme="pastel"] .zoom-badge {
+  background: rgb(30 36 72 / 86%);
+  color: #ffd080;
+  border-color: rgb(255 208 128 / 45%);
+}
+
+/* Footer & Lightbox im Pastell-Tag */
+:root[data-theme="pastel"] .site-footer {
+  background: rgb(255 255 255 / 82%);
+  border-block-start-color: var(--glass-border);
+  color: var(--muted);
+}
+
+:root[data-theme="pastel"] .motion-toggle {
+  background: #f3f1fd;
+  border-color: var(--glass-border);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="pastel"] .motion-toggle:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+:root[data-theme="pastel"] dialog.lightbox {
+  background: #ffffff;
+  border-color: var(--glass-border);
+  color: var(--ink);
+  box-shadow: 0 28px 80px rgb(30 36 72 / 24%);
+}
+
+:root[data-theme="pastel"] dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(30 36 72 / 48%);
+}
+
+:root[data-theme="pastel"] .lightbox-close {
+  background: #f3f1fd;
+  border-color: var(--glass-border);
+  color: var(--ink);
+}
+
+:root[data-theme="pastel"] .lightbox-close:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+/* ==========================================================================
    Forced Colors Mode (Windows High Contrast Accessibility)
    ========================================================================== */
 

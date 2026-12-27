@@ -9,6 +9,42 @@
   const root = document.documentElement;
   const osReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0. Live Theme Switcher (TürchenKalender-365 Pastell-Tag ↔ Kosmos Sternennacht)
+  const themeButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+  const applyTheme = (theme, persist = false) => {
+    const next = theme === 'night' ? 'night' : 'pastel';
+    root.dataset.theme = next;
+    const cs = document.querySelector('meta[name="color-scheme"]');
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (cs) cs.content = next === 'pastel' ? 'light' : 'dark';
+    if (tc) tc.content = next === 'pastel' ? '#f8f7ff' : '#0a1929';
+    themeButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(next === 'night'));
+    });
+    if (persist) {
+      try {
+        localStorage.setItem('gs-theme', next);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  };
+
+  applyTheme(root.dataset.theme === 'night' ? 'night' : 'pastel', false);
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'pastel' ? 'night' : 'pastel';
+      applyTheme(next, true);
+    });
+  });
+
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'gs-theme' && (ev.newValue === 'pastel' || ev.newValue === 'night')) {
+      applyTheme(ev.newValue, false);
+    }
+  });
+
   // 1. Motion state management (respects OS reduced-motion by default, allows explicit user opt-in/pause)
   const motionBtn = document.getElementById('motion-toggle');
   const isMotionActive = () => {

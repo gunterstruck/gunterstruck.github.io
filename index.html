@@ -5,7 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Günter Struck – Diplom-Ingenieur, Erfinder &amp; KI-Werkstatt</title>
   <meta name="description" content="Erleben wir gerade das größte Privileg unserer Zeit? Private Seite von Dipl.-Ing. Günter Struck aus Essen: 20+ Erfindungen, Thomas Alva Edison Patent Award, KI-Werkstatt und die Fuchs-Familie rund um SeniorFuchs, TourFuchs, SoundFuchs und BergFuchs.">
-  <meta name="theme-color" content="#0a1929">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7ff">
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'pastel' || q === 'night') ? q : (localStorage.getItem('gs-theme') || 'pastel');
+      document.documentElement.dataset.theme = t;
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (cs) cs.content = t === 'pastel' ? 'light' : 'dark';
+      if (tc) tc.content = t === 'pastel' ? '#f8f7ff' : '#0a1929';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'pastel';
+    }
+  </script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/home.css">
   <script src="/home.js" defer></script>
@@ -52,7 +66,13 @@
           <span>Günter <span class="brand-surname">Struck</span></span>
         </a>
 
-        <a class="nav-mobile-cta" href="/seniorfuchs/">SeniorFuchs</a>
+        <div class="nav-mobile-actions">
+          <button type="button" class="theme-switch" data-theme-toggle aria-pressed="false" title="Stil wechseln: TürchenKalender-Pastell ↔ Sternennacht">
+            <span class="theme-switch-to-night">🌌 Nacht</span>
+            <span class="theme-switch-to-pastel">☀️ Pastell</span>
+          </button>
+          <a class="nav-mobile-cta" href="/seniorfuchs/">SeniorFuchs</a>
+        </div>
 
         <nav class="nav-desktop" aria-label="Hauptnavigation">
           <ul class="nav-list">
@@ -62,6 +82,10 @@
             <li><a href="#ki" data-nav-target="ki">KI-Werkstatt</a></li>
             <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
           </ul>
+          <button type="button" class="theme-switch theme-switch--desktop" data-theme-toggle aria-pressed="false" title="Stil wechseln: TürchenKalender-Pastell ↔ Sternennacht">
+            <span class="theme-switch-to-night">🌌 Sternennacht</span>
+            <span class="theme-switch-to-pastel">☀️ Pastell-Tag</span>
+          </button>
           <a class="nav-cta-desktop" href="#kontakt" data-nav-target="kontakt">Kontakt</a>
         </nav>
       </div>
@@ -818,6 +842,12 @@
         <li><a href="/seniorfuchs/datenschutz.html">Datenschutz SeniorFuchs</a></li>
         <li><a href="/begleitfuchs/datenschutz.html">Datenschutz BegleitFuchs</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
+        <li>
+          <button type="button" class="motion-toggle theme-switch-footer" data-theme-toggle aria-pressed="false" title="Stil wechseln: TürchenKalender-Pastell ↔ Sternennacht">
+            <span class="theme-switch-to-night">🌌 Sternennacht</span>
+            <span class="theme-switch-to-pastel">☀️ Pastell-Tag</span>
+          </button>
+        </li>
         <li>
           <button type="button" id="season-toggle" class="motion-toggle" title="Jahreszeiten-Hauch wechseln">❄ Winter</button>
         </li>
