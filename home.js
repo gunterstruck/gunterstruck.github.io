@@ -107,15 +107,81 @@
     }
 
     if (ambientLayer) {
-      ambientLayer.querySelectorAll('.ambient-particle').forEach((n) => n.remove());
+      ambientLayer.querySelectorAll('.ambient-particle, .night-drifter, .pastel-balloon').forEach((n) => n.remove());
     }
     if (seasonOverlay) {
       seasonOverlay.replaceChildren();
     }
 
-    if (!isMotionActive()) return;
-
+    const explicitlyPaused = root.dataset.motion === 'paused';
     const isMobile = window.matchMedia('(max-width: 55.99rem)').matches;
+
+    // A0) Dezente schwebende Elemente im Hintergrund (immer ruhig aktiv, außer bei ausdrücklicher Pause):
+    //     - Sternennacht: sanft horizontal/diagonal wandernde Sterne
+    //     - Pastell-Tag: vereinzelte bunte Pastell-Luftballons in sanfter Wellenbewegung
+    if (ambientLayer && !explicitlyPaused) {
+      const bgFrag = document.createDocumentFragment();
+
+      const nightSpecs = isMobile
+        ? [
+            { top: '18%', size: 3.2, dur: 28, delay: -6, wave: '-22px', op: 0.52, gold: false },
+            { top: '46%', size: 3.6, dur: 34, delay: -18, wave: '26px', op: 0.46, gold: true },
+            { top: '74%', size: 2.8, dur: 31, delay: -11, wave: '-18px', op: 0.48, gold: false },
+          ]
+        : [
+            { top: '15%', size: 3.4, dur: 28, delay: -5, wave: '-24px', op: 0.56, gold: false },
+            { top: '31%', size: 3.8, dur: 36, delay: -19, wave: '28px', op: 0.48, gold: true },
+            { top: '49%', size: 3.0, dur: 31, delay: -11, wave: '-20px', op: 0.5, gold: false },
+            { top: '65%', size: 3.6, dur: 38, delay: -27, wave: '24px', op: 0.46, gold: true },
+            { top: '81%', size: 3.0, dur: 33, delay: -14, wave: '-22px', op: 0.5, gold: false },
+          ];
+
+      for (const s of nightSpecs) {
+        const star = document.createElement('span');
+        star.className = s.gold ? 'night-drifter night-drifter--gold' : 'night-drifter';
+        star.style.top = s.top;
+        star.style.width = `${s.size}px`;
+        star.style.height = `${s.size}px`;
+        star.style.setProperty('--dur', `${s.dur}s`);
+        star.style.setProperty('--delay', `${s.delay}s`);
+        star.style.setProperty('--wave', s.wave);
+        star.style.setProperty('--op', String(s.op));
+        bgFrag.appendChild(star);
+      }
+
+      const bgBalloonSvg = (fill) =>
+        `<svg viewBox="0 0 36 56" aria-hidden="true"><ellipse cx="18" cy="18" rx="13" ry="15.5" fill="${fill}" opacity="0.88"/><ellipse cx="13.5" cy="13" rx="3.4" ry="5.5" fill="#ffffff" opacity="0.46"/><path d="M18 33.5 L15.5 37 L20.5 37 Z" fill="${fill}" opacity="0.88"/><path d="M18 37 Q13 44 19 49 T17 55" fill="none" stroke="${fill}" stroke-width="1.3" opacity="0.55"/></svg>`;
+
+      const balloonSpecs = isMobile
+        ? [
+            { top: '26%', size: 26, dur: 30, delay: -7, op: 0.42, color: '#fb7185', rtl: false },
+            { top: '58%', size: 24, dur: 34, delay: -19, op: 0.4, color: '#fbbf24', rtl: true },
+            { top: '78%', size: 26, dur: 32, delay: -14, op: 0.38, color: '#38bdf8', rtl: false },
+          ]
+        : [
+            { top: '18%', size: 30, dur: 29, delay: -6, op: 0.46, color: '#fb7185', rtl: false },
+            { top: '38%', size: 28, dur: 35, delay: -21, op: 0.44, color: '#fbbf24', rtl: true },
+            { top: '54%', size: 32, dur: 32, delay: -12, op: 0.42, color: '#38bdf8', rtl: false },
+            { top: '70%', size: 26, dur: 37, delay: -28, op: 0.42, color: '#a78bfa', rtl: true },
+            { top: '82%', size: 28, dur: 33, delay: -16, op: 0.4, color: '#34d399', rtl: false },
+          ];
+
+      for (const b of balloonSpecs) {
+        const node = document.createElement('span');
+        node.className = b.rtl ? 'pastel-balloon pastel-balloon--rtl' : 'pastel-balloon';
+        node.style.top = b.top;
+        node.style.width = `${b.size}px`;
+        node.style.setProperty('--dur', `${b.dur}s`);
+        node.style.setProperty('--delay', `${b.delay}s`);
+        node.style.setProperty('--op', String(b.op));
+        node.innerHTML = bgBalloonSvg(b.color);
+        bgFrag.appendChild(node);
+      }
+
+      ambientLayer.appendChild(bgFrag);
+    }
+
+    if (!isMotionActive()) return;
     let seed = seasonId.charCodeAt(0) * 193 + 31;
     const rnd = () => {
       seed = (seed * 16807) % 2147483647;
