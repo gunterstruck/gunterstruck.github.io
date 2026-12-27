@@ -578,4 +578,129 @@
       });
     }
   }
+
+  // TourFuchs Spotlight: ruhiger Hell↔Dunkel-Wechsel + 3 echte Ansichten (Lichterkarte · Gebiete · 12 Bezirke)
+  const tfStage = document.querySelector('[data-tourfuchs-stage]');
+  if (tfStage) {
+    const tfSlides = Array.from(tfStage.querySelectorAll('[data-tf-slide]'));
+    const tfBtns = Array.from(tfStage.querySelectorAll('[data-tf-btn]'));
+    const tfZoom = tfStage.querySelector('[data-tf-zoom]');
+    const tfCaption = tfStage.querySelector('[data-tf-caption]');
+
+    const TF_META = {
+      dark: {
+        src: '/assets/tourfuchs-spot.jpg',
+        title: 'TourFuchs – Die Lichterkarte (Dunkelmodus)',
+        alt: 'TourFuchs Lichterkarte im Dunkelmodus mit realistischer Verteilung der Kunden-Lichtpunkte über Deutschland',
+        caption: 'Echte TourFuchs-Ansicht im Dunkelmodus mit realistischer Ballungsraum-Verteilung (Demo-Daten). 100 % lokal im Browser.',
+        barPrefix: '✦ Lichterkarte',
+        barSuffix: ' · Dunkelmodus (Ballungsräume)',
+      },
+      light: {
+        src: '/assets/tourfuchs-light.jpg',
+        title: 'TourFuchs – Vertriebsgebiete im hellen Modus',
+        alt: 'TourFuchs im hellen Modus mit farbigen Vertriebsgebieten Nord, Ost und Süd',
+        caption: 'Dieselbe Karte im hellen Tageslicht-Modus mit klar abgegrenzten Vertriebsgebieten (Nord · Ost · Süd).',
+        barPrefix: '🗺️ Gebiete (Hell)',
+        barSuffix: ' · Nord, Ost & Süd',
+      },
+      bezirke: {
+        src: '/assets/tourfuchs-bezirke.jpg',
+        title: 'TourFuchs GeoFuchs – 12 Vertriebsbezirke & Planung',
+        alt: 'TourFuchs GeoFuchs im hellen Modus mit 12 farbigen Vertriebsbezirken, Umsatz-Kapseln und Gebietsplanung',
+        caption: 'Detailansicht der Gebietsplanung im hellen Modus: 12 Bezirke auf Landkreisebene mit Umsatz-Übersicht (Demo-Daten).',
+        barPrefix: '📊 12 Bezirke (Hell)',
+        barSuffix: ' · Gebietsplanung & Umsatz',
+      },
+    };
+
+    let activeView = root.dataset.theme === 'pastel' ? 'light' : 'dark';
+    let userPinned = false;
+    let tfVisible = true;
+    let tfTimer = null;
+
+    const showTfView = (viewId) => {
+      const id = TF_META[viewId] ? viewId : 'dark';
+      activeView = id;
+      const meta = TF_META[id];
+      tfSlides.forEach((img) => {
+        img.classList.toggle('is-active', img.dataset.tfSlide === id);
+      });
+      tfBtns.forEach((btn) => {
+        const active = btn.dataset.tfBtn === id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (tfZoom) {
+        tfZoom.setAttribute('data-lightbox-src', meta.src);
+        tfZoom.setAttribute('data-lightbox-title', meta.title);
+        tfZoom.setAttribute('data-lightbox-alt', meta.alt);
+        tfZoom.setAttribute('data-lightbox-caption', meta.caption);
+      }
+      if (tfCaption) {
+        tfCaption.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = meta.barPrefix;
+        tfCaption.append(strong, document.createTextNode(meta.barSuffix));
+      }
+    };
+
+    const stopTfCycle = () => {
+      if (tfTimer) {
+        clearInterval(tfTimer);
+        tfTimer = null;
+      }
+    };
+
+    const startTfCycle = () => {
+      stopTfCycle();
+      if (userPinned || !tfVisible || root.dataset.motion === 'paused') return;
+      tfTimer = setInterval(() => {
+        if (userPinned || !tfVisible || root.dataset.motion === 'paused') return;
+        showTfView(activeView === 'dark' ? 'light' : 'dark');
+      }, 6500);
+    };
+
+    showTfView(activeView);
+    startTfCycle();
+
+    tfBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        userPinned = true;
+        stopTfCycle();
+        showTfView(btn.dataset.tfBtn);
+      });
+    });
+
+    // Wenn der Besucher das Seiten-Theme wechselt (Pastell-Tag ↔ Sternennacht), folgt TourFuchs harmonisch
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!userPinned) {
+          showTfView(root.dataset.theme === 'pastel' ? 'light' : 'dark');
+          startTfCycle();
+        }
+      });
+    });
+
+    if (motionBtn) {
+      motionBtn.addEventListener('click', () => {
+        if (root.dataset.motion === 'paused') stopTfCycle();
+        else startTfCycle();
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const tfIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            tfVisible = entry.isIntersecting;
+            if (tfVisible) startTfCycle();
+            else stopTfCycle();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      tfIo.observe(tfStage);
+    }
+  }
 })();

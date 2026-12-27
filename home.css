@@ -1648,9 +1648,91 @@ h3 {
 .device-stage img {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 1180 / 740;
+  aspect-ratio: 1280 / 736;
   object-fit: cover;
   display: block;
+}
+
+/* TourFuchs sanfte Hell-Dunkel-Überblendung + 3-Ansichten-Umschalter */
+.tf-stage-stack {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1280 / 736;
+  overflow: hidden;
+  background: #0b0a18;
+}
+
+.tf-stage-stack .tf-slide {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 42%;
+  opacity: 0;
+  transition: opacity 1.85s ease-in-out;
+  will-change: opacity;
+}
+
+.tf-stage-stack .tf-slide--bezirke {
+  object-position: 50% 46%;
+}
+
+.tf-stage-stack .tf-slide.is-active {
+  opacity: 1;
+}
+
+.device-caption--tf {
+  gap: 0.55rem 0.75rem;
+}
+
+.tf-view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 14%);
+}
+
+.tf-view-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  min-block-size: 30px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tf-view-btn:hover {
+  color: #ffffff;
+  background: rgb(255 255 255 / 12%);
+}
+
+.tf-view-btn.is-active {
+  background: var(--gold-grad);
+  color: var(--gold-ink);
+  box-shadow: 0 2px 10px rgb(255 184 77 / 32%);
+}
+
+.tf-view-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-stage-stack .tf-slide {
+    transition-duration: 0.35s;
+  }
 }
 
 .device-caption {
