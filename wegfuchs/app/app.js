@@ -8,7 +8,7 @@
   const STRINGS = {
     de: {
       brandTitle: "BegleitFuchs",
-      brandSub: "Vertrauensperson · Frei unterwegs. Gut verbunden.",
+      brandSub: "Gut verbunden",
       langBtn: "EN",
       pushTitle: "Push-Meldungen",
       pushHint: "Aktiviere Benachrichtigungen, damit Probe-Nachrichten und Alarme sofort ankommen (iPhone: erst über „Teilen → Zum Home-Bildschirm“ speichern).",
@@ -26,21 +26,24 @@
       localTestBody: "Genau so erscheinen hier echte Probe-Nachrichten und Alarme vom verbundenen Handy.",
       bannerNewBadge: "Neue Meldung",
       bannerAlertBadge: "BITTE NACHSEHEN",
-      bannerMapBtn: "📍 Standort auf Karte öffnen ↗",
+      bannerMapBtn: "📍 In Google Maps öffnen ↗",
       bannerReceivedAt: "Eingegangen um",
       pushUnsupported: "Dieser Browser unterstützt hier kein Web-Push (Live-Status-Abruf funktioniert trotzdem).",
       pairTitle: "Mit einem Handy verbinden",
       pairHint: "Gib den 6-stelligen Code aus der BegleitFuchs-App ein – oder scanne einfach den QR-Code.",
       codeLabel: "6-stelliger Code",
-      nameLabel: "Name (bleibt nur lokal auf deinem Gerät)",
-      phoneLabel: "Telefonnummer für Direkt-Anruf (optional, nur lokal)",
+      nameLabel: "Name (optional, bleibt nur lokal auf deinem Gerät)",
       pairBtn: "Jetzt verbinden",
       refreshBtn: "↻ Aktualisieren",
       manageBtn: "⚙ Mehr ›",
       doneBtn: "Fertig",
-      honestFoot: "„Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).",
-      locWidgetTitle: "Letzter Punkt",
+      honestFoot: "„Alles ist gut“ bzw. „Gut zurück“ bedeutet erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).",
+      locWidgetTitleMap: "Letzter Punkt",
+      locWidgetTitleEvents: "Letzte Meldungen",
       locNoTrailTag: "Kein Verlauf",
+      mapGooglePill: "📍 In Google Maps öffnen ↗",
+      mapPrivacyInline: "Einziger Punkt · kein Verlauf",
+      eventsEmpty: "Noch keine Meldungen eingegangen.",
       connWidgetTitle: "Verbunden",
       tagHome: "Zuhause",
       tagIdle: "Bereit",
@@ -54,24 +57,17 @@
       statusTour: "Aktiv-Tour · Bewegungswächter aktiv",
       statusPaused: "☕ Kaffee-Pause aktiv",
       statusAlert: "⚠️ BITTE NACHSEHEN – Keine Rückmeldung!",
-      subAlert: "Keine Bewegung oder Rückmeldung unterwegs – bitte kurz anrufen.",
+      subAlert: "Keine Bewegung oder Rückmeldung unterwegs – bitte kurz melden.",
       subLastContact: "Letzter Kontakt um",
-      locationPrivacyNote: "Frühere Punkte werden sofort überschrieben und bei Rückkehr gelöscht.",
-      locationErasedTitle: "🔒 Zuhause automatisch gelöscht",
-      locationErasedSub: "Kein Standort gespeichert – volle Privatsphäre.",
       accuracyPrefix: "±",
-      callBtn: "📞 Jetzt anrufen",
-      addPhoneBtn: "📞 Rufnummer für Direkt-Anruf hinterlegen",
       ackBtn: "✓ Ich kümmere mich",
       ackDone: "✓ Übernommen – Familie informiert",
       defaultName: "Verbundenes Handy",
-      battery: "Akku",
       expectedBack: "bis",
       sheetTitle: "Verwalten & Anpassen",
-      editContactTitle: "Kontakt auf diesem Gerät",
-      editNameLabel: "Anzeigename (nur lokal)",
-      editPhoneLabel: "Telefonnummer für Direkt-Anruf (nur lokal)",
-      saveContactBtn: "Änderungen speichern",
+      editContactTitle: "Name auf diesem Gerät",
+      editNameLabel: "Anzeigename (bleibt nur lokal)",
+      saveContactBtn: "Namen speichern",
       sheetPairTitle: "+ Weiteres Handy verbinden",
       sheetPairHint: "6-stelligen Code aus der BegleitFuchs-App eingeben:",
       sheetPushTitle: "Push-Benachrichtigungen",
@@ -79,7 +75,7 @@
       sheetTestPushBtn: "🔔 Test-Meldung",
       unlinkBtn: "Verbindung lösen",
       unlinkNamed: "Verbindung zu „%s“ lösen",
-      msgContactSaved: "✓ Kontakt lokal gespeichert.",
+      msgContactSaved: "✓ Name lokal gespeichert.",
       activities: { walk: "🚶 Spaziergang", run: "🏃 Joggen", bike: "🚲 E-Bike / Rad", hike: "🥾 Wandern" },
       events: {
         tour_started: "Aktiv-Tour gestartet",
@@ -89,10 +85,10 @@
         all_clear: "✓ Entwarnung – Bewegung erkannt",
         returned_safe: "Gut zurück – Standort gelöscht",
         homezone_left: "Heimzone verlassen",
-        homezone_arrived: "Wieder gut zuhause – Standort gelöscht",
+        homezone_arrived: "Wieder gut zuhause",
         alert_triggered: "Alarm ausgelöst – bitte kurz nachsehen!",
         alert_ack: "Übernommen („Ich kümmere mich“)",
-        test_alert: "Probe-Nachricht angekommen – Verbindung steht!",
+        test_alert: "Probe-Nachricht angekommen",
         battery_low: "🔋 Akku niedrig (< 15 %) – Punkt gesichert",
         battery_ok: "🔋 Akku lädt wieder",
       },
@@ -108,7 +104,7 @@
     },
     en: {
       brandTitle: "BuddyFuchs",
-      brandSub: "Trusted Contact · Free outdoors. Well connected.",
+      brandSub: "Well connected",
       langBtn: "DE",
       pushTitle: "Push notifications",
       pushHint: "Enable notifications so test notices and alerts arrive automatically (iPhone: tap Share → Add to Home Screen first).",
@@ -126,21 +122,24 @@
       localTestBody: "This is how real test notices and alerts from the connected phone appear here.",
       bannerNewBadge: "New notice",
       bannerAlertBadge: "PLEASE CHECK IN",
-      bannerMapBtn: "📍 Open last spot on map ↗",
+      bannerMapBtn: "📍 Open in Google Maps ↗",
       bannerReceivedAt: "Received at",
       pushUnsupported: "Web Push is unavailable in this browser (live status refresh still works).",
       pairTitle: "Connect to a phone",
       pairHint: "Enter the 6-digit code shown in the BuddyFuchs app – or simply scan its QR code.",
       codeLabel: "6-digit code",
-      nameLabel: "Display name (stays strictly local on your device)",
-      phoneLabel: "Phone number for direct call (optional, local only)",
+      nameLabel: "Display name (optional, stays strictly local)",
       pairBtn: "Connect now",
       refreshBtn: "↻ Refresh",
       manageBtn: "⚙ More ›",
       doneBtn: "Done",
-      honestFoot: "“All is well” / “Back safely” solely means return, activity, or confirmation was recorded. Not a certified medical emergency dispatch (911/112).",
-      locWidgetTitle: "Latest spot",
+      honestFoot: "“All is well” / “Back safely” solely means return, activity, or confirmation was recorded. Not a medical emergency dispatch (911/112).",
+      locWidgetTitleMap: "Latest spot",
+      locWidgetTitleEvents: "Recent notices",
       locNoTrailTag: "No trail",
+      mapGooglePill: "📍 Open in Google Maps ↗",
+      mapPrivacyInline: "Single latest spot · no trail",
+      eventsEmpty: "No notices yet.",
       connWidgetTitle: "Connected",
       tagHome: "At home",
       tagIdle: "Ready",
@@ -154,24 +153,17 @@
       statusTour: "Active Tour · motion watch active",
       statusPaused: "☕ Coffee break active",
       statusAlert: "⚠️ PLEASE CHECK IN – No reply!",
-      subAlert: "No motion or check-in outdoors – please call briefly.",
+      subAlert: "No motion or check-in outdoors – please reach out.",
       subLastContact: "Last contact at",
-      locationPrivacyNote: "Earlier points are overwritten immediately and erased on safe return.",
-      locationErasedTitle: "🔒 Erased automatically at home",
-      locationErasedSub: "No location stored – full privacy.",
       accuracyPrefix: "±",
-      callBtn: "📞 Call now",
-      addPhoneBtn: "📞 Add phone number for direct call",
       ackBtn: "✓ I’m on it",
       ackDone: "✓ Handled – family notified",
       defaultName: "Connected phone",
-      battery: "Battery",
       expectedBack: "until",
       sheetTitle: "Manage & Adjust",
-      editContactTitle: "Contact on this device",
+      editContactTitle: "Name on this device",
       editNameLabel: "Display name (local only)",
-      editPhoneLabel: "Phone number for direct call (local only)",
-      saveContactBtn: "Save changes",
+      saveContactBtn: "Save name",
       sheetPairTitle: "+ Connect another phone",
       sheetPairHint: "Enter the 6-digit code from the BuddyFuchs app:",
       sheetPushTitle: "Push notifications",
@@ -179,7 +171,7 @@
       sheetTestPushBtn: "🔔 Test notice",
       unlinkBtn: "Unlink device",
       unlinkNamed: "Unlink “%s”",
-      msgContactSaved: "✓ Contact saved locally.",
+      msgContactSaved: "✓ Name saved locally.",
       activities: { walk: "🚶 Walk", run: "🏃 Run", bike: "🚲 E-Bike / Cycle", hike: "🥾 Hike" },
       events: {
         tour_started: "Active Tour started",
@@ -187,12 +179,12 @@
         tour_paused: "☕ Coffee break started",
         tour_resumed: "Break ended · back outdoors",
         all_clear: "✓ All-clear – motion detected",
-        returned_safe: "Back safely – location erased",
+        returned_safe: "Back safely – spot erased",
         homezone_left: "Left Home Zone",
-        homezone_arrived: "Back home safely – location erased",
+        homezone_arrived: "Back home safely",
         alert_triggered: "Alert triggered – please check in!",
         alert_ack: "Handled (“I’m on it”)",
-        test_alert: "Test notice received – link is live!",
+        test_alert: "Test notice received",
         battery_low: "🔋 Low battery (< 15%) – spot saved",
         battery_ok: "🔋 Battery charging again",
       },
@@ -241,12 +233,12 @@
   }
 
   const state = loadState();
-  // Optimistische Initialisierung aus localStorage: 0 ms Start, kein Aufblitzen!
   let serverHasPushToken = Boolean(state.pushSubscribed);
   let initialSyncDone = false;
   let autoSyncInFlight = false;
   let currentTravelers = Array.isArray(state.lastTravelers) ? state.lastTravelers : [];
   let lastCockpitSig = "";
+  let lastMapCoordKey = "";
 
   const $ = (id) => document.getElementById(id);
   const t = () => STRINGS[state.locale === "en" ? "en" : "de"];
@@ -297,6 +289,22 @@
     });
   }
 
+  function buildGoogleMapsUrl(lat, lng) {
+    return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+  }
+
+  function buildOsmEmbedUrl(lat, lng) {
+    const dLat = 0.0032;
+    const dLng = 0.0052;
+    const bbox = [
+      (lng - dLng).toFixed(6),
+      (lat - dLat).toFixed(6),
+      (lng + dLng).toFixed(6),
+      (lat + dLat).toFixed(6),
+    ].join("%2C");
+    return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
+  }
+
   function showIncomingBanner({ title, body, isCritical = false, mapUrl = null, timestampMs = Date.now() }) {
     const s = t();
     const el = $("incomingBanner");
@@ -337,7 +345,6 @@
 
   function getActiveTraveler() {
     if (!currentTravelers || currentTravelers.length === 0) return null;
-    // Ein aktiver Alarm hat immer Vorrang!
     const alerting = currentTravelers.find((x) => x.alertActive);
     if (alerting) {
       state.selectedTravelerId = alerting.deviceId;
@@ -377,14 +384,12 @@
 
     const perm = Notification.permission;
     if (perm === "granted" && serverHasPushToken) {
-      // Ruhiger Zustand: KEINE obere Warnkarte, grünes Tag im kompakten Widget 3!
       connDot.className = "status-dot dot-emerald";
       statusTag.className = "tag tag-emerald";
       statusTag.textContent = s.pushActiveShort;
       testBtn.classList.remove("hidden");
       sheetPushHint.textContent = s.pushActiveDetail;
     } else if (perm === "granted" && !serverHasPushToken) {
-      // Solange der stille Start-Sync läuft, KEINE gelbe Warnkarte aufblitzen lassen!
       if (!initialSyncDone || autoSyncInFlight) {
         connDot.className = "status-dot dot-emerald";
         statusTag.className = "tag tag-emerald";
@@ -440,8 +445,9 @@
     $("brandSub").textContent = s.brandSub;
     $("langToggle").textContent = s.langBtn;
     $("pushTitle").textContent = s.pushTitle;
-    $("locWidgetTitle").textContent = s.locWidgetTitle;
-    $("locNoTrailTag").textContent = s.locNoTrailTag;
+    $("mapGooglePill").textContent = s.mapGooglePill;
+    $("mapPrivacyInline").textContent = s.mapPrivacyInline;
+    $("eventsEmpty").textContent = s.eventsEmpty;
     $("connWidgetTitle").textContent = s.connWidgetTitle;
     $("openManageBtn").textContent = s.manageBtn;
     $("refreshBtn").textContent = s.refreshBtn;
@@ -450,16 +456,13 @@
     $("pairHint").textContent = s.pairHint;
     $("codeLabel").textContent = s.codeLabel;
     $("nameLabel").textContent = s.nameLabel;
-    $("phoneLabel").textContent = s.phoneLabel;
     $("pairBtn").textContent = s.pairBtn;
     $("honestFoot").textContent = s.honestFoot;
 
-    // Sheet-Texte
     $("sheetTitle").textContent = s.sheetTitle;
     $("closeManageBtn").textContent = s.doneBtn;
     $("editContactTitle").textContent = s.editContactTitle;
     $("editNameLabel").textContent = s.editNameLabel;
-    $("editPhoneLabel").textContent = s.editPhoneLabel;
     $("saveContactBtn").textContent = s.saveContactBtn;
     $("sheetPairTitle").textContent = s.sheetPairTitle;
     $("sheetPairHint").textContent = s.sheetPairHint;
@@ -479,6 +482,7 @@
     if (!currentTravelers || currentTravelers.length === 0) {
       cockpit.classList.add("hidden");
       lastCockpitSig = "";
+      lastMapCoordKey = "";
       const hasKnownProfiles = Object.keys(state.profiles || {}).length > 0;
       if (!isCacheHydration || !hasKnownProfiles || pairCard.dataset.urlCode) {
         pairCard.classList.remove("hidden");
@@ -520,7 +524,7 @@
       tabs.innerHTML = "";
     }
 
-    // 1. WIDGET 1 (~40 %): Live-Status & Direkt-Aktion
+    // 1. WIDGET 1: Live-Status (ohne Telefonnummer-Ballast!)
     const prof = state.profiles[tr.deviceId] || {};
     const displayName = prof.name || s.defaultName;
     const statusWidget = $("statusWidget");
@@ -589,21 +593,11 @@
       ? s.subAlert
       : `${s.subLastContact} ${fmtTime(tr.lastSeenAtMs)}${state.locale === "de" ? " Uhr" : ""}`;
 
-    // Aktions-Buttons unten in Widget 1
+    // Aktions-Zeile in Widget 1 NUR im Alarmfall („Ich kümmere mich“) – sonst super ruhig!
     const actionsEl = $("statusActions");
     actionsEl.innerHTML = "";
-    actionsEl.className = "widget-actions";
-
-    const hasPhone = Boolean(prof.phone && prof.phone.trim());
     if (tr.alertActive) {
-      if (hasPhone && !tr.alertAckAtMs) actionsEl.classList.add("row-pair");
-      if (hasPhone) {
-        const callA = document.createElement("a");
-        callA.className = "btn btn-red";
-        callA.href = `tel:${encodeURIComponent(prof.phone.trim())}`;
-        callA.textContent = s.callBtn;
-        actionsEl.appendChild(callA);
-      }
+      actionsEl.classList.remove("hidden");
       if (tr.alertAckAtMs) {
         const doneDiv = document.createElement("div");
         doneDiv.className = "pill pill-ok";
@@ -627,64 +621,74 @@
         });
         actionsEl.appendChild(ackBtn);
       }
-    } else if (hasPhone) {
-      const callA = document.createElement("a");
-      callA.className = "btn btn-gold";
-      callA.href = `tel:${encodeURIComponent(prof.phone.trim())}`;
-      callA.textContent = s.callBtn;
-      actionsEl.appendChild(callA);
     } else {
-      const addPhoneBtn = document.createElement("button");
-      addPhoneBtn.type = "button";
-      addPhoneBtn.className = "btn btn-ghost btn-sm";
-      addPhoneBtn.textContent = s.addPhoneBtn;
-      addPhoneBtn.addEventListener("click", () => openManageSheet(true));
-      actionsEl.appendChild(addPhoneBtn);
+      actionsEl.classList.add("hidden");
     }
 
-    // 2. WIDGET 2 (~40 %): Einziger letzter Standort (kein Verlauf) & letzte 3 Meldungen
-    const locSurface = $("locSurface");
+    // 2. WIDGET 2: Echte Karten-Vorschau (NUR wenn Standort da ist!) + letzte 3 Meldungen
+    const mapWrap = $("mapPreviewWrap");
+    const locTitle = $("locWidgetTitle");
+    const locStatusTag = $("locStatusTag");
     const locMeta = $("locMeta");
     const locDot = $("locDot");
 
     if (tr.lastLocation) {
       const { lat, lng, accuracyMeters, recordedAtMs, mapUrl } = tr.lastLocation;
-      const gUrl = `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+      const gUrl = buildGoogleMapsUrl(lat, lng);
       const aUrl = `https://maps.apple.com/?ll=${lat.toFixed(6)},${lng.toFixed(6)}&q=${encodeURIComponent(s.brandTitle)}`;
       const acc = accuracyMeters != null ? ` · ${s.accuracyPrefix}${Math.round(accuracyMeters)} m` : "";
+      const coordKey = `${lat.toFixed(5)},${lng.toFixed(5)}`;
+
+      locTitle.textContent = s.locWidgetTitleMap;
       locDot.className = "status-dot " + (tr.alertActive ? "dot-red" : "dot-gold");
+      locStatusTag.className = "tag tag-muted";
+      locStatusTag.textContent = s.locNoTrailTag;
+      locStatusTag.classList.remove("hidden");
       locMeta.textContent = `${fmtTime(recordedAtMs)}${acc}`;
-      locSurface.innerHTML = `
-        <div class="map-links">
-          <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noreferrer">OpenStreetMap ↗</a>
-          <a href="${escapeHtml(gUrl)}" target="_blank" rel="noreferrer">Google Maps ↗</a>
-          <a href="${escapeHtml(aUrl)}" target="_blank" rel="noreferrer">Apple Karten ↗</a>
-        </div>
-        <p class="surface-sub">${escapeHtml(s.locationPrivacyNote)}</p>
-      `;
+
+      if (coordKey !== lastMapCoordKey) {
+        $("mapIframe").src = buildOsmEmbedUrl(lat, lng);
+        lastMapCoordKey = coordKey;
+      }
+      $("mapGoogleOverlay").href = gUrl;
+      $("mapOsmLink").href = mapUrl;
+      $("mapAppleLink").href = aUrl;
+      mapWrap.classList.remove("hidden");
     } else {
+      // Kein Standort da → nichts Überflüssiges anzeigen, Platz sparen, kein Karten-Abruf!
+      locTitle.textContent = s.locWidgetTitleEvents;
       locDot.className = "status-dot dot-emerald";
+      locStatusTag.classList.add("hidden");
       locMeta.textContent = "";
-      locSurface.innerHTML = `
-        <div class="surface-primary is-emerald">${escapeHtml(s.locationErasedTitle)}</div>
-        <p class="surface-sub">${escapeHtml(s.locationErasedSub)}</p>
-      `;
+      if (lastMapCoordKey !== "") {
+        $("mapIframe").removeAttribute("src");
+        lastMapCoordKey = "";
+      }
+      mapWrap.classList.add("hidden");
     }
 
     const eventsEl = $("eventsList");
-    const recent = (tr.recentEvents || []).slice(0, 3);
+    const emptyEl = $("eventsEmpty");
+    const maxEvents = tr.lastLocation ? 2 : 3;
+    const recent = (tr.recentEvents || []).slice(0, maxEvents);
     if (recent.length > 0) {
       eventsEl.classList.remove("hidden");
+      emptyEl.classList.add("hidden");
       eventsEl.innerHTML = recent
         .map((ev) => `<li>${escapeHtml(fmtTime(ev.createdAtMs))} · ${escapeHtml(s.events[ev.kind] || ev.kind)}</li>`)
         .join("");
     } else {
       eventsEl.classList.add("hidden");
       eventsEl.innerHTML = "";
+      if (!tr.lastLocation) {
+        emptyEl.classList.remove("hidden");
+      } else {
+        emptyEl.classList.add("hidden");
+      }
     }
   }
 
-  function openManageSheet(focusPhone = false) {
+  function openManageSheet() {
     const s = t();
     const tr = getActiveTraveler();
     if (tr) {
@@ -692,7 +696,6 @@
       $("editContactSection").classList.remove("hidden");
       $("unlinkSection").classList.remove("hidden");
       $("editNameInput").value = prof.name || "";
-      $("editPhoneInput").value = prof.phone || "";
       $("sheetUnlinkBtn").textContent = prof.name
         ? s.unlinkNamed.replace("%s", prof.name)
         : s.unlinkBtn;
@@ -702,9 +705,6 @@
     }
     renderPushState();
     $("manageBackdrop").classList.remove("hidden");
-    if (focusPhone) {
-      setTimeout(() => $("editPhoneInput").focus(), 80);
-    }
   }
 
   function closeManageSheet() {
@@ -862,12 +862,13 @@
           maxSeen = ts;
           if (isNotableKind && (!isFirstSync || isVeryRecentAlertOrTest)) {
             if (!newestNotable || ts > newestNotable.ts) {
+              const gUrl = tr.lastLocation ? buildGoogleMapsUrl(tr.lastLocation.lat, tr.lastLocation.lng) : null;
               newestNotable = {
                 ts,
                 who,
                 kind: ev.kind,
                 isCritical: ev.kind === "alert_triggered",
-                mapUrl: tr.lastLocation ? tr.lastLocation.mapUrl : null,
+                mapUrl: gUrl,
               };
             }
           }
@@ -934,7 +935,7 @@
     }
   }
 
-  async function redeemCodeFromInputs(codeEl, nameEl, phoneEl, closeSheetAfter = false) {
+  async function redeemCodeFromInputs(codeEl, nameEl, closeSheetAfter = false) {
     const s = t();
     const code = codeEl.value.replace(/\D/g, "");
     if (code.length !== 6) {
@@ -945,13 +946,11 @@
       await ensureRegistered();
       const res = await api("/api/v1/pair/redeem", "POST", { code });
       const name = nameEl.value.trim();
-      const phone = phoneEl.value.trim();
-      state.profiles[res.travelerDeviceId] = { name, phone };
+      state.profiles[res.travelerDeviceId] = { name };
       state.selectedTravelerId = res.travelerDeviceId;
       saveState(state);
       codeEl.value = "";
       nameEl.value = "";
-      phoneEl.value = "";
       delete $("pairCard").dataset.urlCode;
       if (closeSheetAfter) closeManageSheet();
       showToast(s.msgPaired);
@@ -967,7 +966,6 @@
   }
 
   async function init() {
-    // 1. Synchroner Erst-Render aus localStorage BEVOR der erste Frame malt (0 ms, 0 Flackern!)
     const params = new URLSearchParams(location.search);
     const urlCode = (params.get("code") || "").replace(/\D/g, "");
     if (urlCode.length === 6) {
@@ -1010,10 +1008,9 @@
     $("enablePushBtn").addEventListener("click", () => subscribeAndUploadPush({ interactive: true }));
     $("localPushTestBtn").addEventListener("click", triggerLocalBrowserTest);
     $("refreshBtn").addEventListener("click", refreshStatus);
-    $("pairBtn").addEventListener("click", () => redeemCodeFromInputs($("codeInput"), $("nameInput"), $("phoneInput"), false));
+    $("pairBtn").addEventListener("click", () => redeemCodeFromInputs($("codeInput"), $("nameInput"), false));
 
-    // Bottom-Sheet „⚙ Mehr“
-    $("openManageBtn").addEventListener("click", () => openManageSheet(false));
+    $("openManageBtn").addEventListener("click", openManageSheet);
     $("closeManageBtn").addEventListener("click", closeManageSheet);
     $("manageBackdrop").addEventListener("click", (ev) => {
       if (ev.target === $("manageBackdrop")) closeManageSheet();
@@ -1024,17 +1021,14 @@
     $("saveContactBtn").addEventListener("click", () => {
       const tr = getActiveTraveler();
       if (!tr) return;
-      state.profiles[tr.deviceId] = {
-        name: $("editNameInput").value.trim(),
-        phone: $("editPhoneInput").value.trim(),
-      };
+      state.profiles[tr.deviceId] = { name: $("editNameInput").value.trim() };
       saveState(state);
       lastCockpitSig = "";
       renderCockpit();
       showToast(t().msgContactSaved);
       closeManageSheet();
     });
-    $("sheetPairBtn").addEventListener("click", () => redeemCodeFromInputs($("sheetCodeInput"), $("sheetNameInput"), $("sheetPhoneInput"), true));
+    $("sheetPairBtn").addEventListener("click", () => redeemCodeFromInputs($("sheetCodeInput"), $("sheetNameInput"), true));
     $("sheetSyncPushBtn").addEventListener("click", () => subscribeAndUploadPush({ interactive: true }));
     $("sheetTestPushBtn").addEventListener("click", () => {
       closeManageSheet();
@@ -1066,7 +1060,6 @@
       }
     });
 
-    // 2. Stiller Hintergrund-Abgleich mit EU-Server (aktualisiert Daten ohne Layout-Sprung)
     await refreshStatus();
     setInterval(refreshStatus, 15000);
   }

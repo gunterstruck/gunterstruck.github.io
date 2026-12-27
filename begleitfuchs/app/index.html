@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BegleitFuchs – Vertrauensperson (Web-App)</title>
+  <title>BegleitFuchs – Gut verbunden (Web-App)</title>
   <meta name="theme-color" content="#0f1d32">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,13 +14,13 @@
 </head>
 <body>
   <main class="app">
-    <!-- Kompakte Kopfzeile (wie Android-App) -->
+    <!-- Schlanke Kopfzeile -->
     <header class="topbar">
       <div class="brand">
         <img src="/assets/begleitfuchs.svg" alt="BegleitFuchs">
         <div>
           <h1 id="brandTitle">BegleitFuchs</h1>
-          <p id="brandSub">Vertrauensperson · Frei unterwegs. Gut verbunden.</p>
+          <p id="brandSub">Gut verbunden</p>
         </div>
       </div>
       <button id="langToggle" class="lang-btn" type="button">EN</button>
@@ -39,7 +39,7 @@
       <h2 id="bannerTitle">BegleitFuchs-Hinweis</h2>
       <p id="bannerBody" class="muted"></p>
       <div id="bannerMeta" class="banner-meta"></div>
-      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 Standort auf Karte öffnen ↗</a>
+      <a id="bannerMapLink" class="btn btn-emerald hidden" href="#" target="_blank" rel="noreferrer">📍 In Google Maps öffnen ↗</a>
     </section>
 
     <!-- Prominente Push-Hinweis-Karte (NUR sichtbar, wenn Push noch nicht erlaubt oder blockiert ist!) -->
@@ -52,16 +52,16 @@
         <span id="pushWarnBadge" class="tag tag-gold"></span>
       </div>
       <p id="pushHint" class="muted"></p>
-      <button id="enablePushBtn" class="btn btn-emerald" type="button">🔔 Benachrichtigungen jetzt erlauben</button>
+      <button id="enablePushBtn" class="btn btn-emerald" type="button">🔔 Benachrichtigungen erlauben</button>
     </section>
 
-    <!-- 3-Widget-Cockpit (startet hidden; app.js füllt synchron in 0 ms aus localStorage – kein Flackern!) -->
+    <!-- Ruhiges 3-Widget-Cockpit (passt komplett auf eine S24-Seite ohne Scrollen!) -->
     <section id="cockpitWrap" class="cockpit hidden">
       <!-- Personen-Umschalter (nur sichtbar, wenn 2+ Handys verbunden sind) -->
       <div id="travelerTabs" class="traveler-tabs hidden" role="tablist" aria-label="Verbundene Handys"></div>
 
-      <!-- Widget 1 (~40 %): Live-Status & Direkt-Aktion -->
-      <article id="statusWidget" class="card widget-tall">
+      <!-- Widget 1: Live-Status (und im Alarmfall „Ich kümmere mich“) -->
+      <article id="statusWidget" class="card widget-main">
         <div class="widget-head">
           <div class="widget-title-group">
             <span id="statusDot" class="status-dot dot-emerald"></span>
@@ -76,26 +76,42 @@
           <p id="statusSecondary" class="surface-sub"></p>
         </div>
 
-        <div id="statusActions" class="widget-actions"></div>
+        <div id="statusActions" class="widget-actions hidden"></div>
       </article>
 
-      <!-- Widget 2 (~40 %): Einziger letzter Standort (kein Verlauf) & letzte 3 Meldungen -->
-      <article id="locationWidget" class="card widget-tall">
+      <!-- Widget 2: Standort-Kartenbild (nur wenn unterwegs ein Punkt da ist) + letzte 3 Meldungen -->
+      <article id="locationWidget" class="card widget-main">
         <div class="widget-head">
           <div class="widget-title-group">
             <span id="locDot" class="status-dot dot-emerald"></span>
-            <h2 id="locWidgetTitle">Letzter Punkt</h2>
-            <span id="locNoTrailTag" class="tag tag-muted">Kein Verlauf</span>
+            <h2 id="locWidgetTitle">Letzte Meldungen</h2>
+            <span id="locStatusTag" class="tag tag-muted hidden"></span>
           </div>
           <span id="locMeta" class="meta-chip"></span>
         </div>
 
-        <div id="locSurface" class="widget-surface"></div>
+        <!-- Echte Karten-Vorschau (NUR sichtbar, wenn tatsächlich ein Standort gespeichert ist – 1 Tipp öffnet Google Maps!) -->
+        <div id="mapPreviewWrap" class="map-preview-wrap hidden">
+          <div class="map-frame-box">
+            <iframe id="mapIframe" class="map-iframe" title="Standort-Vorschau" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <a id="mapGoogleOverlay" class="map-overlay-link" href="#" target="_blank" rel="noreferrer" aria-label="Standort in Google Maps öffnen">
+              <span id="mapGooglePill" class="map-cta-pill">📍 In Google Maps öffnen ↗</span>
+            </a>
+          </div>
+          <div class="map-alt-row">
+            <span id="mapPrivacyInline" class="map-privacy-inline">Einziger Punkt · kein Verlauf</span>
+            <span class="map-alt-links">
+              <a id="mapOsmLink" href="#" target="_blank" rel="noreferrer">OSM ↗</a> ·
+              <a id="mapAppleLink" href="#" target="_blank" rel="noreferrer">Apple ↗</a>
+            </span>
+          </div>
+        </div>
 
         <ul id="eventsList" class="events hidden"></ul>
+        <p id="eventsEmpty" class="muted hidden" style="font-size:0.86rem;"></p>
       </article>
 
-      <!-- Widget 3 (~20 %, kompakt): Verbunden & Push -->
+      <!-- Widget 3 (kompakt): Verbunden & Push -->
       <article id="connectedWidget" class="card widget-compact">
         <div class="widget-head">
           <div class="widget-title-group">
@@ -112,7 +128,7 @@
       </article>
     </section>
 
-    <!-- Erst-Kopplungs-Karte (nur sichtbar, wenn noch kein Handy gekoppelt ist) -->
+    <!-- Erst-Kopplungs-Karte (bewusst OHNE Telefonnummer – nur Code + optional lokaler Name!) -->
     <section id="pairCard" class="card hidden">
       <div class="widget-head">
         <div class="widget-title-group">
@@ -126,12 +142,8 @@
         <input id="codeInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
       </div>
       <div>
-        <label class="field-label" for="nameInput" id="nameLabel">Name (bleibt nur lokal auf deinem Gerät)</label>
+        <label class="field-label" for="nameInput" id="nameLabel">Name (optional, bleibt nur lokal auf deinem Gerät)</label>
         <input id="nameInput" type="text" maxlength="40" placeholder="z. B. Günter / Mama">
-      </div>
-      <div>
-        <label class="field-label" for="phoneInput" id="phoneLabel">Telefonnummer für Direkt-Anruf (optional, nur lokal)</label>
-        <input id="phoneInput" type="tel" maxlength="30" placeholder="+49 ...">
       </div>
       <button id="pairBtn" class="btn btn-gold" type="button">Jetzt verbinden</button>
     </section>
@@ -139,13 +151,13 @@
     <!-- Ruhige rechtliche Fußzeile -->
     <footer>
       <p id="honestFoot" class="muted foot-honest">
-        „Alles ist gut“ bzw. „Gut zurück“ bedeutet ausschließlich erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).
+        „Alles ist gut“ bzw. „Gut zurück“ bedeutet erkannte Rückkehr/Aktivität oder Bestätigung. Kein medizinischer Notruf (112).
       </p>
       <a href="/begleitfuchs/">Übersicht</a> · <a href="/begleitfuchs/datenschutz.html">Datenschutz</a> · <a href="/begleitfuchs/lizenzen.html">Lizenzen</a> · <a href="/impressum.html">Impressum</a> · <a href="mailto:gstruck@online.de">Kontakt</a>
     </footer>
   </main>
 
-  <!-- Einstellungs-Bottom-Sheet („⚙ Mehr“ – exakt wie in der Android-App!) -->
+  <!-- Einstellungs-Bottom-Sheet („⚙ Mehr“ – ohne Telefonnummer, 100 % datensparsam) -->
   <div id="manageBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet">
       <div class="sheet-head">
@@ -154,18 +166,14 @@
       </div>
 
       <div class="sheet-body">
-        <!-- Bereich A: Kontakt-Name & Telefonnummer (nur lokal) -->
+        <!-- Bereich A: Anzeigename (nur lokal) -->
         <div id="editContactSection" class="sheet-section hidden">
-          <h3 id="editContactTitle">Kontakt auf diesem Gerät</h3>
+          <h3 id="editContactTitle">Name auf diesem Gerät</h3>
           <div>
-            <label class="field-label" for="editNameInput" id="editNameLabel">Anzeigename (nur lokal)</label>
+            <label class="field-label" for="editNameInput" id="editNameLabel">Anzeigename (bleibt nur lokal)</label>
             <input id="editNameInput" type="text" maxlength="40" placeholder="z. B. Günter / Mama">
           </div>
-          <div>
-            <label class="field-label" for="editPhoneInput" id="editPhoneLabel">Telefonnummer für Direkt-Anruf (nur lokal)</label>
-            <input id="editPhoneInput" type="tel" maxlength="30" placeholder="+49 ...">
-          </div>
-          <button id="saveContactBtn" class="btn btn-emerald btn-sm" type="button">Änderungen speichern</button>
+          <button id="saveContactBtn" class="btn btn-emerald btn-sm" type="button">Namen speichern</button>
         </div>
 
         <!-- Bereich B: Weiteres Handy koppeln -->
@@ -174,7 +182,6 @@
           <p id="sheetPairHint" class="muted" style="font-size:0.84rem;">6-stelligen Code aus der BegleitFuchs-App eingeben:</p>
           <input id="sheetCodeInput" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
           <input id="sheetNameInput" type="text" maxlength="40" placeholder="Name (optional, lokal)">
-          <input id="sheetPhoneInput" type="tel" maxlength="30" placeholder="Telefonnummer (optional, lokal)">
           <button id="sheetPairBtn" class="btn btn-gold btn-sm" type="button">Jetzt verbinden</button>
         </div>
 
@@ -188,7 +195,7 @@
           </div>
         </div>
 
-        <!-- Bereich D: Verbindung lösen (sicher vor Fehltippen geschützt) -->
+        <!-- Bereich D: Verbindung lösen (sicher geschützt) -->
         <div id="unlinkSection" class="sheet-section sheet-danger hidden">
           <button id="sheetUnlinkBtn" class="btn btn-danger-outline btn-sm" type="button">Verbindung lösen</button>
         </div>

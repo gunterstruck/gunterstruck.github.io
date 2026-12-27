@@ -24,9 +24,9 @@ body {
   font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
   background: radial-gradient(circle at 20% 0%, #122a4d 0%, var(--bg) 60%);
   color: var(--ink);
-  line-height: 1.48;
+  line-height: 1.44;
   min-height: 100dvh;
-  padding: max(12px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+  padding: max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
 }
 
 .sr-only {
@@ -36,32 +36,31 @@ body {
 
 .app {
   max-width: 540px;
-  min-height: calc(100dvh - 34px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* Kompakte Kopfzeile (1:1 zur Android-App) */
+/* Schlanke Kopfzeile */
 .topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 10px 14px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 9px 13px;
 }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand img { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; }
-.brand h1 { margin: 0; font-size: 1.18rem; line-height: 1.12; font-weight: 800; }
-.brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--gold); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 1.12rem; line-height: 1.1; font-weight: 800; }
+.brand p { margin: 1px 0 0; font-size: 0.8rem; color: var(--gold); font-weight: 700; }
 
 .lang-btn {
   background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: var(--ink);
-  border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer; flex-shrink: 0;
+  border-radius: 999px; padding: 5px 11px; font: inherit; font-weight: 800; font-size: 0.78rem; cursor: pointer; flex-shrink: 0;
 }
 
-/* Basis-Karte */
+/* Basis-Karte (kompakt, damit alles auf eine S24-Seite passt) */
 .card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 16px 18px;
-  display: flex; flex-direction: column; gap: 11px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .card.alert-card {
   border: 2px solid var(--red);
@@ -71,7 +70,7 @@ body {
   border: 1.5px solid rgba(245, 185, 66, 0.72);
 }
 .card.ok-card {
-  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  border: 1.5px solid rgba(52, 211, 153, 0.52);
 }
 .card.push-card-warn {
   border: 2px solid var(--gold);
@@ -81,28 +80,22 @@ body {
   border: 2px solid var(--red);
   background: linear-gradient(180deg, rgba(239, 68, 68, 0.18), var(--card));
 }
-.card h2 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.2; }
-.muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.card h2 { margin: 0; font-size: 1.06rem; font-weight: 800; line-height: 1.2; }
+.muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
 
-/* 3-Widget-Cockpit (~40 % / ~40 % / ~20 % wie in BegleitFuchs Android 0.7.0) */
+/* 3-Widget-Cockpit */
 .cockpit {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
-.widget-tall {
-  flex: 2 1 auto;
-  min-height: 192px;
-  justify-content: space-between;
+.widget-main {
+  gap: 10px;
 }
 .widget-compact {
-  flex: 0 0 auto;
-  min-height: 94px;
-  padding: 14px 16px;
-  border-radius: 22px;
-  justify-content: center;
-  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 20px;
+  gap: 9px;
 }
 
 .widget-head {
@@ -114,12 +107,12 @@ body {
 .widget-title-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
   flex-wrap: wrap;
 }
 .status-dot {
-  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
 }
 .dot-emerald { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.55); }
 .dot-gold { background: var(--gold); box-shadow: 0 0 8px rgba(245, 185, 66, 0.5); }
@@ -127,8 +120,8 @@ body {
 .dot-muted { background: var(--muted); opacity: 0.65; }
 
 .tag {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
 }
 .tag-emerald { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.42); }
 .tag-gold { background: rgba(245, 185, 66, 0.16); color: var(--gold); border: 1px solid rgba(245, 185, 66, 0.45); }
@@ -136,37 +129,37 @@ body {
 .tag-muted { background: rgba(158, 181, 211, 0.12); color: var(--muted); border: 1px solid rgba(158, 181, 211, 0.28); }
 
 .meta-chip {
-  font-size: 0.76rem; color: var(--muted); font-weight: 700; white-space: nowrap; flex-shrink: 0;
+  font-size: 0.75rem; color: var(--muted); font-weight: 700; white-space: nowrap; flex-shrink: 0;
 }
 
 .pill-action {
   background: var(--surface); border: 1px solid var(--border); color: var(--gold);
-  border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 800; font-size: 0.8rem;
+  border-radius: 999px; padding: 5px 11px; font: inherit; font-weight: 800; font-size: 0.78rem;
   cursor: pointer; white-space: nowrap; flex-shrink: 0;
 }
 
-/* Ruhige Innen-Box im Widget (wie SteelSurface in Android) */
+/* Ruhige Innen-Box im Widget */
 .widget-surface {
   background: var(--surface);
   border: 1px solid rgba(148, 184, 230, 0.18);
-  border-radius: 18px;
-  padding: 13px 15px;
+  border-radius: 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 .surface-primary {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.28;
 }
 .surface-primary.is-emerald { color: var(--emerald); }
 .surface-primary.is-gold { color: var(--gold); }
 .surface-primary.is-red { color: #fecaca; }
 .surface-sub {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -175,20 +168,74 @@ body {
   flex-direction: column;
   gap: 8px;
 }
-.widget-actions.row-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+
+/* Echte klickbare Karten-Vorschau (nur wenn Standort vorliegt → 1 Tipp öffnet Google Maps!) */
+.map-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.map-frame-box {
+  position: relative;
+  width: 100%;
+  height: 168px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(52, 211, 153, 0.48);
+  background: var(--surface);
+}
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+.map-overlay-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 10px;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(8,18,32,0.0) 58%, rgba(8,18,32,0.52) 100%);
+}
+.map-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 800;
+  font-size: 0.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.map-alt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  padding: 0 2px;
+}
+.map-alt-links a {
+  color: var(--emerald);
+  text-decoration: none;
+  font-weight: 800;
 }
 
 /* Personen-Umschalter bei 2+ verbundenen Handys */
 .traveler-tabs {
-  display: flex; gap: 8px; flex-wrap: wrap;
+  display: flex; gap: 7px; flex-wrap: wrap;
 }
 .traveler-tab {
   background: var(--card); border: 1px solid var(--border); color: var(--muted);
-  border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 800; font-size: 0.84rem;
-  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 6px 13px; font: inherit; font-weight: 800; font-size: 0.82rem;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
 .traveler-tab.active {
   background: rgba(245, 185, 66, 0.16); border-color: var(--gold); color: var(--gold);
@@ -197,21 +244,13 @@ body {
   border-color: var(--red); color: #fecaca; background: var(--red-bg);
 }
 
-/* Karten-Links im Standort-Widget */
-.map-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
-.map-links a {
-  flex: 1; min-width: 108px; text-align: center; text-decoration: none; padding: 9px 10px;
-  border-radius: 999px; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.42);
-  color: var(--emerald); font-weight: 800; font-size: 0.82rem;
-}
-
 /* Kompakte letzte 3 Ereignisse */
 .events {
   list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px;
   font-size: 0.82rem; color: var(--muted);
 }
 .events li {
-  padding: 6px 10px; background: rgba(255, 255, 255, 0.035); border-radius: 10px;
+  padding: 6px 10px; background: rgba(255, 255, 255, 0.04); border-radius: 10px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
@@ -227,10 +266,10 @@ body {
   background: linear-gradient(180deg, rgba(153, 27, 27, 0.68), var(--card));
 }
 .banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.banner-meta { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+.banner-meta { font-size: 0.78rem; color: var(--gold); font-weight: 700; }
 .icon-close {
   background: rgba(255,255,255,0.09); border: 1px solid var(--border); color: var(--ink);
-  width: 32px; height: 32px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 800;
+  width: 30px; height: 30px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 800;
   display: inline-flex; align-items: center; justify-content: center;
 }
 @keyframes bannerIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
@@ -238,8 +277,8 @@ body {
 
 /* Pills, Inputs, Buttons */
 .pill {
-  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
-  font-weight: 800; font-size: 0.85rem; width: fit-content;
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  font-weight: 800; font-size: 0.84rem; width: fit-content;
 }
 .pill-ok, .pill-emerald { background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
 .pill-gold { background: rgba(245,185,66,0.16); color: var(--gold); border: 1px solid rgba(245,185,66,0.45); }
@@ -253,12 +292,12 @@ input {
 input.code-input { font-size: 1.5rem; text-align: center; letter-spacing: 0.25em; }
 
 .btn {
-  width: 100%; border: 0; border-radius: 999px; padding: 12px 16px; font: inherit; font-weight: 800;
-  font-size: 0.94rem; cursor: pointer; text-align: center; text-decoration: none;
+  width: 100%; border: 0; border-radius: 999px; padding: 11px 15px; font: inherit; font-weight: 800;
+  font-size: 0.92rem; cursor: pointer; text-align: center; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
 }
-.btn-sm { padding: 9px 12px; font-size: 0.84rem; }
-.btn-compact { width: auto; padding: 7px 14px; font-size: 0.84rem; }
+.btn-sm { padding: 8px 12px; font-size: 0.83rem; }
+.btn-compact { width: auto; padding: 6px 14px; font-size: 0.83rem; }
 .btn-gold { background: var(--gold); color: var(--gold-ink); }
 .btn-emerald { background: var(--emerald); color: var(--gold-ink); }
 .btn-red { background: #dc2626; color: #ffffff; }
@@ -267,19 +306,19 @@ input.code-input { font-size: 1.5rem; text-align: center; letter-spacing: 0.25em
 
 .compact-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-.icon-close:focus-visible, .btn:focus-visible, .lang-btn:focus-visible, .pill-action:focus-visible, .traveler-tab:focus-visible {
+.icon-close:focus-visible, .btn:focus-visible, .lang-btn:focus-visible, .pill-action:focus-visible, .traveler-tab:focus-visible, .map-overlay-link:focus-visible {
   outline: 2px solid var(--gold); outline-offset: 2px;
 }
 
 /* Toast */
 .toast {
   background: #103229; border: 1px solid var(--emerald); color: #d1fae5; border-radius: 14px;
-  padding: 9px 14px; font-weight: 700; font-size: 0.86rem; display: none;
+  padding: 8px 13px; font-weight: 700; font-size: 0.84rem; display: none;
 }
 .toast.show { display: block; }
 .toast.err { background: #3b1219; border-color: var(--red); color: #fecaca; }
 
-/* Bottom-Sheet Modal („⚙ Mehr“ – exakt wie ModalBottomSheet in Android) */
+/* Bottom-Sheet Modal („⚙ Mehr“) */
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 60;
   background: rgba(4, 10, 20, 0.72);
@@ -307,20 +346,20 @@ input.code-input { font-size: 1.5rem; text-align: center; letter-spacing: 0.25em
 .sheet-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-.sheet-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
-.sheet-body { display: flex; flex-direction: column; gap: 14px; }
+.sheet-head h2 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+.sheet-body { display: flex; flex-direction: column; gap: 12px; }
 .sheet-section {
   background: var(--surface); border: 1px solid rgba(148, 184, 230, 0.16);
   border-radius: 18px; padding: 14px;
   display: flex; flex-direction: column; gap: 10px;
 }
-.sheet-section h3 { margin: 0; font-size: 0.94rem; font-weight: 800; color: var(--gold); }
+.sheet-section h3 { margin: 0; font-size: 0.92rem; font-weight: 800; color: var(--gold); }
 .sheet-danger { background: transparent; border: 0; padding: 0; }
 
 .hidden { display: none !important; }
 
 footer {
-  text-align: center; font-size: 0.78rem; color: var(--muted); padding-top: 2px;
+  text-align: center; font-size: 0.76rem; color: var(--muted); padding-top: 0;
 }
-.foot-honest { font-size: 0.72rem; margin: 0 0 6px; opacity: 0.85; }
+.foot-honest { font-size: 0.7rem; margin: 0 0 4px; opacity: 0.82; }
 footer a { color: var(--gold); text-decoration: none; }
