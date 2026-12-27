@@ -8,8 +8,8 @@
   "scope": "/wegfuchs/app/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#081220",
-  "theme_color": "#0f1d32",
+  "background_color": "#f8f7ff",
+  "theme_color": "#f8f7ff",
   "icons": [
     {
       "src": "/wegfuchs/app/icon-192.png",

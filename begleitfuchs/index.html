@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BegleitFuchs – Frei unterwegs. Gut verbunden.</title>
-  <meta name="description" content="BegleitFuchs (BuddyFuchs): Frei unterwegs beim E-Bike, Joggen, Wandern oder im Alltag – Bewegungswächter ohne Zeitdruck, Kaffee-Pause und nur ein letzter Punkt ohne Verlauf.">
+  <meta name="description" content="BegleitFuchs (BuddyFuchs): Frei unterwegs beim E-Bike, Joggen, Wandern oder im Alltag – dein stiller Begleiter ohne Zeitdruck, mit Kaffee-Pause und nur einem letzten Punkt auf OpenStreetMap.">
   <link rel="icon" href="/assets/begleitfuchs.svg" type="image/svg+xml">
   <style>
     @font-face { font-family: "Nunito"; font-weight: 400; src: url("/assets/fonts/nunito_regular.ttf") format("truetype"); font-display: swap; }
@@ -12,43 +12,72 @@
     @font-face { font-family: "Nunito"; font-weight: 700; src: url("/assets/fonts/nunito_bold.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "Nunito"; font-weight: 800; src: url("/assets/fonts/nunito_extrabold.ttf") format("truetype"); font-display: swap; }
     :root {
-      --bg: #081220; --surface: #0f1d32; --card: #132540; --border: rgba(148,184,230,0.22);
-      --ink: #eef5ff; --muted: #9eb5d3; --gold: #f5b942; --gold-ink: #111c2d;
-      --emerald: #34d399; --sand: #f6f2e8; --sand-ink: #132540;
+      color-scheme: light;
+      --bg: #f8f7ff; --surface: #f2f0fd; --card: #ffffff; --border: #ddd7f5;
+      --ink: #1e2448; --muted: #566085; --gold: #c95d0a; --gold-ink: #ffffff;
+      --emerald: #0f766e; --emerald-soft: #e6faf6; --violet: #635bff; --sand: #fffdf8;
+      --shadow-card: 0 12px 32px rgba(99, 91, 255, 0.09), 0 2px 8px rgba(30, 36, 72, 0.05);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(229, 219, 255, 0.78) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(255, 228, 196, 0.78) 0%, transparent 44%),
+        radial-gradient(circle at 16% 58%, rgba(200, 247, 234, 0.6) 0%, transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(214, 236, 255, 0.72) 0%, transparent 48%),
+        linear-gradient(180deg, #faf8ff 0%, #f6f9ff 50%, #fffbf4 100%);
+      color: var(--ink);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle 6px at 7% 14%, rgba(251, 113, 133, 0.52) 0 5px, transparent 6px),
+        radial-gradient(circle 5px at 92% 11%, rgba(245, 158, 11, 0.56) 0 4px, transparent 5px),
+        radial-gradient(circle 5px at 84% 28%, rgba(56, 189, 248, 0.52) 0 4px, transparent 5px),
+        radial-gradient(circle 6px at 9% 46%, rgba(16, 185, 129, 0.48) 0 5px, transparent 6px),
+        radial-gradient(circle 5px at 94% 62%, rgba(139, 92, 246, 0.45) 0 4px, transparent 5px);
+    }
     a { color: inherit; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+    .wrap { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 0 22px; }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
-    .brand img { width: 40px; height: 40px; border-radius: 11px; }
-    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; color: var(--muted); }
-    .nav-links a { text-decoration: none; padding: 6px 12px; border-radius: 999px; }
-    .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.08); color: var(--ink); }
-    .hero { padding: 36px 0 64px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
-    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.08; font-weight: 800; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.25rem; color: var(--ink); }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a { text-decoration: none; padding: 6px 13px; border-radius: 999px; }
+    .nav-links a:hover, .nav-links a.active { background: rgba(255, 255, 255, 0.85); color: var(--ink); box-shadow: 0 2px 8px rgba(99, 91, 255, 0.1); }
+    .hero { padding: 34px 0 60px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--emerald); margin-bottom: 12px; }
+    h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.08; font-weight: 800; color: var(--violet); }
     h1 span { color: var(--gold); display: block; }
     .lead { margin: 0 0 28px; color: var(--muted); font-size: 1.08rem; max-width: 58ch; }
     .lead strong { color: var(--ink); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; text-decoration: none; border: 1.5px solid transparent; transition: transform 0.15s ease; }
     .btn:hover { transform: translateY(-1px); }
-    .btn-gold { background: var(--gold); color: var(--gold-ink); }
-    .btn-emerald { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.45); color: var(--emerald); }
-    .btn-ghost { background: rgba(255,255,255,0.05); border-color: var(--border); color: var(--ink); }
+    .btn-gold { background: var(--gold); color: var(--gold-ink); box-shadow: 0 10px 24px rgba(201, 93, 10, 0.24); }
+    .btn-emerald { background: var(--emerald-soft); border-color: rgba(15, 118, 110, 0.35); color: var(--emerald); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.86); border-color: var(--border); color: var(--ink); }
     .hero-emblem { display: flex; justify-content: center; }
-    .hero-emblem img { width: min(240px, 60vw); height: auto; border-radius: 52px; box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 60px rgba(13,148,136,0.28); }
-    .light-band { background: var(--sand); color: var(--sand-ink); padding: 60px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
-    .card { background: #ffffff; border: 1px solid #e2dac9; border-radius: 24px; padding: 26px; }
-    .card h3 { margin: 0 0 8px; font-size: 1.2rem; }
-    .card p { margin: 0; color: #40536d; font-size: 0.97rem; }
-    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #e8f1fb; color: #163761; margin-bottom: 10px; }
-    .honest { margin-top: 28px; background: #eef4fb; border-left: 4px solid #1b3a63; border-radius: 16px; padding: 18px 22px; color: #243b57; font-size: 0.94rem; }
-    footer { padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--gold); text-decoration: none; }
+    .hero-emblem img { width: min(230px, 58vw); height: auto; border-radius: 52px; box-shadow: 0 22px 54px rgba(99, 91, 255, 0.2), 0 8px 24px rgba(15, 118, 110, 0.22); }
+    .light-band { background: rgba(255, 255, 255, 0.72); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; position: relative; z-index: 1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 26px; box-shadow: var(--shadow-card); }
+    .card h3 { margin: 0 0 8px; font-size: 1.18rem; color: var(--ink); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--surface); color: var(--violet); margin-bottom: 10px; }
+    .honest { margin-top: 28px; background: var(--emerald-soft); border-left: 4px solid var(--emerald); border-radius: 16px; padding: 18px 22px; color: var(--ink); font-size: 0.94rem; }
+    footer { position: relative; z-index: 1; padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--emerald); text-decoration: none; font-weight: 700; }
     @media (max-width: 780px) { .hero { grid-template-columns: 1fr; text-align: left; } .hero-emblem { order: -1; justify-content: flex-start; } }
   </style>
 </head>
@@ -68,11 +97,11 @@
 
     <section class="hero">
       <div>
-        <span class="eyebrow">Volle Privatsphäre · Bewegungswächter · EU-Hosting · Kostenlos</span>
+        <span class="eyebrow">Volle Privatsphäre · Dein stiller Begleiter · EU-Hosting · Kostenlos</span>
         <h1>Frei unterwegs.<span>Gut verbunden.</span></h1>
         <p class="lead">
           <strong>Du genießt deine Tour ganz ohne festen Zeitdruck – und schenkst deinen Liebsten ein ruhiges Gefühl.</strong>
-          Solange du dich bewegst, weiß BegleitFuchs lokal, dass alles gut ist. Erst wenn dein Handy draußen lange völlig still bleibt, meldet es sich freundlich bei dir – und danach bei deinen Liebsten mit deinem einzigen letzten Punkt.
+          Solange du dich bewegst, weiß BegleitFuchs lokal, dass alles gut ist. Erst wenn dein Handy draußen lange völlig still bleibt, meldet es sich freundlich bei dir – und danach bei deinen Liebsten mit deinem einzigen letzten Punkt auf OpenStreetMap.
         </p>
         <div class="actions">
           <a class="btn btn-gold" href="/begleitfuchs/app/">iPhone / PC Web-App öffnen (Vertrauensperson)</a>
@@ -89,23 +118,23 @@
 
   <section class="light-band">
     <div class="wrap">
-      <span class="eyebrow" style="color:#b45309;">Bewegung statt Zeitdruck · Ein klares Versprechen</span>
-      <h2 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);">Dein stiller Begleiter – nur dein letzter Punkt zählt</h2>
+      <span class="eyebrow" style="color:var(--gold);">Bewegung statt Zeitdruck · Ein klares Versprechen</span>
+      <h2 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--ink);">Dein stiller Begleiter – nur dein letzter Punkt zählt</h2>
       <div class="grid">
         <article class="card">
-          <span class="pill">Bewegungswächter</span>
+          <span class="pill">Dein Begleiter</span>
           <h3>Ohne starren Timer unterwegs</h3>
-          <p>Beim E-Bike, Joggen, Wandern oder Spaziergang wählst du einfach die Ruhezeit (z. B. <strong>2 Min. beim Radfahren</strong>). Solange du dich bewegst, läuft alles still mit – kein ständiges Abhaken unterwegs.</p>
+          <p>Beim E-Bike, Joggen, Wandern oder Spaziergang wählst du einfach die Ruhezeit (z.&nbsp;B. <strong>2 Min. beim Radfahren</strong>). Solange du dich bewegst, läuft dein Begleiter still mit – kein ständiges Abhaken unterwegs.</p>
         </article>
         <article class="card">
           <span class="pill">☕ Kaffee-Pause</span>
           <h3>Pause mit einem Tipp</h3>
-          <p>Tasse Kaffee bei Freunden oder Pause im Biergarten? Mit einem Tipp pausiert der Bewegungswächter für <strong>15, 30 oder 60 Minuten</strong> – und macht danach automatisch weiter.</p>
+          <p>Tasse Kaffee bei Freunden oder Pause im Biergarten? Mit einem Tipp pausiert der Begleiter für <strong>15, 30 oder 60 Minuten</strong> – und macht danach automatisch weiter.</p>
         </article>
         <article class="card">
           <span class="pill">Heimzone-Automatik</span>
           <h3>Einmal einstellen &amp; Ruhe</h3>
-          <p>Markiere einmal deinen Heimbereich (150–500 m). Verlässt du ihn, startet draußen automatisch der Bewegungswächter – zurück zuhause schaltet GPS sofort ab und der letzte Punkt wird gelöscht.</p>
+          <p>Markiere einmal deinen Heimbereich (150–500 m). Verlässt du ihn, startet draußen automatisch der Begleiter – zurück zuhause schaltet GPS sofort ab und der letzte Punkt wird gelöscht.</p>
         </article>
         <article class="card">
           <span class="pill">Volle Privatsphäre</span>
