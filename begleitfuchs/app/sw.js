@@ -1,4 +1,4 @@
-const CACHE_NAME = "begleitfuchs-pwa-v3";
+const CACHE_NAME = "begleitfuchs-pwa-v4";
 const APP_SHELL = [
   "/begleitfuchs/app/",
   "/begleitfuchs/app/index.html",
@@ -44,10 +44,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate (spec-konform): sofortiger, ruhiger App-Start + stilles Cache-Update im Hintergrund
+  // Einladungs-Links (?code=...) sofort aus App-Shell-Cache bedienen, ohne den Cache mit Einmal-URLs zu füllen
+  const cacheKey = url.search ? url.pathname : req;
   const networkPromise = fetch(req)
     .then(async (resp) => {
-      if (resp && resp.ok) {
+      if (resp && resp.ok && !url.search) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(req, resp.clone());
       }
@@ -58,7 +59,7 @@ self.addEventListener("fetch", (event) => {
   event.waitUntil(networkPromise);
   event.respondWith(
     caches
-      .match(req)
+      .match(cacheKey)
       .then((cached) => cached || networkPromise.then((fresh) => fresh || caches.match("/begleitfuchs/app/index.html"))),
   );
 });

@@ -92,9 +92,13 @@
         battery_low: "🔋 Akku niedrig (< 15 %) – Punkt gesichert",
         battery_ok: "🔋 Akku lädt wieder",
       },
-      msgPaired: "Verbunden! Eure Verbindung steht.",
+      msgPaired: "✓ Verbunden! Eure Verbindung steht.",
       msgBadCode: "Bitte gib einen gültigen 6-stelligen Code ein.",
       msgErr: "Verbindung fehlgeschlagen – Code prüfen oder kurz später nochmal versuchen.",
+      msgCodeExpired: "Dieser Code ist abgelaufen oder wurde bereits eingelöst – bitte kurz einen neuen Code erstellen.",
+      msgCannotPairSelf: "Dieses Gerät kann nicht mit sich selbst verbunden werden.",
+      autoPairTitle: "Verbinde automatisch…",
+      autoPairHint: "Einladungs-Code %s wird gerade geprüft und verknüpft.",
       msgAckOk: "Danke! Alle anderen wissen jetzt Bescheid.",
       msgPushOk: "✓ Push-Meldungen sind aktiviert und am Server registriert!",
       msgPushDenied: "Benachrichtigungen sind noch blockiert – bitte in den App-/Browser-Einstellungen zulassen.",
@@ -188,9 +192,13 @@
         battery_low: "🔋 Low battery (< 15%) – spot saved",
         battery_ok: "🔋 Battery charging again",
       },
-      msgPaired: "Connected! Your link is active.",
+      msgPaired: "✓ Connected! Your link is active.",
       msgBadCode: "Please enter a valid 6-digit code.",
       msgErr: "Could not connect – please check the code and try again.",
+      msgCodeExpired: "This pairing code expired or was already used – please create a fresh code.",
+      msgCannotPairSelf: "This device cannot pair with itself.",
+      autoPairTitle: "Connecting automatically…",
+      autoPairHint: "Verifying and linking invite code %s.",
       msgAckOk: "Thank you! Everyone else has been informed.",
       msgPushOk: "✓ Push notifications enabled and synced with server!",
       msgPushDenied: "Notifications are blocked – please allow them in your app/browser settings.",
@@ -935,6 +943,58 @@
     }
   }
 
+  function mapRedeemError(err) {
+    const s = t();
+    const msg = String(err?.message || "");
+    if (msg.includes("code_expired_or_unknown")) return s.msgCodeExpired;
+    if (msg.includes("cannot_pair_self")) return s.msgCannotPairSelf;
+    return s.msgErr;
+  }
+
+  function clearUrlCodeParam() {
+    try {
+      if (location.search.includes("code=")) {
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
+    } catch {}
+  }
+
+  async function redeemCodeAuto(urlCode) {
+    const s = t();
+    const spaced = `${urlCode.slice(0, 3)} ${urlCode.slice(3, 6)}`;
+    $("autoPairTitle").textContent = s.autoPairTitle;
+    $("autoPairHint").textContent = s.autoPairHint.replace("%s", spaced);
+    $("autoPairCard").classList.remove("hidden");
+
+    try {
+      await ensureRegistered();
+      const res = await api("/api/v1/pair/redeem", "POST", { code: urlCode });
+      if (!state.profiles[res.travelerDeviceId]) {
+        state.profiles[res.travelerDeviceId] = { name: "" };
+      }
+      state.selectedTravelerId = res.travelerDeviceId;
+      saveState(state);
+      clearUrlCodeParam();
+      $("autoPairCard").classList.add("hidden");
+      delete $("pairCard").dataset.urlCode;
+      $("pairCard").classList.remove("pair-priority");
+      $("pairCloseBtn").classList.add("hidden");
+      showToast(s.msgPaired);
+      lastCockpitSig = "";
+      await refreshStatus();
+      await selfHealPushIfPermitted();
+    } catch (err) {
+      clearUrlCodeParam();
+      $("autoPairCard").classList.add("hidden");
+      $("codeInput").value = urlCode;
+      $("pairCard").dataset.urlCode = "1";
+      $("pairCard").classList.add("pair-priority");
+      $("pairCard").classList.remove("hidden");
+      if (currentTravelers.length > 0) $("pairCloseBtn").classList.remove("hidden");
+      showToast(mapRedeemError(err), true);
+    }
+  }
+
   async function redeemCodeFromInputs(codeEl, nameEl, closeSheetAfter = false) {
     const s = t();
     const code = codeEl.value.replace(/\D/g, "");
@@ -951,7 +1011,10 @@
       saveState(state);
       codeEl.value = "";
       nameEl.value = "";
+      clearUrlCodeParam();
       delete $("pairCard").dataset.urlCode;
+      $("pairCard").classList.remove("pair-priority");
+      $("pairCloseBtn").classList.add("hidden");
       if (closeSheetAfter) closeManageSheet();
       showToast(s.msgPaired);
 
@@ -960,19 +1023,14 @@
       }
       lastCockpitSig = "";
       await refreshStatus();
-    } catch {
-      showToast(s.msgErr, true);
+    } catch (err) {
+      showToast(mapRedeemError(err), true);
     }
   }
 
   async function init() {
     const params = new URLSearchParams(location.search);
     const urlCode = (params.get("code") || "").replace(/\D/g, "");
-    if (urlCode.length === 6) {
-      $("codeInput").value = urlCode;
-      $("pairCard").dataset.urlCode = "1";
-      $("pairCard").classList.remove("hidden");
-    }
 
     applyTexts();
     renderCockpit({ isCacheHydration: true });
@@ -997,6 +1055,12 @@
     }
 
     $("bannerCloseBtn").addEventListener("click", () => $("incomingBanner").classList.add("hidden"));
+    $("pairCloseBtn").addEventListener("click", () => {
+      delete $("pairCard").dataset.urlCode;
+      $("pairCard").classList.remove("pair-priority");
+      $("pairCloseBtn").classList.add("hidden");
+      if (currentTravelers.length > 0) $("pairCard").classList.add("hidden");
+    });
     $("langToggle").addEventListener("click", () => {
       state.locale = state.locale === "en" ? "de" : "en";
       saveState(state);
@@ -1060,7 +1124,12 @@
       }
     });
 
-    await refreshStatus();
+    // Einladungs-Link (?code=123456) sofort automatisch einlösen!
+    if (urlCode.length === 6) {
+      await redeemCodeAuto(urlCode);
+    } else {
+      await refreshStatus();
+    }
     setInterval(refreshStatus, 15000);
   }
 
