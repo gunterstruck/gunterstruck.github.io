@@ -2423,10 +2423,10 @@ html[data-motion="force"] .timeline::after {
 
 .stage-zoom {
   position: absolute;
-  inset-inline-end: 8px;
+  inset-inline-start: 8px;
   inset-block-start: 8px;
-  inline-size: 28px;
-  block-size: 28px;
+  inline-size: 26px;
+  block-size: 26px;
   border-radius: 50%;
   display: grid;
   place-items: center;
