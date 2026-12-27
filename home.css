@@ -1741,7 +1741,7 @@ h3 {
 .device-stage img {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 1280 / 736;
+  aspect-ratio: 1688 / 964;
   object-fit: cover;
   display: block;
 }
@@ -1751,7 +1751,7 @@ h3 {
   position: relative;
   display: block;
   inline-size: 100%;
-  aspect-ratio: 1280 / 736;
+  aspect-ratio: 1688 / 964;
   overflow: hidden;
   background: #0b0a18;
 }
@@ -1763,9 +1763,9 @@ h3 {
   block-size: 100%;
   aspect-ratio: auto;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 50%;
   opacity: 0;
-  transition: opacity 1.85s ease-in-out;
+  transition: opacity 2.6s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: opacity;
 }
 
@@ -1822,10 +1822,8 @@ h3 {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tf-stage-stack .tf-slide {
-    transition-duration: 0.35s;
-  }
+html[data-motion="paused"] .tf-stage-stack .tf-slide {
+  transition-duration: 0.25s;
 }
 
 .device-caption {

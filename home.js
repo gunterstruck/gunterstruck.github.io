@@ -589,7 +589,7 @@
 
     const TF_META = {
       dark: {
-        src: '/assets/tourfuchs-spot.jpg',
+        src: '/assets/tourfuchs-spot.jpg?v=20261227i',
         title: 'TourFuchs – Die Lichterkarte (Dunkelmodus)',
         alt: 'TourFuchs Lichterkarte im Dunkelmodus mit realistischer Verteilung der Kunden-Lichtpunkte über Deutschland',
         caption: 'Echte TourFuchs-Ansicht im Dunkelmodus mit realistischer Ballungsraum-Verteilung (Demo-Daten). 100 % lokal im Browser.',
@@ -597,7 +597,7 @@
         barSuffix: ' · Dunkelmodus',
       },
       light: {
-        src: '/assets/tourfuchs-light.jpg',
+        src: '/assets/tourfuchs-light.jpg?v=20261227i',
         title: 'TourFuchs – Vertriebsgebiete im hellen Modus',
         alt: 'TourFuchs im hellen Modus mit farbigen Vertriebsgebieten Nord, Ost und Süd',
         caption: 'Dieselbe Karte im hellen Tageslicht-Modus mit klar abgegrenzten Vertriebsgebieten (Nord · Ost · Süd).',
@@ -615,7 +615,7 @@
     };
 
     let activeView = root.dataset.theme === 'pastel' ? 'light' : 'dark';
-    let userPinned = false;
+    let pinnedToBezirke = false;
     let tfVisible = true;
     let tfTimer = null;
 
@@ -654,11 +654,11 @@
 
     const startTfCycle = () => {
       stopTfCycle();
-      if (userPinned || !tfVisible || root.dataset.motion === 'paused') return;
+      if (pinnedToBezirke || !tfVisible || root.dataset.motion === 'paused') return;
       tfTimer = setInterval(() => {
-        if (userPinned || !tfVisible || root.dataset.motion === 'paused') return;
+        if (pinnedToBezirke || !tfVisible || root.dataset.motion === 'paused') return;
         showTfView(activeView === 'dark' ? 'light' : 'dark');
-      }, 6500);
+      }, 8000);
     };
 
     showTfView(activeView);
@@ -666,16 +666,23 @@
 
     tfBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        userPinned = true;
-        stopTfCycle();
-        showTfView(btn.dataset.tfBtn);
+        const target = btn.dataset.tfBtn;
+        if (target === 'bezirke') {
+          pinnedToBezirke = true;
+          stopTfCycle();
+          showTfView('bezirke');
+        } else {
+          pinnedToBezirke = false;
+          showTfView(target);
+          startTfCycle();
+        }
       });
     });
 
     // Wenn der Besucher das Seiten-Theme wechselt (Pastell-Tag ↔ Sternennacht), folgt TourFuchs harmonisch
     themeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (!userPinned) {
+        if (!pinnedToBezirke) {
           showTfView(root.dataset.theme === 'pastel' ? 'light' : 'dark');
           startTfCycle();
         }
