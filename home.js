@@ -417,4 +417,87 @@
       io.observe(tideVideo);
     }
   }
+
+  // TürchenKalender 365 Zwillings-Bühne: echte Jahreszeiten-Bilder + lokale Partikel
+  const kalenderStage = document.querySelector('[data-kalender-stage]');
+  if (kalenderStage) {
+    const kImg = kalenderStage.querySelector('[data-kalender-img]');
+    const kFx = kalenderStage.querySelector('[data-kalender-fx]');
+    const kLabel = kalenderStage.querySelector('[data-kalender-label]');
+    const kBtns = Array.from(kalenderStage.querySelectorAll('[data-kseason]'));
+
+    const K_META = {
+      winter: { img: '/assets/kalender-winter.jpg', label: 'TürchenKalender · Winter' },
+      spring: { img: '/assets/kalender-spring.jpg', label: 'TürchenKalender · Frühling' },
+      summer: { img: '/assets/kalender-summer.jpg', label: 'TürchenKalender · Sommer' },
+      autumn: { img: '/assets/kalender-autumn.jpg', label: 'TürchenKalender · Herbst' },
+    };
+
+    const BALLOON_COLORS = ['#fb7185', '#fbbf24', '#38bdf8', '#a78bfa', '#34d399'];
+    const FLOWER_COLORS = ['#f472b6', '#fb7185', '#fbbf24', '#c084fc', '#60a5fa'];
+    const LEAF_COLORS = ['#f97316', '#ef4444', '#f59e0b', '#eab308'];
+
+    const balloonSvg = (color) =>
+      `<svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true"><ellipse cx="12" cy="11" rx="8.5" ry="10" fill="${color}"/><ellipse cx="9" cy="8" rx="2.3" ry="3.8" fill="#ffffff" opacity="0.45"/><path d="M12 21 L10.5 23 L13.5 23 Z" fill="${color}"/><path d="M12 23 Q10 27 13 31" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.75"/></svg>`;
+
+    const flowerSvg = (color) =>
+      `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="${color}"><circle cx="12" cy="6" r="4.2"/><circle cx="18" cy="12" r="4.2"/><circle cx="12" cy="18" r="4.2"/><circle cx="6" cy="12" r="4.2"/></g><circle cx="12" cy="12" r="3.4" fill="#fde047"/></svg>`;
+
+    const leafSvg = (color) =>
+      `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 4 C13 3.5 7 7 5 13 C4.3 15 4.2 17 4.5 19 C6.5 19.3 8.5 19.1 10.5 18.4 C16.5 16.2 19.5 10 20 4 Z" fill="${color}"/><path d="M4.5 19 L14.5 9.5" stroke="#fff7ed" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/></svg>`;
+
+    const snowSvg =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="2.2" fill="#ffffff" stroke="none"/></svg>';
+
+    const renderKalenderSeason = (seasonId) => {
+      const id = K_META[seasonId] ? seasonId : 'winter';
+      kalenderStage.dataset.season = id;
+      if (kImg) kImg.src = K_META[id].img;
+      if (kLabel) kLabel.textContent = K_META[id].label;
+      kBtns.forEach((b) => {
+        const active = b.dataset.kseason === id;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (!kFx) return;
+      kFx.replaceChildren();
+      const count = 9;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const item = document.createElement('span');
+        item.className = `kfx-item kfx-item--${id}`;
+        const lane = ((i + 0.5) / count) * 86 + 7;
+        item.style.left = `${lane.toFixed(1)}%`;
+        const dur = (5.6 + ((i * 1.37) % 3.6)).toFixed(1);
+        const delay = (-((i * 1.13) % 6.5)).toFixed(1);
+        const drift = (((i % 2 === 0 ? 1 : -1) * (12 + (i * 5) % 18))).toFixed(0);
+        item.style.setProperty('--dur', `${dur}s`);
+        item.style.setProperty('--delay', `${delay}s`);
+        item.style.setProperty('--drift', `${drift}px`);
+        if (id === 'winter') item.innerHTML = snowSvg;
+        else if (id === 'summer') item.innerHTML = balloonSvg(BALLOON_COLORS[i % BALLOON_COLORS.length]);
+        else if (id === 'spring') item.innerHTML = flowerSvg(FLOWER_COLORS[i % FLOWER_COLORS.length]);
+        else item.innerHTML = leafSvg(LEAF_COLORS[i % LEAF_COLORS.length]);
+        frag.appendChild(item);
+      }
+      kFx.appendChild(frag);
+    };
+
+    renderKalenderSeason(currentSeason);
+
+    kBtns.forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        renderKalenderSeason(btn.dataset.kseason);
+      });
+    });
+
+    // Auch mit dem globalen Jahreszeiten-Umschalter unten synchron bleiben
+    if (seasonBtn) {
+      seasonBtn.addEventListener('click', () => {
+        renderKalenderSeason(currentSeason);
+      });
+    }
+  }
 })();

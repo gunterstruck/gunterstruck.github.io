@@ -2362,6 +2362,296 @@ html[data-motion="force"] .timeline::after {
   }
 }
 
+/* Zwillings-Bühne: TürchenKalender 365 (4 Jahreszeiten) + SeniorSafe Cartoon */
+.roots-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-block: 0.25rem 0.45rem;
+}
+
+@media (max-width: 430px) {
+  .roots-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kalender-stage,
+.cartoon-stage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgb(139 92 246 / 26%);
+  background: #142238;
+  box-shadow: 0 10px 26px rgb(15 23 42 / 14%);
+}
+
+.kalender-stage-link {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.kalender-stage-img,
+.cartoon-stage-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.kalender-stage:hover .kalender-stage-img,
+.cartoon-stage:hover .cartoon-stage-img {
+  transform: scale(1.03);
+}
+
+.cartoon-stage {
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  border-color: rgb(13 148 136 / 30%);
+}
+
+.cartoon-stage:focus-visible,
+.kalender-stage-link:focus-visible,
+.kalender-season-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.stage-zoom {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-start: 8px;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(11 24 38 / 72%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgb(255 255 255 / 22%);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.stage-pill {
+  position: absolute;
+  inset-inline-start: 8px;
+  inset-block-end: 8px;
+  max-inline-size: calc(100% - 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(11 24 38 / 78%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 18%);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-pill-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-pill-dot--gold {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgb(251 191 36 / 85%);
+}
+
+.stage-pill-dot--teal {
+  background: #2dd4bf;
+  box-shadow: 0 0 8px rgb(45 212 191 / 85%);
+}
+
+/* Jahreszeiten-Umschalter direkt auf der Kalender-Vorschau */
+.kalender-seasons {
+  position: absolute;
+  inset-inline-end: 7px;
+  inset-block-start: 7px;
+  z-index: 3;
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(11 24 38 / 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 20%);
+}
+
+.kalender-season-btn {
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.74rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.76;
+  transition: transform 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+}
+
+.kalender-season-btn:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.kalender-season-btn.is-active {
+  opacity: 1;
+  background: rgb(255 255 255 / 26%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 38%);
+}
+
+/* Animierte Jahreszeiten-Partikel direkt über dem Kalender */
+.kalender-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kfx-item {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 4px rgb(15 23 42 / 28%));
+}
+
+.kfx-item--winter {
+  inset-block-start: -14%;
+  color: #ffffff;
+  animation: kfx-snow var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+.kfx-item--autumn {
+  inset-block-start: -14%;
+  animation: kfx-leaf var(--dur, 7.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.kfx-item--summer {
+  inset-block-end: -18%;
+  animation: kfx-balloon var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.kfx-item--spring {
+  inset-block-end: 6%;
+  animation: kfx-flower var(--dur, 6.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes kfx-snow {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift, 18px), 290px, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kfx-leaf {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(var(--drift, 26px), 145px, 0) rotate(185deg);
+  }
+  88% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 26px) * -0.5), 290px, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kfx-balloon {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(var(--drift, 16px), -145px, 0) rotate(6deg);
+  }
+  88% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 16px) * -0.4), -300px, 0) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kfx-flower {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.25) rotate(-14deg);
+    opacity: 0;
+  }
+  22% {
+    transform: translate3d(0, 0, 0) scale(1.06) rotate(4deg);
+    opacity: 0.98;
+  }
+  60% {
+    transform: translate3d(var(--drift, 10px), -34px, 0) scale(1) rotate(-4deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 10px) * 1.4), -82px, 0) scale(0.75) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+html[data-motion="paused"] .kfx-item {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="force"]) .kfx-item {
+    display: none;
+  }
+  .kalender-stage-img,
+  .cartoon-stage-img {
+    transition: none;
+  }
+}
+
 /* KI-Werkstatt Atmospheric Antenna Banner */
 .ki-banner {
   position: relative;

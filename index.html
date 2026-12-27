@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#f8f7ff">
   <script src="/theme-boot.js"></script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/home.css">
-  <script src="/home.js" defer></script>
+  <link rel="stylesheet" href="/home.css?v=20261227b">
+  <script src="/home.js?v=20261227b" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -540,16 +540,60 @@
               <em>SeniorSafe / CareSMS</em> war meine allererste KI-App und der Vorläufer von
               SeniorFuchs.
             </p>
-            <div class="mini-banner">
-              <a href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener" aria-label="TürchenKalender 365 bei Google Play öffnen">
+            <div class="roots-showcase">
+              <div class="kalender-stage" data-kalender-stage data-season="winter">
+                <a
+                  class="kalender-stage-link"
+                  href="https://gunterstruck.github.io/Kalender/"
+                  rel="noreferrer noopener"
+                  aria-label="TürchenKalender 365 Web-App öffnen"
+                >
+                  <img
+                    class="kalender-stage-img"
+                    data-kalender-img
+                    src="/assets/kalender-winter.jpg"
+                    alt="TürchenKalender 365 – Monatskalender mit goldenen Türchen und Jahreszeiten-Hintergrund"
+                    width="840"
+                    height="840"
+                    loading="lazy"
+                  >
+                </a>
+                <div class="kalender-fx" data-kalender-fx aria-hidden="true"></div>
+                <div class="kalender-seasons" role="group" aria-label="Jahreszeit im TürchenKalender wählen">
+                  <button type="button" class="kalender-season-btn" data-kseason="spring" aria-label="Frühling anzeigen" title="Frühling: Blumen">🌸</button>
+                  <button type="button" class="kalender-season-btn" data-kseason="summer" aria-label="Sommer anzeigen" title="Sommer: Luftballons">🎈</button>
+                  <button type="button" class="kalender-season-btn" data-kseason="autumn" aria-label="Herbst anzeigen" title="Herbst: Blätter">🍂</button>
+                  <button type="button" class="kalender-season-btn" data-kseason="winter" aria-label="Winter anzeigen" title="Winter: Schnee">❄️</button>
+                </div>
+                <span class="stage-pill">
+                  <span class="stage-pill-dot stage-pill-dot--gold" aria-hidden="true"></span>
+                  <span data-kalender-label>TürchenKalender · Winter</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="cartoon-stage"
+                data-lightbox-src="/assets/seniorsafe-cartoon.jpg"
+                data-lightbox-alt="Cartoon zu SeniorSafe: Ein Handy zeigt eine SMS wegen längerer Inaktivität, und die Tochter öffnet rechtzeitig die Tür und fragt ihren Vater: Alles in Ordnung?"
+                data-lightbox-title="SeniorSafe / CareSMS – meine allererste KI-App"
+                data-lightbox-caption="Der Ursprung der Fürsorge-Idee (später weiterentwickelt zu SeniorFuchs): ein kurzer Hinweis aufs Handy, wenn länger keine Aktivität erkannt wird – damit rechtzeitig jemand vorbeischauen kann."
+                aria-label="SeniorSafe Cartoon in voller Größe ansehen"
+              >
                 <img
-                  src="/assets/tuerchenkalender.jpg"
-                  alt="Türchenkalender mit Lebensweisheiten bekannter Persönlichkeiten"
-                  width="416"
-                  height="139"
+                  class="cartoon-stage-img"
+                  src="/assets/seniorsafe-cartoon.jpg"
+                  alt="Cartoon zu SeniorSafe: Handy-Hinweis links, Tochter fragt ihren Vater Alles in Ordnung rechts"
+                  width="800"
+                  height="800"
                   loading="lazy"
                 >
-              </a>
+                <span class="stage-zoom" aria-hidden="true">↗</span>
+                <span class="stage-pill">
+                  <span class="stage-pill-dot stage-pill-dot--teal" aria-hidden="true"></span>
+                  <span>SeniorSafe · Erste KI-App</span>
+                </span>
+              </button>
             </div>
             <div class="card-actions">
               <a class="card-pill-btn" href="https://play.google.com/store/apps/details?id=io.github.gunterstruck.kalender" rel="noreferrer noopener">TürchenKalender 365 (Play Store)</a>
