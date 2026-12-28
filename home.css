@@ -130,6 +130,9 @@ html {
   color: var(--ink);
   line-height: 1.62;
   accent-color: var(--gold);
+  max-inline-size: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,12 +144,18 @@ html {
 body {
   margin: 0;
   min-block-size: 100dvb;
+  max-inline-size: 100%;
   display: flex;
   flex-direction: column;
   font-size: clamp(1rem, 0.96rem + 0.18vw, 1.075rem);
   overflow-x: clip;
+  overscroll-behavior-x: none;
   position: relative;
   isolation: isolate;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 img,
@@ -2710,12 +2719,6 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
   margin-block: 0.25rem 0.45rem;
 }
 
-@media (max-width: 430px) {
-  .roots-showcase {
-    grid-template-columns: 1fr;
-  }
-}
-
 .kalender-stage,
 .cartoon-stage {
   position: relative;
@@ -3902,5 +3905,540 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   .text-aurora {
     background: none;
     color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Galaxy S24 / Mobile Portrait Optimization (< 56rem)
+   - Zero horizontal container shifting (scrollWidth === innerWidth at 320–430px)
+   - Unbreakable proper names ("Günter Struck", "Dipl.-Ing. Günter Struck")
+   - Viewport-adaptive cards ("Widgets") sized cleanly for ~360–412 × 780–832
+   - Smartphone Portrait Guard when rotated sideways
+   ========================================================================== */
+
+.cosmos-bg,
+.season-overlay {
+  overflow: clip;
+  contain: layout paint;
+}
+
+main,
+.site-nav-shell,
+.site-footer {
+  max-inline-size: 100%;
+  overflow-x: clip;
+}
+
+.portrait-guard {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  html:not([data-allow-landscape="1"]) .portrait-guard {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: rgb(10 20 36 / 94%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-align: center;
+  }
+
+  :root[data-theme="pastel"]:not([data-allow-landscape="1"]) .portrait-guard {
+    background: rgb(248 247 255 / 95%);
+  }
+
+  .portrait-guard-card {
+    max-inline-size: 24rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: 22px;
+    background: var(--glass-bg-elevated);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .portrait-guard-icon {
+    display: block;
+    font-size: 1.85rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .portrait-guard-title {
+    margin: 0 0 0.3rem;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .portrait-guard-text {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    color: var(--muted);
+  }
+
+  .portrait-guard-btn {
+    appearance: none;
+    border: 1px solid var(--glass-border-strong);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .wrap {
+    inline-size: min(100% - 1.25rem, var(--max-inline));
+  }
+
+  /* 1. Compact Header Pill: fits cleanly at 360px & 320px without poking out! */
+  .site-nav-shell {
+    inset-block-start: 0.45rem;
+    padding-block: 0.25rem;
+  }
+
+  .nav-pill {
+    gap: 0.35rem;
+    padding: 0.36rem 0.44rem 0.36rem 0.56rem;
+    max-inline-size: 100%;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    min-block-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    inline-size: 31px;
+    block-size: 31px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+
+  .nav-mobile-actions {
+    gap: 0.28rem;
+    min-inline-size: 0;
+  }
+
+  .nav-mobile-actions .theme-switch,
+  .nav-mobile-actions .nav-mobile-cta {
+    padding: 0.3rem 0.56rem;
+    font-size: 0.74rem;
+    min-block-size: 33px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 349px) {
+    .brand-mark {
+      display: none;
+    }
+  }
+
+  /* 2. Hero Widgets: compact, readable, 3-col non-scrolling stats strip */
+  .hero-section {
+    padding-block: 0.5rem 0.9rem;
+  }
+
+  .hero-bento {
+    gap: 0.95rem;
+  }
+
+  .glass-card {
+    border-radius: 22px;
+  }
+
+  .hero-copy-card {
+    padding: 1.15rem 1.05rem;
+  }
+
+  .eyebrow-pill {
+    padding: 0.28rem 0.72rem;
+    margin-block-end: 0.65rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-title {
+    font-size: clamp(1.6rem, 6.2vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .hero-lead {
+    margin-block-start: 0.65rem;
+    font-size: 0.93rem;
+    line-height: 1.48;
+  }
+
+  .keynote-sparks {
+    margin-block-start: 0.8rem;
+    gap: 0.42rem;
+  }
+
+  .keynote-sparks li {
+    padding: 0.48rem 0.7rem;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.38;
+    border-radius: 12px;
+  }
+
+  .keynote-intro {
+    margin-block-start: 0.8rem;
+    padding-block-start: 0.7rem;
+    font-size: 0.89rem;
+    line-height: 1.46;
+  }
+
+  .cta-row {
+    margin-block-start: 0.95rem;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    min-block-size: 44px;
+    padding: 0.58rem 1.15rem;
+    font-size: 0.9rem;
+  }
+
+  /* Stats Strip: fixed 3-column grid instead of sideways draggable carousel */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.42rem;
+    overflow: visible;
+    padding: 0;
+    margin-block-start: 0.9rem;
+  }
+
+  .stat-tile {
+    flex: initial;
+    padding: 0.58rem 0.42rem;
+    border-radius: 14px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .stat-value {
+    font-size: 1.18rem;
+  }
+
+  .stat-label {
+    font-size: 0.69rem;
+    line-height: 1.2;
+  }
+
+  .hero-visual-card {
+    padding: 1rem 1.05rem;
+    gap: 0.6rem;
+  }
+
+  .portrait-halo {
+    inline-size: 98px;
+    block-size: 98px;
+    padding: 3.5px;
+  }
+
+  .portrait-name {
+    font-size: clamp(1.02rem, 4.3vw, 1.18rem);
+  }
+
+  .portrait-role {
+    font-size: 0.83rem;
+  }
+
+  /* 3. Section spacing & Filter Pills */
+  .section {
+    padding-block: 1.35rem 0.65rem;
+  }
+
+  .section-header {
+    margin-block-end: 0.9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.42rem, 5.6vw, 1.78rem);
+  }
+
+  .lead {
+    margin-block-start: 0.5rem;
+    font-size: 0.93rem;
+    line-height: 1.48;
+  }
+
+  .project-filter {
+    gap: 0.38rem;
+    margin-block-end: 1rem;
+  }
+
+  .filter-pill {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.72rem;
+    gap: 0.32rem;
+  }
+
+  .filter-count {
+    font-size: 0.7rem;
+    padding: 0.05rem 0.36rem;
+  }
+
+  /* 4. Spotlights (TourFuchs & SoundFuchs): each fits 1 S24 portrait screen! */
+  .tourfuchs-spot,
+  .soundfuchs-spot {
+    padding: 1rem;
+    margin-block-end: 1rem;
+  }
+
+  .spot-layout {
+    gap: 0.85rem;
+  }
+
+  .device-stage {
+    padding: 5px;
+    border-radius: 17px;
+  }
+
+  .device-stage-inner {
+    border-radius: 13px;
+  }
+
+  .device-caption {
+    padding: 0.48rem 0.6rem;
+    font-size: 0.73rem;
+    gap: 0.4rem;
+  }
+
+  .device-caption--tf {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tf-view-switch {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    inline-size: 100%;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .tf-view-btn {
+    flex: 1 1 auto;
+    padding: 4px 5px;
+    min-block-size: 28px;
+    font-size: 0.67rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .spot-brand {
+    gap: 0.65rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .spot-brand img {
+    inline-size: 42px;
+    block-size: 42px;
+    border-radius: 12px;
+  }
+
+  .spot-brand-name {
+    font-size: 1.18rem;
+  }
+
+  .spot-brand-sub {
+    font-size: 0.79rem;
+  }
+
+  .spot-headline {
+    font-size: clamp(1.26rem, 5.2vw, 1.52rem);
+  }
+
+  .spot-copy p {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.46;
+  }
+
+  .chip {
+    padding: 0.22rem 0.62rem;
+    font-size: 0.74rem;
+  }
+
+  /* 5. Bento Cards ("Widgets"): fluidly fit S24 screen height */
+  .bento-grid {
+    gap: 0.95rem;
+  }
+
+  .bento-card {
+    padding: 1.05rem;
+    gap: 0.6rem;
+  }
+
+  .card-head {
+    gap: 0.7rem;
+  }
+
+  .card-icon {
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 13px;
+  }
+
+  .card-icon img {
+    inline-size: 36px;
+    block-size: 36px;
+  }
+
+  .bento-card h3 {
+    font-size: 1.13rem;
+  }
+
+  .card-note {
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .bento-card p {
+    font-size: 0.9rem;
+    line-height: 1.46;
+  }
+
+  .watt-tide-preview {
+    margin-block: 0.15rem 0.25rem;
+    border-radius: 14px;
+  }
+
+  .watt-tide-video {
+    max-block-size: clamp(164px, 23svh, 198px);
+  }
+
+  .watt-tide-caption {
+    inset-inline-start: 8px;
+    inset-block-end: 8px;
+    padding: 4px 9px;
+    font-size: 0.69rem;
+    white-space: nowrap;
+  }
+
+  .roots-showcase {
+    gap: 0.5rem;
+    margin-block: 0.15rem 0.25rem;
+  }
+
+  .kalender-stage,
+  .cartoon-stage {
+    border-radius: 13px;
+  }
+
+  .kalender-seasons {
+    inset-inline-end: 5px;
+    inset-block-start: 5px;
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .kalender-season-btn {
+    inline-size: 20px;
+    block-size: 20px;
+    font-size: 0.66rem;
+  }
+
+  .stage-pill {
+    inset-inline-start: 5px;
+    inset-block-end: 5px;
+    max-inline-size: calc(100% - 10px);
+    padding: 2.5px 6px;
+    font-size: 0.57rem;
+    gap: 3.5px;
+  }
+
+  .card-actions {
+    padding-block-start: 0.35rem;
+    gap: 0.45rem 0.85rem;
+  }
+
+  .card-pill-btn {
+    min-block-size: 38px;
+    padding: 0.38rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .card-link {
+    min-block-size: 38px;
+    font-size: 0.84rem;
+  }
+
+  /* 6. Story, KI-Werkstatt, Haltung & Kontakt mobile compactness */
+  .stage-meta,
+  .quote-box,
+  .sketch-card,
+  .award-gallery,
+  .pillar-card,
+  .contact-banner {
+    padding: 1.05rem;
+  }
+
+  .timeline {
+    gap: 0.65rem;
+  }
+
+  .timeline li {
+    padding: 0.82rem 1rem 0.82rem 2.35rem;
+    border-radius: 16px;
+  }
+
+  .timeline li::before {
+    inset-block-start: 1.05rem;
+  }
+
+  .timeline .entry {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .ki-banner {
+    padding: 1.05rem;
+    min-block-size: 215px;
+    margin-block-end: 1rem;
+  }
+
+  .ki-banner-content h3 {
+    font-size: 1.16rem;
+  }
+
+  .ki-banner-content p {
+    font-size: 0.89rem;
+    line-height: 1.46;
+  }
+
+  .dreams-photo img {
+    min-block-size: 200px;
+    max-block-size: 260px;
+  }
+
+  .attitude-grid,
+  .attitude-pillars {
+    gap: 0.85rem;
+  }
+
+  .mobile-dock {
+    inset-inline: 0.65rem;
+    inset-block-end: max(0.55rem, env(safe-area-inset-bottom));
+    padding: 0.28rem;
+  }
+
+  .mobile-dock a {
+    min-block-size: 46px;
+    font-size: 0.69rem;
   }
 }

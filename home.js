@@ -459,7 +459,7 @@
       const d = tideVideo.duration || 20.25;
       const p = d > 0 ? t / d : 0;
       if (p < 0.08 || p > 0.92) {
-        tideLabel.textContent = 'Niedrigwasser · Weg nach Neuwerk frei';
+        tideLabel.textContent = 'Niedrigwasser · Neuwerk frei';
       } else if (p < 0.42) {
         tideLabel.textContent = 'Flut läuft auf · Simulation';
       } else if (p < 0.58) {
@@ -510,9 +510,9 @@
       const d = wanderVideo.duration || 22.0;
       const p = d > 0 ? t / d : 0;
       if (p < 0.48 || p > 0.96) {
-        wanderLabel.textContent = 'Baldeneysee · 3D-Tourflug (Abendrunde)';
+        wanderLabel.textContent = 'Baldeneysee · 3D-Tourflug';
       } else {
-        wanderLabel.textContent = 'Partnachklamm & Graseck · 3D-Alpenflug';
+        wanderLabel.textContent = 'Partnachklamm · 3D-Alpenflug';
       }
     };
 
@@ -794,10 +794,26 @@
       syncTidePlayback();
     };
 
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyProjectFilter(btn.dataset.projectFilter || 'all');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyProjectFilter(btn.dataset.projectFilter || 'all');
+        });
       });
+    }
+
+  // 8. Hochformat-Fokus auf Smartphones (installierte PWA sperrt Portrait, Querformat-Hinweis abschaltbar)
+  try {
+    if (window.matchMedia('(display-mode: standalone)').matches && screen.orientation?.lock) {
+      screen.orientation.lock('portrait').catch(() => {});
+    }
+  } catch {
+    // Ignore unsupported browser orientation lock
+  }
+
+  const portraitDismiss = document.getElementById('portrait-guard-dismiss');
+  if (portraitDismiss) {
+    portraitDismiss.addEventListener('click', () => {
+      root.dataset.allowLandscape = '1';
     });
   }
 })();

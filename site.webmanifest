@@ -1,0 +1,19 @@
+{
+  "name": "Dipl.-Ing. Günter Struck – Fuchs-Familie",
+  "short_name": "Günter Struck",
+  "description": "Kleine, ehrliche Local-First-Werkzeuge mit Respekt vor Privatsphäre – die Fuchs-Familie von Dipl.-Ing. Günter Struck.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7ff",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "/assets/tourfuchs.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -9,8 +9,9 @@
   <meta name="theme-color" content="#f8f7ff">
   <script src="/theme-boot.js"></script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/home.css?v=20261228a">
-  <script src="/home.js?v=20261228a" defer></script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/home.css?v=20261228b">
+  <script src="/home.js?v=20261228b" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -51,7 +52,7 @@
       <div class="nav-pill">
         <a class="brand" href="#start">
           <span class="brand-mark" aria-hidden="true">GS</span>
-          <span>Günter <span class="brand-surname">Struck</span></span>
+          <span class="nowrap">Günter&nbsp;<span class="brand-surname">Struck</span></span>
         </a>
 
         <div class="nav-mobile-actions">
@@ -115,7 +116,7 @@
             </ul>
 
             <p class="keynote-intro">
-              <strong>Mein Name ist Günter Struck</strong> – Elektroingenieur aus Bochum, seit über
+              <strong>Mein Name ist <span class="nowrap">Günter&nbsp;Struck</span></strong> – Elektroingenieur aus Bochum, seit über
               25 Jahren im Industrie-Vertrieb zuhause und neugierig darauf, was heute möglich wird.
               Schön, dass du da bist – ich möchte dir hier ein paar dieser Geschichten und
               Werkzeuge zeigen.
@@ -159,7 +160,7 @@
               <span class="portrait-zoom-badge" aria-hidden="true">⤢</span>
             </button>
             <div>
-              <p class="portrait-name">Dipl.-Ing. Günter Struck</p>
+              <p class="portrait-name nowrap">Dipl.&#8209;Ing.&nbsp;Günter&nbsp;Struck</p>
               <p class="portrait-role">Ruhrgebiet · Technik, Vertrieb &amp; KI</p>
             </div>
             <div class="portrait-facts">
@@ -524,7 +525,7 @@
               </span>
               <div>
                 <h3>WanderFuchs</h3>
-                <span class="card-note">3D-Tourflug · Erinnerungsfilm ohne Konto</span>
+                <span class="card-note">3D-Tourflug &amp; Erinnerungsfilm</span>
               </div>
             </div>
             <div class="tag-row">
@@ -557,7 +558,7 @@
               </video>
               <span class="watt-tide-caption">
                 <span class="watt-tide-dot watt-tide-dot--wander" aria-hidden="true"></span>
-                <span data-wander-flight-label>Baldeneysee · 3D-Tourflug (Abendrunde)</span>
+                <span data-wander-flight-label>Baldeneysee · 3D-Tourflug</span>
               </span>
             </a>
             <div class="card-actions">
@@ -573,7 +574,7 @@
               </span>
               <div>
                 <h3>WattFuchs</h3>
-                <span class="card-note">Nordsee · Ebbe, Flut &amp; Küstenblick</span>
+                <span class="card-note">Nordsee · Gezeiten &amp; Küstenblick</span>
               </div>
             </div>
             <div class="tag-row">
@@ -621,7 +622,7 @@
               <span class="card-icon card-icon--violet" aria-hidden="true" style="font-size: 1.45rem; color: #fff; font-weight: 800;">✦</span>
               <div>
                 <h3>TürchenKalender 365 &amp; SeniorSafe</h3>
-                <span class="card-note">Wurzeln &amp; Ideen-Geber im Google Play Store</span>
+                <span class="card-note">Wurzeln &amp; Ideen-Geber · Google&nbsp;Play</span>
               </div>
             </div>
             <div class="tag-row">
@@ -1086,7 +1087,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p style="margin: 0;">© 2026 Günter Struck · Essen · Privatprojekt ohne Cookies &amp; ohne Werbung.</p>
+      <p style="margin: 0;">© 2026 <span class="nowrap">Günter&nbsp;Struck</span> · Essen · Privatprojekt ohne Cookies &amp; ohne Werbung.</p>
       <ul class="footer-links">
         <li><a href="/seniorfuchs/">SeniorFuchs</a></li>
         <li><a href="/begleitfuchs/">BegleitFuchs</a></li>
@@ -1128,6 +1129,16 @@
       <span>Kontakt</span>
     </a>
   </nav>
+
+  <!-- Smartphone-Querformat-Hinweis (hält auf Handys ruhig das Hochformat fest) -->
+  <div id="portrait-guard" class="portrait-guard" role="region" aria-label="Hochformat-Hinweis">
+    <div class="portrait-guard-card">
+      <span class="portrait-guard-icon" aria-hidden="true">📱</span>
+      <p class="portrait-guard-title">Für das Hochformat gestaltet</p>
+      <p class="portrait-guard-text">Drehe dein Smartphone bitte ins Hochformat – dort sitzen alle Karten ruhig und passend auf deinem Bildschirm.</p>
+      <button type="button" id="portrait-guard-dismiss" class="portrait-guard-btn">Trotzdem im Querformat ansehen</button>
+    </div>
+  </div>
 
   <!-- Native Modal Lightbox (<dialog closedby="any">) -->
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
