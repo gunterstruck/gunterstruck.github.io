@@ -1,4 +1,4 @@
-const CACHE_NAME = "seniorfuchs-pwa-v3";
+const CACHE_NAME = "seniorfuchs-pwa-v4";
 const APP_SHELL = [
   "/seniorfuchs/app/",
   "/seniorfuchs/app/index.html",

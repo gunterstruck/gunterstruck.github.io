@@ -1,4 +1,4 @@
-const CACHE_NAME = "wegfuchs-pwa-v16";
+const CACHE_NAME = "wegfuchs-pwa-v17";
 const APP_SHELL = [
   "/wegfuchs/app/",
   "/wegfuchs/app/index.html",
@@ -12,6 +12,10 @@ const APP_SHELL = [
   "/assets/begleitfuchs.svg",
   "/assets/fuchs-farbwelt.js",
   "/theme-boot.js",
+  "/assets/fonts/Nunito-400.woff2",
+  "/assets/fonts/Nunito-600.woff2",
+  "/assets/fonts/Nunito-700.woff2",
+  "/assets/fonts/Nunito-800.woff2",
 ];
 
 self.addEventListener("install", (event) => {

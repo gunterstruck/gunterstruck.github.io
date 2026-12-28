@@ -1,7 +1,7 @@
-@font-face { font-family: "Nunito"; font-weight: 400; src: url("/assets/fonts/nunito_regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Nunito"; font-weight: 600; src: url("/assets/fonts/nunito_semibold.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Nunito"; font-weight: 700; src: url("/assets/fonts/nunito_bold.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Nunito"; font-weight: 800; src: url("/assets/fonts/nunito_extrabold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("/assets/fonts/Nunito-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 600; src: url("/assets/fonts/Nunito-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("/assets/fonts/Nunito-700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 800; src: url("/assets/fonts/Nunito-800.woff2") format("woff2"); font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -11,7 +11,7 @@
   --border: #ddd7f5;
   --ink: #1e2448;
   --muted: #566085;
-  --gold: #c95d0a;
+  --gold: #ad4f08;
   --gold-soft: #fff3e6;
   --gold-ink: #ffffff;
   --emerald: #0f766e;

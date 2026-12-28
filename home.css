@@ -1329,6 +1329,11 @@ html[data-motion="force"] .season-particle--autumn {
   text-shadow: 0 0 24px rgb(255 184 77 / 32%), 0 4px 18px rgb(0 0 0 / 50%);
 }
 
+/* Bei Tag kein schwarzer Schatten: Er macht die goldene Schrift trüb. */
+:root[data-theme="pastel"] .text-gold-glow {
+  text-shadow: 0 0 24px rgb(255 184 77 / 32%);
+}
+
 .text-aurora {
   background: var(--aurora);
   -webkit-background-clip: text;
@@ -3362,8 +3367,9 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   --violet-soft: #4c4599;
   --violet-deep: #3730a3;
 
-  --gold: #c95d0a;
-  --gold-warm: #d4680c;
+  /* Dunkler als das Logo-Gold: erst so sind kleine Texte auf hellem Grund gut lesbar (mind. 4,5:1). */
+  --gold: #ad4f08;
+  --gold-warm: #b8530a;
   --gold-light: #f59e0b;
   --gold-amber: #b45309;
   --gold-ink: #ffffff;
@@ -3383,7 +3389,7 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   --glass-highlight: rgb(255 255 255 / 92%);
 
   --aurora: linear-gradient(120deg, #0f766e 0%, #2563eb 50%, #635bff 100%);
-  --gold-grad: linear-gradient(125deg, #f59e0b 0%, #df6b0b 55%, #c95608 100%);
+  --gold-grad: linear-gradient(125deg, #c2570c 0%, #b8500a 55%, #a34607 100%);
   --violet-gold: linear-gradient(135deg, #38bdf8 0%, #635bff 50%, #f59e0b 100%);
 
   --shadow-glass: 0 18px 44px rgb(99 91 255 / 10%), 0 2px 8px rgb(30 36 72 / 5%), inset 0 1px 0 rgb(255 255 255 / 95%);

@@ -9,7 +9,7 @@
     <title>Datenschutzerklärung - Monatskalender mit Türchen</title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="/Kalender/css/styles.css">
 
     <style>
         .legal-page {
@@ -105,6 +105,11 @@
                 font-size: var(--font-size-2xl);
             }
         }
+
+        /* Lesbare Farben bei Tag und Nacht */
+        .legal-container .highlight strong { color: #047857; }
+        .dark-mode .legal-container .highlight strong { color: #6ee7b7; }
+        .dark-mode .legal-container h2 { color: #a5b4fc; }
     </style>
 </head>
 <body>
@@ -162,7 +167,7 @@
             <h2>9. Kontakt</h2>
             <p>Bei Fragen zum Datenschutz können Sie sich an die im Impressum angegebene Kontaktadresse wenden.</p>
 
-            <a href="index.html" class="back-button">
+            <a href="/Kalender/" class="back-button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M19 12H5M12 19l-7-7 7-7"/>
                 </svg>
