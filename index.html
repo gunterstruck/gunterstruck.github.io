@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#f8f7ff">
   <script src="/theme-boot.js"></script>
   <link rel="icon" href="/assets/tourfuchs.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/home.css?v=20261227i">
-  <script src="/home.js?v=20261227i" defer></script>
+  <link rel="stylesheet" href="/home.css?v=20261228a">
+  <script src="/home.js?v=20261228a" defer></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -517,12 +517,15 @@
             </div>
           </article>
 
-          <article class="glass-card glass-card--interactive bento-card span-6 reveal" data-category="natur">
+          <article class="glass-card glass-card--interactive bento-card bento-card--media span-6 reveal" data-category="natur">
             <div class="card-head">
               <span class="card-icon">
                 <img src="/assets/wanderfuchs.svg" alt="" width="42" height="42">
               </span>
-              <h3>WanderFuchs</h3>
+              <div>
+                <h3>WanderFuchs</h3>
+                <span class="card-note">3D-Tourflug · Erinnerungsfilm ohne Konto</span>
+              </div>
             </div>
             <div class="tag-row">
               <span class="chip chip--violet">Web-App (PWA)</span>
@@ -532,6 +535,31 @@
               Macht aus einer GPX-Datei und Fotos einer Wanderung einen ruhigen 3D-Tourflug, einen
               30-Sekunden-Film und ein persönliches Erinnerungsbild – komplett ohne Konto.
             </p>
+            <a
+              class="watt-tide-preview wander-flight-preview"
+              href="https://wanderfuchs.vercel.app/"
+              rel="noreferrer noopener"
+              aria-label="WanderFuchs 3D-Tourflug am Baldeneysee und in der Partnachklamm – App öffnen"
+            >
+              <video
+                class="watt-tide-video"
+                data-wander-flight
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="/assets/wanderfuchs-tourflug-poster.jpg"
+                width="640"
+                height="340"
+              >
+                <source src="/assets/wanderfuchs-tourflug.mp4" type="video/mp4">
+              </video>
+              <span class="watt-tide-caption">
+                <span class="watt-tide-dot watt-tide-dot--wander" aria-hidden="true"></span>
+                <span data-wander-flight-label>Baldeneysee · 3D-Tourflug (Abendrunde)</span>
+              </span>
+            </a>
             <div class="card-actions">
               <a class="card-pill-btn" href="https://wanderfuchs.vercel.app/" rel="noreferrer noopener">WanderFuchs öffnen</a>
               <span class="card-note">✦ Ableger von BergFuchs</span>

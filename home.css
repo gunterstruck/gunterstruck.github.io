@@ -2683,6 +2683,16 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
   flex-shrink: 0;
 }
 
+.watt-tide-dot--wander {
+  background: #ff4d8d;
+  box-shadow: 0 0 8px rgb(255 77 141 / 85%);
+}
+
+.wander-flight-preview {
+  border-color: rgb(244 114 182 / 28%);
+  background: #172722;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .watt-tide-video {
     transition: none;

@@ -469,7 +469,9 @@
       }
     };
 
+    const prevSync = syncTidePlayback;
     syncTidePlayback = () => {
+      prevSync();
       if (root.dataset.motion === 'paused' || !tideVisible) {
         tideVideo.pause();
       } else {
@@ -491,6 +493,53 @@
         { threshold: 0.15 }
       );
       io.observe(tideVideo);
+    } else {
+      syncTidePlayback();
+    }
+  }
+
+  // WanderFuchs 3D-Tourflug-Vorschau (Baldeneysee & Partnachklamm im sanften Wechsel)
+  const wanderVideo = document.querySelector('[data-wander-flight]');
+  if (wanderVideo) {
+    const wanderLabel = document.querySelector('[data-wander-flight-label]');
+    let wanderVisible = true;
+
+    const syncWanderLabel = () => {
+      if (!wanderLabel) return;
+      const t = wanderVideo.currentTime || 0;
+      const d = wanderVideo.duration || 22.0;
+      const p = d > 0 ? t / d : 0;
+      if (p < 0.48 || p > 0.96) {
+        wanderLabel.textContent = 'Baldeneysee · 3D-Tourflug (Abendrunde)';
+      } else {
+        wanderLabel.textContent = 'Partnachklamm & Graseck · 3D-Alpenflug';
+      }
+    };
+
+    const prevSyncWander = syncTidePlayback;
+    syncTidePlayback = () => {
+      prevSyncWander();
+      if (root.dataset.motion === 'paused' || !wanderVisible) {
+        wanderVideo.pause();
+      } else {
+        wanderVideo.muted = true;
+        wanderVideo.play().catch(() => {});
+      }
+    };
+
+    wanderVideo.addEventListener('timeupdate', syncWanderLabel);
+
+    if ('IntersectionObserver' in window) {
+      const wio = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            wanderVisible = entry.isIntersecting;
+            syncTidePlayback();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      wio.observe(wanderVideo);
     } else {
       syncTidePlayback();
     }
