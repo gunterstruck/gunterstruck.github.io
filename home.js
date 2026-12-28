@@ -71,14 +71,6 @@
   // 2. Background Golden Lightpoints + Foreground Seasonal SVG Overlay
   const ambientLayer = document.getElementById('ambient-layer');
   const seasonOverlay = document.getElementById('season-overlay');
-  const seasonBtn = document.getElementById('season-toggle');
-
-  const SEASONS = [
-    { id: 'winter', label: '❄ Winter' },
-    { id: 'spring', label: '✿ Frühling' },
-    { id: 'summer', label: '✦ Sommer' },
-    { id: 'autumn', label: '❧ Herbst' },
-  ];
 
   const SVG_SHAPES = {
     winter:
@@ -97,15 +89,9 @@
     return 'autumn';
   };
 
-  let currentSeason = detectSeason();
+  const currentSeason = detectSeason();
 
   const renderAmbientParticles = (seasonId) => {
-    const meta = SEASONS.find((s) => s.id === seasonId) || SEASONS[0];
-    if (seasonBtn) {
-      seasonBtn.textContent = meta.label;
-      seasonBtn.title = 'Jahreszeiten-Effekt wechseln (Winter · Frühling · Sommer · Herbst)';
-    }
-
     if (ambientLayer) {
       ambientLayer.querySelectorAll('.ambient-particle, .night-drifter, .pastel-balloon').forEach((n) => n.remove());
     }
@@ -271,21 +257,6 @@
     });
   }
 
-  if (seasonBtn) {
-    seasonBtn.addEventListener('click', () => {
-      const idx = SEASONS.findIndex((s) => s.id === currentSeason);
-      currentSeason = SEASONS[(idx + 1) % SEASONS.length].id;
-      // Clicking the seasonal button explicitly activates effects even on corporate PCs with reduced-motion!
-      if (!isMotionActive()) {
-        root.dataset.motion = 'force';
-        syncMotionButton();
-        saveMotionChoice('force');
-      }
-      renderAmbientParticles(currentSeason);
-      syncTidePlayback();
-    });
-  }
-
   // 3. Smooth one-shot count-up for Hero highlight numbers (e.g. 20+)
   if (isMotionActive() && 'IntersectionObserver' in window) {
     const counters = document.querySelectorAll('[data-count-to]');
@@ -327,7 +298,7 @@
   }
 
   // 5. Active section highlight across desktop nav & mobile bottom dock
-  const sections = ['start', 'projekte', 'geschichte', 'ki', 'haltung', 'kontakt']
+  const sections = ['start', 'projekte', 'geschichte', 'ki', 'kontakt']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
@@ -338,8 +309,7 @@
         const target = link.getAttribute('data-nav-target');
         const active =
           target === id ||
-          (id === 'ki' && target === 'projekte') ||
-          (id === 'haltung' && target === 'geschichte');
+          (id === 'ki' && target === 'projekte');
         link.classList.toggle('is-active', active);
       });
     };
@@ -619,13 +589,6 @@
         renderKalenderSeason(btn.dataset.kseason);
       });
     });
-
-    // Auch mit dem globalen Jahreszeiten-Umschalter unten synchron bleiben
-    if (seasonBtn) {
-      seasonBtn.addEventListener('click', () => {
-        renderKalenderSeason(currentSeason);
-      });
-    }
   }
 
   // TourFuchs Spotlight: ruhiger Hell↔Dunkel-Wechsel + 3 echte Ansichten (Lichterkarte · Gebiete · 12 Bezirke)
@@ -760,48 +723,7 @@
     }
   }
 
-  // 7. 3er-Gruppen-Filter für Projekte (#projekte)
-  const filterBtns = Array.from(document.querySelectorAll('[data-project-filter]'));
-  const filterItems = Array.from(document.querySelectorAll('#projekte [data-category]'));
-  const bentoGridEl = document.querySelector('#projekte .bento-grid');
-
-  if (filterBtns.length && filterItems.length) {
-    const applyProjectFilter = (category) => {
-      filterBtns.forEach((btn) => {
-        const active = btn.dataset.projectFilter === category;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-
-      const visibleBento = [];
-      filterItems.forEach((el) => {
-        const cats = (el.dataset.category || '').split(/\s+/);
-        const match = category === 'all' || cats.includes(category);
-        el.classList.toggle('is-filtered-out', !match);
-        el.classList.toggle('is-filtered-visible', match);
-        el.classList.remove('is-span-full');
-        if (match) {
-          el.classList.add('is-visible');
-          if (el.classList.contains('bento-card')) visibleBento.push(el);
-        }
-      });
-
-      // Bei ungerader Kartenzahl in der gefilterten Ansicht (z. B. Natur: 3 Karten)
-      // spannt die letzte sichtbare Karte sauber über die volle Breite statt eine Lücke zu lassen.
-      if (category !== 'all' && visibleBento.length % 2 === 1) {
-        visibleBento[visibleBento.length - 1].classList.add('is-span-full');
-      }
-      syncTidePlayback();
-    };
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          applyProjectFilter(btn.dataset.projectFilter || 'all');
-        });
-      });
-    }
-
-  // 8. Hochformat-Fokus auf Smartphones (installierte PWA sperrt Portrait, Querformat-Hinweis abschaltbar)
+  // 7. Hochformat-Fokus auf Smartphones (installierte PWA sperrt Portrait, Querformat-Hinweis abschaltbar)
   try {
     if (window.matchMedia('(display-mode: standalone)').matches && screen.orientation?.lock) {
       screen.orientation.lock('portrait').catch(() => {});

@@ -1213,12 +1213,6 @@ html[data-motion="force"] .season-particle--autumn {
   }
 }
 
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
 .chip {
   display: inline-flex;
   align-items: safe center;
@@ -1237,18 +1231,6 @@ html[data-motion="force"] .season-particle--autumn {
   background: rgb(255 184 77 / 14%);
   border-color: rgb(255 184 77 / 42%);
   color: var(--gold);
-}
-
-.chip--teal {
-  background: rgb(45 212 191 / 14%);
-  border-color: rgb(45 212 191 / 42%);
-  color: #7bf1df;
-}
-
-.chip--violet {
-  background: rgb(139 92 246 / 22%);
-  border-color: rgb(167 139 250 / 45%);
-  color: #e9dfff;
 }
 
 /* ==========================================================================
@@ -1348,39 +1330,6 @@ html[data-motion="force"] .season-particle--autumn {
   color: var(--ink-soft);
 }
 
-.keynote-sparks {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.keynote-sparks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 4.5%);
-  border: 1px solid rgb(148 184 232 / 18%);
-  font-size: 0.94rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-.keynote-sparks strong {
-  color: #ffffff;
-}
-
-.spark-dot {
-  color: var(--gold);
-  flex: 0 0 auto;
-  font-size: 0.88rem;
-  margin-block-start: 0.1rem;
-  text-shadow: 0 0 10px rgb(255 184 77 / 55%);
-}
-
 .keynote-intro {
   margin: 1.25rem 0 0;
   padding-block-start: 1.1rem;
@@ -1428,14 +1377,6 @@ html[data-motion="force"] .season-particle--autumn {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
   color: var(--muted);
-}
-
-.portrait-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  inline-size: 100%;
 }
 
 /* Stats Strip: Horizontal swipeable pill ribbon on Mobile, crisp 3-col Bento inside Hero on Desktop */
@@ -1567,99 +1508,6 @@ h3 {
   margin: 0.8rem 0 0;
   color: var(--muted);
   font-size: 1.04rem;
-}
-
-/* ==========================================================================
-   3er-Gruppen-Filter nach Lebenswelt (Fürsorge · Natur · Alltag)
-   ========================================================================== */
-
-.project-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-block: 0 1.45rem;
-}
-
-.filter-pill {
-  appearance: none;
-  border: 1px solid rgb(255 255 255 / 16%);
-  background: rgb(255 255 255 / 6%);
-  backdrop-filter: blur(12px);
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 0.52rem 0.96rem;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
-}
-
-.filter-pill:hover {
-  color: #ffffff;
-  border-color: rgb(255 184 77 / 45%);
-  transform: translateY(-1px);
-}
-
-.filter-pill:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.filter-pill.is-active {
-  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-  border-color: transparent;
-  color: #ffffff;
-  box-shadow: 0 8px 22px rgb(245 158 11 / 28%);
-}
-
-.filter-count {
-  font-size: 0.76rem;
-  font-weight: 800;
-  padding: 0.08rem 0.42rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 14%);
-  color: inherit;
-}
-
-:root[data-theme="pastel"] .filter-pill {
-  background: rgb(255 255 255 / 86%);
-  border-color: rgb(15 23 42 / 14%);
-  color: #334155;
-  box-shadow: 0 4px 12px rgb(15 23 42 / 5%);
-}
-
-:root[data-theme="pastel"] .filter-pill:hover {
-  color: #0f172a;
-  border-color: rgb(13 148 136 / 42%);
-}
-
-:root[data-theme="pastel"] .filter-pill.is-active {
-  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-  border-color: transparent;
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgb(13 148 136 / 26%);
-}
-
-:root[data-theme="pastel"] .filter-pill .filter-count {
-  background: rgb(15 23 42 / 8%);
-}
-
-:root[data-theme="pastel"] .filter-pill.is-active .filter-count {
-  background: rgb(255 255 255 / 22%);
-}
-
-.is-filtered-out {
-  display: none !important;
-}
-
-@media (min-width: 56rem) {
-  .bento-grid > .bento-card.is-span-full {
-    grid-column: span 12;
-  }
 }
 
 /* ==========================================================================
@@ -2013,12 +1861,12 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
     aspect-ratio: auto;
   }
 
-  /* Haltung / KI-Werkstatt 3er-Reihe: Überschriften auf gleicher Höhe */
-  .bento-grid > .span-4 > h3 {
-    min-block-size: 3.1rem;
+  .span-12 {
+    grid-column: span 12;
   }
 
-  .span-12 {
+  /* Bleibt am Ende eine einzelne Karte übrig, füllt sie die ganze Reihe. */
+  .bento-grid > .bento-card:last-child:nth-child(odd) {
     grid-column: span 12;
   }
 
@@ -2032,10 +1880,6 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
 
   .span-5 {
     grid-column: span 5;
-  }
-
-  .span-4 {
-    grid-column: span 4;
   }
 }
 
@@ -2280,26 +2124,6 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
 }
 
 /* ==========================================================================
-   KI-Werkstatt Icons & Cards
-   ========================================================================== */
-
-.ki-icon {
-  inline-size: 46px;
-  block-size: 46px;
-  border-radius: 15px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, rgb(139 92 246 / 34%), rgb(253 224 71 / 22%));
-  border: 1px solid rgb(253 224 71 / 32%);
-  color: var(--gold);
-}
-
-.ki-icon svg {
-  inline-size: 24px;
-  block-size: 24px;
-}
-
-/* ==========================================================================
    Contact Aurora Banner
    ========================================================================== */
 
@@ -2455,7 +2279,7 @@ html[data-motion="paused"] .tf-stage-stack .tf-slide {
 }
 
 /* ==========================================================================
-   Cinema Highlights, Inventor Notebook, KI Banner, Attitude & Dialog Lightbox
+   Cinema Highlights, Inventor Notebook, KI Banner & Dialog Lightbox
    ========================================================================== */
 
 .zoom-trigger {
@@ -3047,89 +2871,6 @@ html[data-motion="paused"] .kfx-item {
   font-size: 1rem;
 }
 
-/* Mensch & Haltung Section */
-.attitude-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-}
-
-@media (min-width: 56rem) {
-  .attitude-grid {
-    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
-    gap: 1.75rem;
-  }
-}
-
-.dreams-card {
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  background:
-    radial-gradient(420px 300px at 50% 100%, rgb(253 224 71 / 22%), transparent 70%),
-    var(--glass-bg-elevated);
-  border-color: rgb(253 224 71 / 34%);
-}
-
-.dreams-photo {
-  border-radius: 22px;
-  overflow: hidden;
-  position: relative;
-  flex: 1 1 auto;
-}
-
-.dreams-photo img {
-  inline-size: 100%;
-  block-size: 100%;
-  min-block-size: 320px;
-  max-block-size: 540px;
-  object-fit: cover;
-  object-position: 50% 88%;
-}
-
-.dreams-caption {
-  display: flex;
-  align-items: safe center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-inline: 0.45rem;
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.attitude-pillars {
-  display: grid;
-  gap: 1.15rem;
-}
-
-.pillar-card {
-  padding: 1.45rem 1.65rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.45rem;
-}
-
-.pillar-kicker {
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.pillar-card h3 {
-  font-size: clamp(1.16rem, 1.05rem + 0.45vw, 1.42rem);
-}
-
-.pillar-card p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
 /* ==========================================================================
    Native Modal Lightbox (<dialog closedby="any">) — Modern Web Guidance
    ========================================================================== */
@@ -3583,8 +3324,7 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
 :root[data-theme="pastel"] .quote-box blockquote,
 :root[data-theme="pastel"] .timeline .entry strong,
 :root[data-theme="pastel"] .stage-meta h3,
-:root[data-theme="pastel"] .award-gallery figcaption h3,
-:root[data-theme="pastel"] .keynote-sparks strong {
+:root[data-theme="pastel"] .award-gallery figcaption h3 {
   color: var(--ink);
 }
 
@@ -3606,7 +3346,6 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   background: linear-gradient(160deg, rgb(255 255 255 / 95%) 0%, rgb(255 247 238 / 92%) 100%);
 }
 
-:root[data-theme="pastel"] .keynote-sparks li,
 :root[data-theme="pastel"] .stat-tile,
 :root[data-theme="pastel"] .disclaimer-box {
   background: #f5f3fe;
@@ -3658,18 +3397,6 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   background: #fff4e6;
   border-color: rgb(201 93 10 / 32%);
   color: var(--gold);
-}
-
-:root[data-theme="pastel"] .chip--teal {
-  background: #e6faf6;
-  border-color: rgb(15 118 110 / 30%);
-  color: var(--teal);
-}
-
-:root[data-theme="pastel"] .chip--violet {
-  background: #efedff;
-  border-color: rgb(99 91 255 / 32%);
-  color: var(--violet);
 }
 
 :root[data-theme="pastel"] .card-link:hover {
@@ -3737,16 +3464,6 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
   box-shadow: 0 12px 30px rgb(30 36 72 / 14%);
 }
 
-:root[data-theme="pastel"] .dreams-card {
-  background: linear-gradient(155deg, #ffffff 0%, #fff8ee 100%);
-  border-color: rgb(201 93 10 / 28%);
-}
-
-:root[data-theme="pastel"] .ki-icon {
-  background: linear-gradient(135deg, rgb(99 91 255 / 14%), rgb(245 158 11 / 16%));
-  border-color: rgb(201 93 10 / 28%);
-}
-
 /* KI-Werkstatt Banner hat dunkles Antennen-Kosmos-Foto → Text darauf bleibt hell & kontrastreich! */
 :root[data-theme="pastel"] .ki-banner h3,
 :root[data-theme="pastel"] .ki-banner .ki-banner-content h3 {
@@ -3755,6 +3472,11 @@ dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
 
 :root[data-theme="pastel"] .ki-banner .ki-banner-content p {
   color: #e2ecf8;
+}
+
+/* Auf dem dunklen Foto braucht auch der Tag das helle Gold. */
+:root[data-theme="pastel"] .ki-banner .text-gold-glow {
+  color: #ffb84d;
 }
 
 :root[data-theme="pastel"] .ki-banner .chip--gold {
@@ -4085,19 +3807,6 @@ main,
     line-height: 1.48;
   }
 
-  .keynote-sparks {
-    margin-block-start: 0.8rem;
-    gap: 0.42rem;
-  }
-
-  .keynote-sparks li {
-    padding: 0.48rem 0.7rem;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    line-height: 1.38;
-    border-radius: 12px;
-  }
-
   .keynote-intro {
     margin-block-start: 0.8rem;
     padding-block-start: 0.7rem;
@@ -4179,22 +3888,6 @@ main,
     margin-block-start: 0.5rem;
     font-size: 0.93rem;
     line-height: 1.48;
-  }
-
-  .project-filter {
-    gap: 0.38rem;
-    margin-block-end: 1rem;
-  }
-
-  .filter-pill {
-    font-size: 0.78rem;
-    padding: 0.42rem 0.72rem;
-    gap: 0.32rem;
-  }
-
-  .filter-count {
-    font-size: 0.7rem;
-    padding: 0.05rem 0.36rem;
   }
 
   /* 4. Spotlights (TourFuchs & SoundFuchs): each fits 1 S24 portrait screen! */
@@ -4384,12 +4077,11 @@ main,
     font-size: 0.84rem;
   }
 
-  /* 6. Story, KI-Werkstatt, Haltung & Kontakt mobile compactness */
+  /* 6. Story, KI-Werkstatt & Kontakt mobile compactness */
   .stage-meta,
   .quote-box,
   .sketch-card,
   .award-gallery,
-  .pillar-card,
   .contact-banner {
     padding: 1.05rem;
   }
@@ -4425,16 +4117,6 @@ main,
   .ki-banner-content p {
     font-size: 0.89rem;
     line-height: 1.46;
-  }
-
-  .dreams-photo img {
-    min-block-size: 200px;
-    max-block-size: 260px;
-  }
-
-  .attitude-grid,
-  .attitude-pillars {
-    gap: 0.85rem;
   }
 
   .mobile-dock {
