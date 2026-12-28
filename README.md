@@ -32,6 +32,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, ohne Cookies und ohne Track
 | `impressum.html`, `404.html` | Impressum und Fehlerseite |
 | `assets/` | Bilder, Filme, Fuchs-Zeichen und die Schrift Nunito |
 | `assets/teilen-*.jpg` | Vorschaubilder beim Teilen (1200 × 630) |
+| `robots.txt`, `sitemap.xml` | Wegweiser für Suchmaschinen; neue Seiten in `sitemap.xml` eintragen |
 
 **Bitte nicht löschen, auch wenn es alt aussieht:**
 
