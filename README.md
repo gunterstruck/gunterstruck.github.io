@@ -38,6 +38,7 @@ Reines HTML, CSS und JavaScript, ohne Build-Schritt, ohne Cookies und ohne Track
 
 - `.well-known/assetlinks.json` verbindet den TürchenKalender aus dem Play Store mit seiner Web-Adresse.
 - `datenschutz.html` ist die Datenschutzerklärung des TürchenKalenders, nicht die der Homepage.
+- `google4e60e5de1c72d04d.html` ist der Nachweis für die Google Search Console.
 - `wegfuchs/` ist die frühere Adresse von BegleitFuchs, unter der die Web-App noch installiert sein kann.
 
 ## Lokal ansehen
