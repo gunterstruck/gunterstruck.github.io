@@ -30,7 +30,7 @@
     </div>
 
     <div class="wrap" style="padding-block: 1.75rem 2.5rem;">
-      <p class="eyebrow">io.github.gunterstruck.seniorfuchs · Stand: 26.12.2026</p>
+      <p class="eyebrow">io.github.gunterstruck.seniorfuchs · Stand: 31.12.2026</p>
       <h1 id="inhalt" tabindex="-1" style="margin: 0; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.75rem); color: #fff;">
         Datenschutzerklärung
       </h1>
@@ -68,8 +68,7 @@
           gespeichert und <strong>niemals</strong> an unseren Server übertragen:
         </p>
         <ul>
-          <li>Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Anna &amp; Thomas“)</li>
-          <li>Optionale Telefonnummer für den Direkt-Anruf (öffnet nur die Wähl-App)</li>
+          <li>Optionale Anzeigenamen (z.&nbsp;B. „Mama“, „Anna &amp; Thomas“) – Telefonnummern werden in SeniorFuchs bewusst nicht abgefragt</li>
           <li>Optionale 4-stellige Schutz-PIN für den Einstellungsbereich</li>
           <li>Lokaler Ereignisverlauf (max. 25 Einträge) und die lokale Auswertung von Bewegung, Entsperren und Laden</li>
         </ul>
@@ -84,7 +83,7 @@
           <li>Zufällige Geräte-ID (z.&nbsp;B. <code>sf_...</code>) und SHA-256-Hash eines zufälligen Gerätegeheimnisses</li>
           <li>Rolle (geschütztes Handy oder Vertrauensperson) und Verknüpfungen (max. 5 Vertrauenspersonen)</li>
           <li>Push-Zustell-Adresse (Firebase Cloud Messaging für Android bzw. verschlüsseltes Web&nbsp;Push / VAPID für die iPhone- und Browser-Web-App) zur Auslieferung von Alarm-, Übernahme- und Entwarnungsmeldungen</li>
-          <li>Zeitstempel des letzten Lebenszeichens, Nachtruhe-Status, nächste Prüf-Deadline, Alarmstatus, optional den aktuellen Akku-Stand in&nbsp;% sowie punktuelle Akku- und Geräte-Hinweise (niedriger Akku &le;&nbsp;14&nbsp;%, Laden/Entwarnung, Ein-/Ausschalten – keine Historie, kein Bewegungsprofil)</li>
+          <li>Zeitstempel der letzten erkannten Aktivität, Nachtruhe-Status, nächste Prüf-Deadline, Alarmstatus, optional den aktuellen Akku-Stand in&nbsp;% sowie punktuelle Akku- und Geräte-Hinweise (niedriger Akku &le;&nbsp;14&nbsp;%, Laden/Entwarnung, Ein-/Ausschalten – keine Historie, kein Bewegungsprofil)</li>
           <li>Kurzlebiger 6-stelliger Einmal-Kopplungscode (wird nach Einlösung oder nach 10 Minuten automatisch gelöscht)</li>
         </ul>
         <p>
@@ -156,9 +155,9 @@
         <p>
           SeniorFuchs collects no GPS location, no contacts, no SMS, no camera access, no ads,
           no advertising ID (<code>AD_ID</code>), and no analytics or movement profiles.
-          Optional display names, phone numbers for direct dialing, the optional 4-digit settings
+          Optional display names, the optional 4-digit settings
           PIN, recent local events (max. 25 items), and all motion/unlock/charging checks remain
-          strictly on your device.
+          strictly on your device. SeniorFuchs never asks for phone numbers.
         </p>
 
         <h3>3. Minimal Server Data &amp; Hosting</h3>
@@ -169,7 +168,7 @@
           role and pairing links (max. 5 trusted contacts), a push delivery address (Firebase Cloud
           Messaging for Android or encrypted VAPID Web&nbsp;Push for the iPhone/browser web app,
           push only), the latest
-          heartbeat timestamp, quiet-hours flag, deadline, alert status, optional battery
+          recognized activity timestamp, quiet-hours flag, deadline, alert status, optional battery
           percentage, and one-off battery/power notices (low battery &le;&nbsp;14&nbsp;%,
           charging/recovery, power on/off – no history). Temporary 6-digit pairing codes are deleted
           on use or after 10 minutes.
